@@ -24,7 +24,7 @@ python-multipart==0.0.34
 pywin32==311
 referencing==0.37.0
 rpds-py==0.30.0
-sse-starlette==3.7.0
+sse-starlette==3.7.1
 starlette==1.10.0
 truststore==0.10.5
 typing-inspection==0.4.5
