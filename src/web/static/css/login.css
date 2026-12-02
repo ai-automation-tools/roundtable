@@ -1,0 +1,44 @@
+/* /login — one centred card. No rail on this page, so <main> drops the
+   rail inset the shell gives it. */
+.login-body { padding-top: 0; }
+main.login-wrap {
+  margin-left: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px var(--gutter, 16px);
+}
+.login-card {
+  width: 100%;
+  max-width: 360px;
+  padding: 28px 24px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel-solid, #0c0c0e);
+}
+.login-mark { display: inline-flex; width: 36px; height: 36px; color: var(--accent); }
+.login-mark svg { width: 100%; height: 100%; }
+.login-card h1 { margin: 14px 0 18px; font-size: 1.25em; }
+.login-form { display: flex; flex-direction: column; gap: 6px; }
+.login-form label { font-size: 12px; color: var(--muted); margin-top: 8px; }
+.login-form input[type="text"],
+.login-form input[type="password"] {
+  font: inherit;
+  font-size: 16px; /* 16px+ stops iOS zooming into the field */
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong, rgba(63, 63, 70, 0.9));
+  background: transparent;
+  color: var(--text);
+}
+.login-form .btn { margin-top: 16px; justify-content: center; min-height: 40px; font-size: 14px; }
+.login-err {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  background: rgba(239, 68, 68, 0.06);
+  color: var(--bad);
+  font-size: 13px;
+}

@@ -23,7 +23,7 @@ roundtable/
 │   ├── web_ui.py                 # Web-UI ENTRYPOINT only: page routes + route table + main()
 │   ├── web/                      # Web-UI implementation package (split out of web_ui.py 2026-07-10)
 │   │   ├── db.py                 #   connection + db_init() + SQL helpers + set_db_path()
-│   │   ├── security.py           #   BasicAuth / ReadOnly middleware + _build_middleware()
+│   │   ├── security.py           #   auth (/login session + Basic) / ReadOnly middleware + _build_middleware()
 │   │   ├── assets.py             #   tags for static/ (stylesheets · script+nonce · json_script) + SVG mark
 │   │   ├── static/               #   every page's CSS (css/) and JS (js/), served at /static?v=<hash>
 │   │   ├── avatars.py            #   persona avatar resolution (DB upload → PNG/SVG; GET /avatars/{slug})
@@ -33,6 +33,7 @@ roundtable/
 │   │   │                         #     · persona_explorer (/personas, read-only)
 │   │   │                         #     · settings (clis/notifications/delivery)
 │   │   │                         #     · setup · notifications · extension · battleground
+│   │   │                         #     · login (the /login sign-in form)
 │   │   └── api/                  #   /api/*: conversations (+SSE) · sync · orchestrate · personas
 │   │                             #     · setup · notifications · delivery_settings · battleground
 │   └── orchestrator/             # /orchestrate form + preflight + seed
@@ -65,6 +66,7 @@ roundtable/
 │   ├── test_mcp_turns.py         #   turn rotation, the per-agent cap race, stop signals
 │   ├── test_deliverable_flow.py  #   last-result-wins, the premature-done guard, quiet badge
 │   ├── test_model_personas.py    #   AI-Models cards, reserved-group casting guard, Cast fallback
+│   ├── test_login.py             #   /login form, rt_session cookie, Basic for scripts, safe next
 │   ├── test_persona_explorer.py  #   /personas explorer: filters, no AI-Models, .zip re-imports
 │   ├── test_site_homepage.py     #   homepage/ keeps its required links + the 404 redirect
 │   ├── test_orchestrate_form.py  #   /orchestrate inline JS ↔ markup, by string invariants

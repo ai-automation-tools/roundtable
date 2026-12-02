@@ -85,7 +85,7 @@ watch a run, stop it, or launch one.
 
 | Guide | Use it when you want… | Cost |
 |:---|:---|:---|
-| [**🌐 Reach it from your phone**](remote-access.md) | Your local Roundtable on any device signed into your Tailscale network — nothing on the public internet, nothing rebuilt. | One `tailscale serve` command. Optional basic auth behind it. |
+| [**🌐 Reach it from your phone**](remote-access.md) | Your local Roundtable on any device signed into your Tailscale network — nothing on the public internet, nothing rebuilt. | One `tailscale serve` command, and a sign-in page behind it. |
 
 ## 🔗 What pairs with these
 

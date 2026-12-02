@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import time
 
 import uvicorn
 from starlette.applications import Starlette
@@ -89,6 +90,7 @@ from web.api.setup import (  # noqa: E402
     api_setup_save,
     api_setup_seats,
 )
+from web.api import request_form  # noqa: E402
 from web.api.sync import api_ingest, api_since  # noqa: E402
 from web.assets import FAVICON_SVG, STATIC_DIR, CachedStaticFiles  # noqa: E402
 from web.avatars import avatar_response  # noqa: E402
@@ -114,6 +116,7 @@ from web.render.conversations import (  # noqa: E402
 )
 from web.render.extension import _render_extension_page  # noqa: E402
 from web.render.home import _render_homepage  # noqa: E402
+from web.render.login import render_login  # noqa: E402
 from web.render.orchestrate import (  # noqa: E402
     _render_orchestrate,
     _render_orchestrate_readonly,
@@ -158,6 +161,7 @@ from web.security import (  # noqa: E402,F401
     basic_auth_password,
     exposure_error,
 )
+from web import security as _security  # noqa: E402
 
 
 # ---------------------------------------------------------------------------
@@ -337,6 +341,42 @@ def battleground_arena_page(request: Request) -> Response:
     return HTMLResponse(_render_battleground_arena(data))
 
 
+def login_page(request: Request) -> Response:
+    """GET /login — the sign-in form. With no password set there is nothing
+    to sign in to, so it goes home."""
+    if not basic_auth_password():
+        return RedirectResponse("/", status_code=303)
+    nxt = _security.safe_next(request.query_params.get("next", ""))
+    return HTMLResponse(render_login(nxt))
+
+
+def login_submit(request: Request) -> Response:
+    """POST /login — check the form against the .env credentials, set the
+    session cookie, go where the visitor was headed."""
+    password = basic_auth_password()
+    if not password:
+        return RedirectResponse("/", status_code=303)
+    form = request_form(request)
+    nxt = _security.safe_next(str(form.get("next", "")))
+    user = _security.basic_auth_user()
+    if not _security.credentials_match(str(form.get("username", "")),
+                                       str(form.get("password", "")), user, password):
+        # ponytail: a fixed delay per wrong guess, not a lockout — the gate sits
+        # behind tailnet membership. Add per-client attempt counting if it ever doesn't.
+        time.sleep(_security.LOGIN_FAIL_DELAY)
+        return HTMLResponse(render_login(nxt, error=True), status_code=401)
+    response = RedirectResponse(nxt, status_code=303)
+    _security.set_session_cookie(response, request, user, password)
+    return response
+
+
+def logout(request: Request) -> Response:
+    """GET /logout — drop the session cookie, back to the form."""
+    response = RedirectResponse("/login", status_code=303)
+    response.delete_cookie(_security.SESSION_COOKIE, path="/")
+    return response
+
+
 def favicon(request: Request) -> Response:
     return Response(
         FAVICON_SVG,
@@ -425,6 +465,9 @@ routes = [
     Route("/api/battleground/arenas/{aid:int}/capture", api_bg_capture, methods=["POST"]),
     Route("/api/battleground/arenas/{aid:int}/delete", api_bg_delete_arena, methods=["POST"]),
     Route("/api/battleground/drafts/{did:int}/verdict", api_bg_verdict, methods=["POST"]),
+    Route("/login", login_page, methods=["GET"]),
+    Route("/login", login_submit, methods=["POST"]),
+    Route("/logout", logout),
     Route("/favicon.svg", favicon),
     Route("/avatars/{slug}", avatars),
     # Every page's CSS and JS (audit RT-34). Linked with ?v=<content hash>,

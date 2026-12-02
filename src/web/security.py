@@ -1,7 +1,8 @@
 """Auth middleware + env-flag middleware-stack assembly.
 
 Two independent gates, both off by default:
-``AGENT_CHAT_BASIC_AUTH_PASSWORD`` (HTTP basic; required once
+``AGENT_CHAT_BASIC_AUTH_PASSWORD`` (the ``/login`` form's session cookie, or
+HTTP basic for scripts; required once
 ``AGENT_CHAT_ALLOWED_HOSTS`` names a non-loopback host, see
 ``exposure_error``) and ``AGENT_CHAT_PUBLIC_READONLY`` (reject browser
 mutations — the hosted Fly-mirror posture).
@@ -16,11 +17,14 @@ HTML page, and — wherever writes are possible — the per-install write secret
 from __future__ import annotations
 
 import base64
+import hashlib
+import hmac
 import os
 import secrets
 import time
 from contextvars import ContextVar
 from pathlib import Path
+from urllib.parse import quote
 
 from starlette.middleware import Middleware
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -41,10 +45,11 @@ _ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
 _LOOPBACK_HOSTS = ("127.0.0.1", "localhost")
 
 
-def _env_file_value(name: str, path: Path = _ENV_FILE) -> str:
-    """``name``'s value in a KEY=VALUE .env file; empty when absent."""
+def _env_file_value(name: str, path: Path | None = None) -> str:
+    """``name``'s value in a KEY=VALUE .env file; empty when absent.
+    ``path`` defaults to ``_ENV_FILE``, looked up per call so tests can point it away."""
     try:
-        lines = path.read_text(encoding="utf-8-sig").splitlines()
+        lines = (path or _ENV_FILE).read_text(encoding="utf-8-sig").splitlines()
     except OSError:
         return ""
     for line in lines:
@@ -80,6 +85,12 @@ def basic_auth_password() -> str:
     return os.environ.get("AGENT_CHAT_BASIC_AUTH_PASSWORD") or _env_file_value(
         "AGENT_CHAT_BASIC_AUTH_PASSWORD"
     )
+
+
+def basic_auth_user() -> str:
+    """``AGENT_CHAT_BASIC_AUTH_USER`` (environment, then ``.env``); ``admin``."""
+    return (os.environ.get("AGENT_CHAT_BASIC_AUTH_USER")
+            or _env_file_value("AGENT_CHAT_BASIC_AUTH_USER") or "admin")
 
 
 def exposure_error() -> str | None:
@@ -161,7 +172,8 @@ class WriteSecretMiddleware(BaseHTTPMiddleware):
     change. A process that can GET a page, or read ``config/``, can still
     write; containing local agents is the seat sandbox's job, not this one.
 
-    Exempt: ``/api/ingest`` (its own bearer realm) and the AgentBattleground
+    Exempt: ``/api/ingest`` (its own bearer realm), ``/login`` (it checks the
+    password itself; a first visit may not hold the cookie yet) and the AgentBattleground
     bridge, whose handler requires the bridge token or a same-origin request
     carrying this secret (``battleground._authorized``). Not installed on the
     read-only mirror, which refuses every browser write anyway.
@@ -178,8 +190,8 @@ class WriteSecretMiddleware(BaseHTTPMiddleware):
                     httponly=True, samesite="strict", secure=https,
                 )
             return response
-        if (path in _BEARER_REALM_PATHS or path.startswith(_BATTLEGROUND_PREFIX)
-                or has_write_secret(request)):
+        if (path in _BEARER_REALM_PATHS or path in AUTH_PATHS
+                or path.startswith(_BATTLEGROUND_PREFIX) or has_write_secret(request)):
             return await call_next(request)
         return JSONResponse(
             {
@@ -194,52 +206,122 @@ class WriteSecretMiddleware(BaseHTTPMiddleware):
 
 
 # ---------------------------------------------------------------------------
-# Auth (HTTP Basic) — only active when AGENT_CHAT_BASIC_AUTH_PASSWORD is set
+# Auth — only active when AGENT_CHAT_BASIC_AUTH_PASSWORD is set: the /login
+# form's session cookie for browsers, HTTP Basic for scripts
 # ---------------------------------------------------------------------------
 
+SESSION_COOKIE = "rt_session"
+SESSION_TTL = 30 * 86400
+# Seconds a wrong password waits before the form comes back. Tests set it to 0.
+LOGIN_FAIL_DELAY = 1.0
+# Reachable without a session, and exempt from the write secret and the
+# JSON-body rule: the form posts form-encoded, before any cookie exists.
+AUTH_PATHS = frozenset({"/login", "/logout"})
+
+
+def credentials_match(user: str, password: str, want_user: str, want_password: str) -> bool:
+    """Constant-time check of both halves (both always compared)."""
+    ok_user = secrets.compare_digest(user.encode("utf-8"), want_user.encode("utf-8"))
+    ok_pwd = secrets.compare_digest(password.encode("utf-8"), want_password.encode("utf-8"))
+    return ok_user and ok_pwd
+
+
+def _session_mac(user: str, password: str, expires: int) -> str:
+    # Keyed on the password AND the per-install write secret: changing the
+    # password signs everyone out, and a stolen cookie can't be brute-forced
+    # offline for the password.
+    key = f"{write_secret()}\0{password}".encode("utf-8")
+    return hmac.new(key, f"{user}\0{expires}".encode("utf-8"), hashlib.sha256).hexdigest()
+
+
+def make_session(user: str, password: str, now: float | None = None) -> str:
+    """A session cookie value: ``<expiry epoch>.<hmac>``. Stateless — nothing
+    to store, and a restart keeps everyone signed in."""
+    expires = int(time.time() if now is None else now) + SESSION_TTL
+    return f"{expires}.{_session_mac(user, password, expires)}"
+
+
+def session_valid(token: str | None, user: str, password: str,
+                  now: float | None = None) -> bool:
+    expires, _, mac = (token or "").partition(".")
+    if not expires.isdigit() or int(expires) < (time.time() if now is None else now):
+        return False
+    return hmac.compare_digest(mac, _session_mac(user, password, int(expires)))
+
+
+def safe_next(target: str) -> str:
+    """Where to land after signing in: a path on this site, never another
+    origin (``//evil``, ``/\\evil``) and never the login page itself."""
+    if (not target.startswith("/") or target.startswith(("//", "/\\"))
+            or target.split("?", 1)[0] in AUTH_PATHS):
+        return "/"
+    return target
+
+
+def set_session_cookie(response: Response, request: Request, user: str, password: str) -> None:
+    https = request.headers.get("x-forwarded-proto", request.url.scheme) == "https"
+    # Lax, not Strict: a link into the app from a notification or chat must
+    # arrive signed in. Writes stay protected by the write secret (Strict).
+    response.set_cookie(
+        SESSION_COOKIE, make_session(user, password), max_age=SESSION_TTL, path="/",
+        httponly=True, samesite="lax", secure=https,
+    )
+
+
 class BasicAuthMiddleware(BaseHTTPMiddleware):
-    """Single shared-credential gate for the public Fly deploy.
+    """Single shared-credential gate (name kept for the tests and re-exports).
 
     Off by default. Enable by setting AGENT_CHAT_BASIC_AUTH_PASSWORD
     (and optionally AGENT_CHAT_BASIC_AUTH_USER, which defaults to
-    "admin"). For real multi-user auth, replace this with whatever
-    your platform fronts you with (Cloudflare Access, a Tailscale
-    identity policy, etc.). For phone access to a *local* instance,
-    ``tailscale serve`` over the loopback bind is the answer and this
-    gate is the optional second factor — docs/guides/remote-access.md.
+    "admin"). A browser signs in once at ``/login`` and carries the
+    ``rt_session`` cookie; a script sends HTTP Basic instead. A page request
+    without either is redirected to ``/login``; anything else gets 401,
+    with a Basic challenge only for non-browser clients — a challenge on a
+    page's own ``fetch`` would pop the browser's password dialog.
+
+    For real multi-user auth, replace this with whatever your platform
+    fronts you with (Cloudflare Access, a Tailscale identity policy, etc.).
+    For phone access to a *local* instance, ``tailscale serve`` over the
+    loopback bind is the answer and this gate is the second factor —
+    docs/guides/remote-access.md.
     """
 
     def __init__(self, app, username: str, password: str) -> None:
         super().__init__(app)
-        self._user_b = username.encode("utf-8")
-        self._pwd_b = password.encode("utf-8")
+        self._user = username
+        self._pwd = password
+
+    def _authorized(self, request: Request) -> bool:
+        if session_valid(request.cookies.get(SESSION_COOKIE), self._user, self._pwd):
+            return True
+        header = request.headers.get("authorization", "")
+        if not header.startswith("Basic "):
+            return False
+        try:
+            decoded = base64.b64decode(header[6:]).decode("utf-8", "replace")
+        except Exception:
+            return False
+        user, _, pwd = decoded.partition(":")
+        return credentials_match(user, pwd, self._user, self._pwd)
 
     async def dispatch(self, request: Request, call_next):
-        # /api/ingest is a separate auth realm (bearer token, validated in
-        # the route handler). Skip the basic-auth gate so machine-to-machine
-        # clients don't have to also know the human basic-auth password.
-        # /favicon.svg and /avatars/* are static, non-sensitive assets — let
-        # browsers fetch them for the auth-challenge tab itself so images show.
+        # /api/ingest and /api/since are a separate auth realm (bearer token,
+        # validated in the route handler). The login form, its stylesheets and
+        # scripts, the favicon and avatars must load before anyone signs in;
+        # /static is the public repo's own files.
         path = request.url.path
-        if (path in ("/api/ingest", "/api/since", "/favicon.svg")
-                or path.startswith("/avatars/")):
+        if (path in _BEARER_REALM_PATHS or path in AUTH_PATHS or path == "/favicon.svg"
+                or path.startswith(("/avatars/", "/static/"))
+                or self._authorized(request)):
             return await call_next(request)
-        header = request.headers.get("authorization", "")
-        if header.startswith("Basic "):
-            try:
-                decoded = base64.b64decode(header[6:]).decode("utf-8", "replace")
-                user, _, pwd = decoded.partition(":")
-                if (
-                    secrets.compare_digest(user.encode("utf-8"), self._user_b)
-                    and secrets.compare_digest(pwd.encode("utf-8"), self._pwd_b)
-                ):
-                    return await call_next(request)
-            except Exception:
-                pass
+        if request.method in ("GET", "HEAD") and not path.startswith("/api/"):
+            target = path + (f"?{request.url.query}" if request.url.query else "")
+            return RedirectResponse(f"/login?next={quote(target, safe='')}", status_code=303)
+        browser = "sec-fetch-mode" in request.headers
         return Response(
             "Authentication required.\n",
             status_code=401,
-            headers={"WWW-Authenticate": 'Basic realm="agent_chat"'},
+            headers={} if browser else {"WWW-Authenticate": 'Basic realm="roundtable"'},
             media_type="text/plain",
         )
 
@@ -300,6 +382,7 @@ class ReadOnlyMiddleware(BaseHTTPMiddleware):
         if (
             request.method not in _SAFE_METHODS
             and request.url.path not in _BEARER_REALM_PATHS
+            and request.url.path not in AUTH_PATHS
         ):
             return JSONResponse(
                 {
@@ -448,7 +531,7 @@ class CrossSiteWriteGuard(BaseHTTPMiddleware):
             or "transfer-encoding" in request.headers
         )
         media_type = request.headers.get("content-type", "").split(";")[0].strip().lower()
-        if has_body and media_type != "application/json":
+        if has_body and media_type != "application/json" and request.url.path not in AUTH_PATHS:
             return JSONResponse(
                 {"error": "request body must be application/json"}, status_code=415
             )
@@ -559,8 +642,9 @@ def _build_middleware() -> list[Middleware]:
     Both gates are off by default; local writes still need the write secret
     (``WriteSecretMiddleware``, innermost, absent on the read-only mirror):
 
-    * AGENT_CHAT_BASIC_AUTH_PASSWORD → require HTTP basic auth on every route
-      except the bearer/sync/static exceptions baked into BasicAuthMiddleware.
+    * AGENT_CHAT_BASIC_AUTH_PASSWORD → require a /login session (or HTTP basic)
+      on every route except the bearer/sync/static/login exceptions baked into
+      BasicAuthMiddleware.
     * AGENT_CHAT_PUBLIC_READONLY → block browser mutations (403) while leaving
       GETs and the bearer-gated /api/ingest sync realm open.
 
@@ -586,9 +670,8 @@ def _build_middleware() -> list[Middleware]:
     ]
     password = basic_auth_password()
     if password:
-        user = (os.environ.get("AGENT_CHAT_BASIC_AUTH_USER")
-                or _env_file_value("AGENT_CHAT_BASIC_AUTH_USER") or "admin")
-        stack.append(Middleware(BasicAuthMiddleware, username=user, password=password))
+        stack.append(Middleware(BasicAuthMiddleware, username=basic_auth_user(),
+                                password=password))
     if _env_truthy("AGENT_CHAT_PUBLIC_READONLY"):
         stack.append(Middleware(ReadOnlyMiddleware))
     else:
