@@ -141,8 +141,15 @@ AGENT_CHAT_BASIC_AUTH_USER=mike        # optional; defaults to admin
 
 Then restart the web UI. Keep it in `.env`, not in your user environment:
 every process the app starts, agent seats included, inherits the user
-environment. Two things to know:
+environment. A few things to know:
 
+- It's a **sign-in page**, not the browser's password pop-up. Any page you
+  open without being signed in sends you to `/login`, and signing in takes you
+  back where you were. Your password manager can fill and save it. You stay
+  signed in for 30 days; **Sign out** at the bottom of the rail ends it, and
+  changing the password signs every device out.
+- Scripts don't need the form: `curl -u admin:<password> …` (HTTP Basic) still
+  works.
 - It gates **every** address the process answers on, including `127.0.0.1` in
   your own browser. One process, one middleware.
 - `/api/ingest` and `/api/since` are exempt — they carry their own bearer token
@@ -202,7 +209,7 @@ tailscale serve --http=8765 off
 | Worked for months, then stopped, nothing changed | Node key expiry — the 180-day default. `Self.KeyExpiry` in `tailscale status --json`. Re-authenticate, then disable expiry for the PC. |
 | The URL changed by itself | The device name follows the Windows hostname; renaming the PC renames the URL. Pin the machine name in the admin console. Enabling HTTPS also changes the scheme. |
 | Live messages don't stream on the phone | They go over the same `/api/…/stream` SSE call the PC uses, so if the page loads, the stream works. If it doesn't, the phone's browser has backgrounded the tab — SSE reconnects on its own when you return. |
-| Browser asks for a password you never set | `AGENT_CHAT_BASIC_AUTH_PASSWORD` is set in `.env` or in the user environment (`[Environment]::GetEnvironmentVariable('AGENT_CHAT_BASIC_AUTH_PASSWORD','User')` shows the second; move it to `.env`). |
+| A sign-in page you never asked for | `AGENT_CHAT_BASIC_AUTH_PASSWORD` is set in `.env` or in the user environment (`[Environment]::GetEnvironmentVariable('AGENT_CHAT_BASIC_AUTH_PASSWORD','User')` shows the second; move it to `.env`). |
 | The web UI won't start: `refused to start: AGENT_CHAT_ALLOWED_HOSTS names …` | A tailnet name is allowed but no password is set. Add `AGENT_CHAT_BASIC_AUTH_PASSWORD` to `.env`. |
 | A button answers `missing write secret` | The browser dropped the app's cookie, or `config/web-write-secret` was replaced. Reload the page. |
 

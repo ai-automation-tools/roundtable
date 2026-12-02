@@ -16,3 +16,8 @@ def request_json(request: Request) -> Any:
     """``await request.json()`` for a sync handler running in the threadpool.
     Raises what ``request.json()`` raises (``ValueError`` on a bad body)."""
     return anyio.from_thread.run(request.json)
+
+
+def request_form(request: Request) -> Any:
+    """``await request.form()`` for a sync handler (the ``/login`` form)."""
+    return anyio.from_thread.run(request.form)

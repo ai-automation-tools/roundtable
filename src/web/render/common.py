@@ -10,7 +10,7 @@ from markdown_it import MarkdownIt
 
 from web.assets import MARK_SVG, stylesheets
 from web.assets import script as js_script
-from web.security import _is_public_readonly, csp_nonce
+from web.security import _is_public_readonly, basic_auth_password, csp_nonce
 
 
 # ---------------------------------------------------------------------------
@@ -182,6 +182,10 @@ _NAV_ICONS = {
         '<polyline points="9 22 9 12 15 12 15 22"/>'
     ),
     "res": '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+    "logout": (
+        '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>'
+        '<polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>'
+    ),
     # Puzzle piece — the browser extension.
     "extn": (
         '<path d="M10 3.5a2 2 0 1 1 4 0V5h3a1 1 0 0 1 1 1v3h1.5a2 2 0 1 1 0 4H18v3a1 1 0 0 1-1 1h-3v1.5'
@@ -374,6 +378,9 @@ def _sidebar(
     if extra_nav:
         items += '<span class="rail-sep" aria-hidden="true"></span>'
         items += "".join(btn(r) for r in extra_nav)
+    if basic_auth_password():  # signed in through /login: offer the way out
+        items += '<span class="rail-sep" aria-hidden="true"></span>'
+        items += btn(("logout", "Sign out", "/logout", "logout", "btn-logout", False))
     brand = (
         '<div class="rail-brand">'
         '<a class="rail-mark" href="/" aria-label="Roundtable &mdash; home">'

@@ -1618,7 +1618,7 @@ stack from two independent, default-off env flags:
 | Surface | Trigger env var | Status | Mechanism | Realm |
 |:---|:---|:---|:---|:---|
 | Browser **mutations** (any non-GET/HEAD/OPTIONS, except `/api/ingest`) | `AGENT_CHAT_PUBLIC_READONLY` | **on** for the Fly deploy (`fly.toml`); off locally | `ReadOnlyMiddleware` → `403 read-only deployment`. Keys off the HTTP method, so new mutation routes are covered automatically. | — |
-| Browser pages + JSON API | `AGENT_CHAT_BASIC_AUTH_PASSWORD` (environment, then `.env`) | off (unset); **required** when `AGENT_CHAT_ALLOWED_HOSTS` names a non-loopback host on a writable instance: `main()` refuses to start without it (`security.exposure_error()`, since 2026-11-22) | HTTP Basic via `BasicAuthMiddleware`, attached when the password is set. Username defaults to `admin`, override with `AGENT_CHAT_BASIC_AUTH_USER`. Listed first so it forms the outermost layer. | `roundtable` |
+| Browser pages + JSON API | `AGENT_CHAT_BASIC_AUTH_PASSWORD` (environment, then `.env`) | off (unset); **required** when `AGENT_CHAT_ALLOWED_HOSTS` names a non-loopback host on a writable instance: `main()` refuses to start without it (`security.exposure_error()`, since 2026-11-22) | `BasicAuthMiddleware`, attached when the password is set. A browser signs in at **`/login`** (a page request without a session is 303'd there with `?next=`) and gets `rt_session`: `HttpOnly`, `SameSite=Lax`, 30 days, `<expiry>.<HMAC-SHA256>` keyed on the write secret plus the password, so it needs no server state, survives a restart, and dies when the password changes. `/logout` (the rail's *Sign out* row) clears it. Scripts send HTTP Basic instead; a 401 carries the `WWW-Authenticate` challenge only when the request has no `Sec-Fetch-Mode` header, so a page's own `fetch` never pops the browser dialog. A wrong password waits `LOGIN_FAIL_DELAY` (1 s). Username defaults to `admin`, override with `AGENT_CHAT_BASIC_AUTH_USER`. Listed first so it forms the outermost layer. | `roundtable` |
 | `/api/ingest` | `AGENT_CHAT_INGEST_TOKEN` | active when env var set | `Authorization: Bearer <token>`, constant-time compared. | `agent_chat_ingest` |
 
 Read-only mode is the public-safety baseline (it stops data loss without a
@@ -1685,7 +1685,7 @@ rail.
 | Bind address | `--host` or `$HOST` | `127.0.0.1` |
 | Port | `--port` or `$PORT` | `8765` |
 | Public read-only mode | `$AGENT_CHAT_PUBLIC_READONLY` | unset → off (writable) locally; `"1"` on the Fly deploy → browser mutations return `403` |
-| Basic auth password | `$AGENT_CHAT_BASIC_AUTH_PASSWORD`, then `.env` | unset → gate off (startup refused if `AGENT_CHAT_ALLOWED_HOSTS` has a non-loopback name and the instance is writable); set → HTTP Basic attached |
+| Basic auth password | `$AGENT_CHAT_BASIC_AUTH_PASSWORD`, then `.env` | unset → gate off (startup refused if `AGENT_CHAT_ALLOWED_HOSTS` has a non-loopback name and the instance is writable); set → the `/login` form (and HTTP Basic for scripts) attached |
 | Basic auth user | `$AGENT_CHAT_BASIC_AUTH_USER`, then `.env` | `admin` |
 | Write secret | `config/web-write-secret` | generated on first use; the browser sends it back as the `rt_write` cookie, a script as `X-Roundtable-Write` |
 | Ingest token | `$AGENT_CHAT_INGEST_TOKEN` | unset → ingest off (404) |

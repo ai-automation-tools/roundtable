@@ -6,6 +6,13 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 
 ## Unreleased
 
+### Added: a sign-in page instead of the browser's password pop-up
+
+- With `AGENT_CHAT_BASIC_AUTH_PASSWORD` set, a page you open while signed out now sends you to **`/login`**, a normal username and password form that password managers can fill. Signing in takes you back to the page you asked for (`?next=`, same-site paths only) and sets an `rt_session` cookie (`HttpOnly`, `SameSite=Lax`, 30 days). The cookie is signed with the per-install write secret plus the password, so nothing is stored on the server, a restart keeps you signed in, and changing the password signs every device out. **Sign out** sits at the bottom of the rail.
+- Scripts still use HTTP Basic (`curl -u`). A 401 carries the `WWW-Authenticate` challenge only for non-browser clients, so an expired session never pops the old dialog from a page's own `fetch`.
+- A wrong password waits a second before the form comes back. `/login` is exempt from the write secret and the JSON-body rule, because it posts a native form before any cookie exists. The cross-site `Origin` check still applies.
+- Same `.env` settings as before, so there's nothing to migrate. New `tests/test_login.py`; `security._ENV_FILE` is now read per call so a test can point it away from the operator's `.env`.
+
 ### Changed — roadmap sweep, 2026-11-28
 
 - *Roadmap*: added the standard `## 🚦 Public release` checklist above `## After public release`, every line ticked from what the repo shows (CI as a required check, `SECURITY.md`, `LICENSE`, live URL). Noted the weekly off-disk backup copy (#321) on RT-12 and the partial skill rename (#330, #331) on *Rename the `agent-chat` skill family*; both items stay open.
