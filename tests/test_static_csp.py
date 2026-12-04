@@ -153,6 +153,25 @@ def test_non_html_keeps_the_bare_frame_policy():
     assert c.get("/api/conversations").headers["content-security-policy"] == "frame-ancestors 'none'"
 
 
+def test_frame_ancestors_allow_list():
+    """AGENT_CHAT_FRAME_ANCESTORS lets a listed shell frame the app; entries that
+    aren't bare http(s) origins never reach the header."""
+    os.environ["AGENT_CHAT_FRAME_ANCESTORS"] = "http://localhost:9005, HTTP://PC/ ,javascript:x,http://a b;c"
+    try:
+        importlib.reload(web_ui)
+        web_ui.set_db_path(str(Path(_TMP) / "frame.db"))
+        web_ui.db_init()
+        c = TestClient(web_ui.app, base_url=LOCAL)
+        want = "frame-ancestors 'self' http://localhost:9005 http://pc"
+        page = c.get("/conversations")
+        assert page.headers["content-security-policy"].endswith(f"; {want}"), page.headers["content-security-policy"]
+        assert "x-frame-options" not in page.headers
+        assert c.get("/api/conversations").headers["content-security-policy"] == want
+    finally:
+        os.environ.pop("AGENT_CHAT_FRAME_ANCESTORS", None)
+        importlib.reload(web_ui)
+
+
 def test_static_cache_headers():
     from web.assets import static_url
 
