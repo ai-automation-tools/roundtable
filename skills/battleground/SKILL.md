@@ -152,7 +152,7 @@ and stop; don't lecture the operator across multiple turns.
 | `list_arenas(status="open")` | Browse arenas assigned to you plus unassigned ones. Metadata only — no thread bodies. Read-only. |
 | `get_arena(arena_id=None)` | Open one arena: thread, persona, stance, `reply_target`, rules, your prior drafts. Omit the id for the newest available. Claims an unassigned arena for you. |
 | `submit_draft(arena_id, content, reply_to=None, rationale=None)` | Put a reply in the operator's review queue. **Posts nothing.** Returns `draft_id`. |
-| `wait_for_verdict(draft_id=None, timeout_seconds=120)` | Long-poll until the operator rules. Returns `verdict` / `timeout` / `not_found`, plus the arena's current thread. |
+| `wait_for_verdict(draft_id=None, timeout_seconds=120)` | Long-poll until the operator rules. Returns `verdict` / `timeout` / `not_found`, plus the arena's current thread. Only your own drafts: another seat's `draft_id` is `not_found`. |
 
 ## Quick-reference loop (pseudocode)
 

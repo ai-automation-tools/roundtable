@@ -1565,11 +1565,17 @@ def _pick_arena(conn: sqlite3.Connection, arena_id: Optional[int]) -> Optional[s
 
 
 def _read_verdict(draft_id: Optional[int]) -> dict[str, Any]:
-    """One read of a draft's review state — the body of wait_for_verdict's loop."""
+    """One read of a draft's review state — the body of wait_for_verdict's loop.
+
+    Both branches are scoped to ``AGENT_ID``: a seat may only watch its own
+    drafts, so another seat's id reads as ``not_found`` (its content, verdict
+    note and the operator's edit stay with the seat that wrote it).
+    """
     with db_connect() as conn:
         if draft_id is not None:
             draft = conn.execute(
-                "SELECT * FROM battleground_drafts WHERE id = ?", (draft_id,)
+                "SELECT * FROM battleground_drafts WHERE id = ? AND agent_id = ?",
+                (draft_id, AGENT_ID),
             ).fetchone()
         else:
             draft = conn.execute(

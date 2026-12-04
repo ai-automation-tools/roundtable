@@ -7,7 +7,7 @@
     "output": "docs/diagrams/process-flow.html",
     "repository": {
       "url": "https://github.com/ai-automation-tools/roundtable.git",
-      "revision": "48c9af2f780298ecb159f68a06c1ec8454c41a2c"
+      "revision": "80382000dcb96aa9acb5d39aa13127865e98ac9d"
     }
   },
   "lanes": [

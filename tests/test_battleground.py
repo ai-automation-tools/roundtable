@@ -1080,6 +1080,46 @@ def test_mcp_get_arena_hands_over_the_operators_reply_target():
             mcp.AGENT_ID, mcp.DB_PATH = saved_agent, saved_db
 
 
+def test_mcp_wait_for_verdict_by_id_is_scoped_to_the_callers_seat():
+    """Seat B naming seat A's draft id gets "no draft found", not A's draft,
+    verdict note or the operator's edit — even once the draft has a verdict."""
+    import asyncio
+
+    import agent_chat_mcp as mcp
+
+    with _Env() as env:
+        arena = _open_arena(env.client, agent_id="codex")
+        draft = web_db.bg_create_draft(
+            arena_id=arena["id"], agent_id="codex", content="Seat A's private draft."
+        )
+        env.client.post(
+            f"/api/battleground/drafts/{draft['id']}/verdict",
+            json={"verdict": "rejected", "note": "Seat A's revision brief."},
+        )
+        saved_agent, saved_db = mcp.AGENT_ID, mcp.DB_PATH
+        mcp.DB_PATH = env.db_path
+        try:
+            mcp.AGENT_ID = "claude-code"
+            raw = asyncio.run(mcp.wait_for_verdict(
+                mcp.WaitForVerdictInput(draft_id=draft["id"], timeout_seconds=5)
+            ))
+            other = _mcp_json(raw)
+            assert other["status"] == "not_found"
+            assert "No draft found" in other["message"]
+            assert "Seat A" not in raw
+
+            # The owning seat still reads it by id.
+            mcp.AGENT_ID = "codex"
+            own = _mcp_json(asyncio.run(mcp.wait_for_verdict(
+                mcp.WaitForVerdictInput(draft_id=draft["id"], timeout_seconds=5)
+            )))
+            assert own["status"] == "verdict"
+            assert own["verdict"] == "rejected"
+            assert own["your_draft"] == "Seat A's private draft."
+        finally:
+            mcp.AGENT_ID, mcp.DB_PATH = saved_agent, saved_db
+
+
 def test_mcp_reports_no_arena_cleanly():
     import asyncio
 

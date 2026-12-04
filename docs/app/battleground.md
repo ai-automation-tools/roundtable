@@ -148,7 +148,7 @@ Persona bodies follow the *snapshot* rule instead (`persona_body` is copied onto
 
 **Rule 7 (`write like a person`)** carries the distilled [`humanizer`](../../skills/humanizer/SKILL.md) guidance and is explicitly subordinate to rule 3 — humanizing the prose never means hiding that an AI wrote it, and the disclosure suffix is appended at insert time regardless of what the agent drafted.
 
-`wait_for_verdict` returns the arena's current thread alongside the verdict, and sets `operator_edited` when `posted_text` differs from what the agent wrote — so the agent can match the voice that actually shipped.
+`wait_for_verdict` reads only the caller's own drafts — with a `draft_id` too, so another seat's id answers `not_found` rather than its draft and the operator's note. It returns the arena's current thread alongside the verdict, and sets `operator_edited` when `posted_text` differs from what the agent wrote — so the agent can match the voice that actually shipped.
 
 ### Custom personas
 
