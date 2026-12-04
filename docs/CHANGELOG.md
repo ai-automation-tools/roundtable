@@ -6,6 +6,11 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 
 ## Unreleased
 
+### Added: an allow-list for showing the web UI in a frame
+
+- `AGENT_CHAT_FRAME_ANCESTORS` (environment or `.env`, comma-separated origins) lets the listed pages frame the web UI, such as a local app switcher. Each response then carries `frame-ancestors 'self'` plus those origins and drops `X-Frame-Options`. An entry that isn't a bare http(s) origin is ignored. Unset, which is the hosted mirror's setting, nothing changes: `frame-ancestors 'none'` and `X-Frame-Options: DENY`.
+- New case in `tests/test_static_csp.py`.
+
 ### Added: a sign-in page instead of the browser's password pop-up
 
 - With `AGENT_CHAT_BASIC_AUTH_PASSWORD` set, a page you open while signed out now sends you to **`/login`**, a normal username and password form that password managers can fill. Signing in takes you back to the page you asked for (`?next=`, same-site paths only) and sets an `rt_session` cookie (`HttpOnly`, `SameSite=Lax`, 30 days). The cookie is signed with the per-install write secret plus the password, so nothing is stored on the server, a restart keeps you signed in, and changing the password signs every device out. **Sign out** sits at the bottom of the rail.

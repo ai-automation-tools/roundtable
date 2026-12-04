@@ -20,6 +20,7 @@ import base64
 import hashlib
 import hmac
 import os
+import re
 import secrets
 import time
 from contextvars import ContextVar
@@ -74,6 +75,21 @@ def allowed_hosts() -> list[str]:
     )
     extra = [h.strip().lower() for h in raw.split(",")]
     return [*_LOOPBACK_HOSTS, *(h for h in extra if h and h != "*")]
+
+
+_ORIGIN_RE = re.compile(r"https?://[a-z0-9.-]+(:\d{1,5})?")
+
+
+def frame_ancestors() -> list[str]:
+    """Origins allowed to show the app in a frame: the comma-separated
+    ``AGENT_CHAT_FRAME_ANCESTORS`` (environment first, then ``.env``), such as
+    a local Suite shell. An entry that isn't a bare http(s) origin is dropped,
+    so nothing else reaches the header. Empty, nothing may frame the app."""
+    raw = os.environ.get("AGENT_CHAT_FRAME_ANCESTORS") or _env_file_value(
+        "AGENT_CHAT_FRAME_ANCESTORS"
+    )
+    entries = (e.strip().lower().rstrip("/") for e in raw.split(","))
+    return [e for e in entries if _ORIGIN_RE.fullmatch(e)]
 
 
 def basic_auth_password() -> str:
@@ -554,7 +570,7 @@ def csp_nonce() -> str:
     return _CSP_NONCE.get()
 
 
-def content_security_policy(nonce: str) -> str:
+def content_security_policy(nonce: str, ancestors: str = "'none'") -> str:
     """The policy every HTML page is served with, local and hosted alike.
 
     Scripts: same-origin files under /static plus anything carrying this
@@ -581,14 +597,24 @@ def content_security_policy(nonce: str) -> str:
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
-        "frame-ancestors 'none'",
+        f"frame-ancestors {ancestors}",
     ))
 
 
 class SecurityHeadersMiddleware(BaseHTTPMiddleware):
     """Baseline response headers. ``setdefault`` so a route's own CSP wins
     (avatars set one). HTML gets the full nonce policy; anything else keeps
-    ``frame-ancestors 'none'``. HSTS only when the request arrived over HTTPS."""
+    just the ``frame-ancestors`` line. HSTS only when the request arrived over HTTPS.
+
+    Framing: ``'none'`` plus ``X-Frame-Options: DENY`` unless
+    ``AGENT_CHAT_FRAME_ANCESTORS`` lists origins, read once at startup; then
+    ``'self'`` and those origins, and no ``X-Frame-Options`` (it can't name them)."""
+
+    def __init__(self, app):
+        super().__init__(app)
+        allowed = frame_ancestors()
+        self.ancestors = " ".join(["'self'", *allowed]) if allowed else "'none'"
+        self.deny = not allowed
 
     async def dispatch(self, request: Request, call_next):
         token = _CSP_NONCE.set(secrets.token_urlsafe(18))
@@ -599,12 +625,13 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
             _CSP_NONCE.reset(token)
         h = response.headers
         h.setdefault("X-Content-Type-Options", "nosniff")
-        h.setdefault("X-Frame-Options", "DENY")
+        if self.deny:
+            h.setdefault("X-Frame-Options", "DENY")
         h.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
         if h.get("content-type", "").startswith("text/html"):
-            h.setdefault("Content-Security-Policy", content_security_policy(nonce))
+            h.setdefault("Content-Security-Policy", content_security_policy(nonce, self.ancestors))
         else:
-            h.setdefault("Content-Security-Policy", "frame-ancestors 'none'")
+            h.setdefault("Content-Security-Policy", f"frame-ancestors {self.ancestors}")
         if request.headers.get("x-forwarded-proto", request.url.scheme) == "https":
             h.setdefault("Strict-Transport-Security", "max-age=31536000")
         return response
