@@ -134,6 +134,11 @@ html.rail-collapsed .rail-glabel { display: none; }
    of the window. Fixed, not sticky, because the rail it sits over is fixed
    too; <body> pays for the height in padding so nothing hides underneath. */
 body { padding-top: var(--srcbar-h); }
+/* Inside the Suite app switcher (html.embed, set by js/boot.js) the shell's own bar
+   replaces the source bar and the theme switch. */
+html.embed { --srcbar-h: 0px; }
+html.embed .src-bar, html.embed .theme-toggle { display: none; }
+
 .src-bar {
   position: fixed; top: 0; left: 0; right: 0; z-index: 70;
   height: var(--srcbar-h);

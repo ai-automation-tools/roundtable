@@ -6,6 +6,10 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 
 ## Unreleased
 
+### Added: the Suite embed contract
+
+- Opened as `?embed=1` inside a frame whose page is on the same host (the Suite app switcher, at `localhost` or the tailnet name), the web UI hides the source bar and the Light / Dark switch, says `ready`, reports each page as a `route`, takes the switcher's `theme`, and hands it its shortcuts (Alt+S, Alt+0…9) as `key` messages (contract v2). `js/boot.js` remembers embed mode for the rest of the frame's visit, sign-in page included, since links inside don't carry `?embed=1`; `js/shell.js` (`initSuite`) does the talking. A parent on another host is never posted to or listened to.
+
 ### Added: an allow-list for showing the web UI in a frame
 
 - `AGENT_CHAT_FRAME_ANCESTORS` (environment or `.env`, comma-separated origins) lets the listed pages frame the web UI, such as a local app switcher. Each response then carries `frame-ancestors 'self'` plus those origins and drops `X-Frame-Options`. An entry that isn't a bare http(s) origin is ignored. Unset, which is the hosted mirror's setting, nothing changes: `frame-ancestors 'none'` and `X-Frame-Options: DENY`.
