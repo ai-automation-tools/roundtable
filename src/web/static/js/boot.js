@@ -20,6 +20,19 @@
   // `rail-collapsed` is restored here so the sidebar can't paint open and
   // then snap shut on DOMContentLoaded.
   r.classList.add('js');
+
+  // Inside the Suite app switcher (`?embed=1` in a frame), its own chrome replaces the
+  // source bar and the theme switch (css/topbar.css), and js/shell.js talks to it.
+  // `?embed=1` is on the first page only, so the frame remembers it for the visit. Signed
+  // out, that page is /login?next=/?embed=1, so the flag is looked for in `next` too.
+  if (window.parent !== window) {
+    try {
+      var q = new URLSearchParams(location.search);
+      var next = new URLSearchParams((q.get('next') || '').split('?')[1] || '');
+      if (q.get('embed') === '1' || next.get('embed') === '1') sessionStorage.setItem('suite.embed', '1');
+      if (sessionStorage.getItem('suite.embed') === '1') r.classList.add('embed');
+    } catch (_) {}
+  }
   try { if (localStorage.getItem('ab-rail') === '0') r.classList.add('rail-collapsed'); } catch (_) {}
 
   // The web-font stylesheet must not block first paint (audit RT-41). The page

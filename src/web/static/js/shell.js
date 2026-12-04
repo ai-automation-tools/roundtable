@@ -19,7 +19,7 @@
   // `return` early on no #cmdk, which would now also skip the reveals and the
   // sidebar toggle below it.
   ready(function () {
-    [initTheme, initPill, initPalette, initReveals, initRail, initSpot, initFocus].forEach(function (fn) {
+    [initTheme, initSuite, initPill, initPalette, initReveals, initRail, initSpot, initFocus].forEach(function (fn) {
       try { fn(); } catch (e) { if (window.console) console.error('[agent-chat] ' + fn.name, e); }
     });
   });
@@ -375,6 +375,52 @@
       syncRail();
     });
     syncRail();
+  }
+
+  /* ================= Suite embed contract v2 =================
+     Inside the Suite app switcher (html.embed, set by js/boot.js): say `ready`, report
+     each page and hash as a `route`, take the shell's `theme`, and hand it its shortcuts
+     (Alt+S, Alt+0…9). Only a parent on this page's own host counts as the shell: Suite
+     frames its apps at localhost or the tailnet name, each on its own port. */
+  function suiteOrigin() {
+    var o = location.ancestorOrigins && location.ancestorOrigins[0];
+    try {
+      if (!o || o === 'null') o = new URL(d.referrer).origin;
+      return new URL(o).hostname === location.hostname ? o : null;
+    } catch (e) { return null; }
+  }
+
+  function initSuite() {
+    if (!d.documentElement.classList.contains('embed')) return;
+    var shell = suiteOrigin();
+    if (!shell) return;
+    function tell(msg) {
+      msg.suite = 1;
+      msg.contract = 2;
+      window.parent.postMessage(msg, shell);
+    }
+    function route() { tell({ type: 'route', path: location.pathname + location.search + location.hash }); }
+    window.addEventListener('message', function (e) {
+      var m = e.data;
+      if (e.source !== window.parent || e.origin !== shell || !m || m.suite !== 1 || m.type !== 'theme') return;
+      if (m.value !== 'light' && m.value !== 'dark') return;
+      var html = d.documentElement;
+      html.classList.remove('light', 'dark');
+      html.classList.add(m.value);
+      try { localStorage.setItem('agent-chat.theme', m.value); } catch (err) {}
+      var meta = d.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', m.value === 'light' ? '#fafafa' : '#060606');
+    });
+    window.addEventListener('keydown', function (e) {
+      if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      var key = e.code === 'KeyS' ? 's' : /^Digit\d$/.test(e.code) ? e.code.slice(5) : null;
+      if (!key) return;
+      e.preventDefault();
+      tell({ type: 'key', key: key });
+    });
+    window.addEventListener('hashchange', route);
+    tell({ type: 'ready', app: 'roundtable' });
+    route();
   }
 
   /* ================= theme switch =================
