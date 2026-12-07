@@ -4,8 +4,8 @@
   "status": "current",
   "command": "deliver",
   "type": "workflow",
-  "input": "D:\\AI_Agents\\Projects\\Mikes_AI_Lab\\Repos\\AI-Automation-Tools\\Live_Apps\\.Agent-Chat-roadmap-run\\docs\\diagrams\\process-flow.json",
-  "output": "D:\\AI_Agents\\Projects\\Mikes_AI_Lab\\Repos\\AI-Automation-Tools\\Live_Apps\\.Agent-Chat-roadmap-run\\docs\\diagrams\\process-flow.html",
+  "input": "docs/diagrams/process-flow.json",
+  "output": "docs/diagrams/process-flow.html",
   "specification": {
     "sha256": "4b8a406cacb811fe335b3b1e94516f2593bdc27801cbd1e71a16ce9bca8a3996",
     "bytes": 9237
