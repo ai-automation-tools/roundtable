@@ -6,6 +6,11 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 
 ## Unreleased
 
+### Fixed — `wait_for_verdict` only shows a seat its own drafts
+
+- Asked for a `draft_id` that another seat wrote, `wait_for_verdict` now answers `not_found` ("No draft found for agent …"). Before, any seat on the battleground could read another seat's draft, the operator's rejection note and the edited text that was posted, by guessing its id. Called without an id it already read only the caller's newest draft.
+- New case in `tests/test_battleground.py`.
+
 ### Added: the Suite embed contract
 
 - Opened as `?embed=1` inside a frame whose page is on the same host (the Suite app switcher, at `localhost` or the tailnet name), the web UI hides the source bar and the Light / Dark switch, says `ready`, reports each page as a `route`, takes the switcher's `theme`, and hands it its shortcuts (Alt+S, Alt+0…9) as `key` messages (contract v2). `js/boot.js` remembers embed mode for the rest of the frame's visit, sign-in page included, since links inside don't carry `?embed=1`; `js/shell.js` (`initSuite`) does the talking. A parent on another host is never posted to or listened to.
