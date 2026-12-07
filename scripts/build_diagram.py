@@ -141,6 +141,10 @@ def build(pin_head: bool, script: Path) -> None:
             f"Archify finalize failed; see {rel(BUILD_DIR)}/{STEM}.finalize-summary.json\n"
             + result.stdout[-2000:]
         )
+    # Archify records absolute paths, which would publish the builder's local folder layout.
+    receipt = json.loads(RECEIPT.read_text(encoding="utf-8"))
+    receipt["input"], receipt["output"] = SOURCE.relative_to(ROOT).as_posix(), HTML.relative_to(ROOT).as_posix()
+    RECEIPT.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     visual = archify(
         script, "visual-check", rel(HTML), "--summary", "--out-dir", rel(BUILD_DIR / "visual")
     )
