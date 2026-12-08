@@ -101,7 +101,7 @@ class CachedStaticFiles(StaticFiles):
 # pictogram stroked in its colour (cyan #22d3ee for Roundtable — the same
 # glyph and colour as its tile on the homepage). Every site's icon is built
 # the same way; the canonical set lives in the Documents vault at
-# Mikes-AI-Lab/Custom-Domains/Shared-Hosting/Icons/ (agent-chat.svg is this one).
+# Mikes-AI-Lab/mikesailab-docs/Shared-Hosting/Icons/ (agent-chat.svg is this one).
 # It replaced "Panel", the three-figure emerald mark from 2026-08-13.
 #
 # Mirror any change into
