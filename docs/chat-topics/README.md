@@ -83,10 +83,10 @@ prompt library has a paste-ready prompt for finding topics that haven't run yet.
 
 | Doc | Why |
 |:---|:---|
-| [`../guides/debate.md`](../guides/debate.md) | Running a debate: the seats a debate topic is written for. |
-| [`../guides/podcast.md`](../guides/podcast.md) | Running a podcast: the host and guest seats a podcast topic is written for. |
-| [`../guides/collaborate.md`](../guides/collaborate.md) | Running a collaboration: the facilitator, the presets and the `signal='result'` deliverable. |
-| [`../guides/auto-debate.md`](../guides/auto-debate.md) | The `-Topic` flag and everything else `debate.ps1` accepts. |
+| [Run a debate](https://roundtable.ai-automation-tools.dev/docs/debate.html) | Running a debate: the seats a debate topic is written for. |
+| [Run a podcast](https://roundtable.ai-automation-tools.dev/docs/podcast.html) | Running a podcast: the host and guest seats a podcast topic is written for. |
+| [Run a collaboration](https://roundtable.ai-automation-tools.dev/docs/collaborate.html) | Running a collaboration: the facilitator, the presets and the `signal='result'` deliverable. |
+| [Auto-debate](https://roundtable.ai-automation-tools.dev/docs/auto-debate.html) | The `-Topic` flag and everything else `debate.ps1` accepts. |
 | [`../../prompts/Auto-Debate/README.md`](../../prompts/Auto-Debate/README.md) | Paste-ready prompts that launch a debate on a chosen topic. |
 | [`../app/personas.md`](../app/personas.md) | Who argues about them — the persona registry. |
 

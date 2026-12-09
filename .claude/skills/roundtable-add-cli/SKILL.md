@@ -70,7 +70,7 @@ Do these in order. **Reference every list by its symbol name, not by line number
 10. `.gitignore` → add a `!`-unignore exception if the config lives in an otherwise-ignored dotfolder (follow the existing antigravity/opencode pattern).
 
 **Docs:**
-11. `README.md` (the CLI-registration table + the supported-CLIs badge), `docs/cli-mcp-config/README.md` (the three CLI tables), a **new** `docs/cli-mcp-config/per-cli/<id>.md`, `AGENTS.md` (intro paragraph + the repo-tree `agents/CLIs/` annotation + this skill list if relevant), `docs/guides/start-new-chat.md` (per-CLI config bullet), `docs/CHANGELOG.md` (new entry — copy the OpenCode entry as a template), `docs/ROADMAP.md` (close any matching item Open→Done with today's date).
+11. `README.md` (the CLI-registration table + the supported-CLIs badge), `homepage/docs/mcp-config.html` (the three CLI tables), a **new** `homepage/docs/cli-<id>.html` (in every page's sidebar), `AGENTS.md` (intro paragraph + the repo-tree `agents/CLIs/` annotation + this skill list if relevant), `homepage/docs/start-new-chat.html` (per-CLI config bullet), `docs/CHANGELOG.md` (new entry — copy the OpenCode entry as a template), `docs/ROADMAP.md` (close any matching item Open→Done with today's date).
 
 ## Step 5 — Verify
 

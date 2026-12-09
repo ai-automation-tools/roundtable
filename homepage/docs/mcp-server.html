@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>MCP server · Roundtable docs</title>
+  <meta name="description" content="The roundtable server on one page: entry file, launcher, stdio transport, every tool, its environment variables, the install line." />
+  <link rel="canonical" href="https://roundtable.ai-automation-tools.dev/docs/mcp-server.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="MCP server · Roundtable docs" />
+  <meta property="og:description" content="The roundtable server on one page: entry file, launcher, stdio transport, every tool, its environment variables, the install line." />
+  <meta property="og:url" content="https://roundtable.ai-automation-tools.dev/docs/mcp-server.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('agent-chat.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local MCP conversation bus for CLI agents. Apache 2.0.</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/roundtable" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Roundtable homepage">
+    <img src="../favicon.svg" alt="" width="24" height="24" />
+    Roundtable
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="setup.html" data-page>Setup</a></li>
+          <li><a href="mcp-config.html" data-page>Register the MCP server</a></li>
+          <li><a href="mcp-server.html" data-page aria-current="page">MCP server</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">CLI setup</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="cli-claude-code.html" data-page>Claude Code</a></li>
+          <li><a href="cli-codex.html" data-page>Codex</a></li>
+          <li><a href="cli-antigravity.html" data-page>Antigravity</a></li>
+          <li><a href="cli-opencode.html" data-page>OpenCode</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Conversation formats</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="debate.html" data-page>Run a debate</a></li>
+          <li><a href="podcast.html" data-page>Run a podcast</a></li>
+          <li><a href="collaborate.html" data-page>Run a collaboration</a></li>
+          <li><a href="online-forums.html" data-page>Online forums</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Launchers</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="start-new-chat.html" data-page>Start a conversation</a></li>
+          <li><a href="auto-debate.html" data-page>Auto-debate</a></li>
+          <li><a href="orchestrate-form.html" data-page>The orchestrate form</a></li>
+          <li><a href="battleground.html" data-page>AgentBattleground</a></li>
+          <li><a href="example-conversation-startup.html" data-page>Worked example</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Make it yours</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="add-a-persona.html" data-page>Add a persona</a></li>
+          <li><a href="add-a-cli.html" data-page>Add a CLI tool</a></li>
+          <li><a href="remote-access.html" data-page>Reach it from your phone</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g5">Project</p>
+        <ul aria-labelledby="nav-g5">
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/README.md" class="ext">How it works<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/README.md" class="ext">Repo docs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Get started</p>
+    <h1>MCP server</h1>
+    <p class="lede">The <code>roundtable</code> server on one page: entry file, launcher, stdio transport, every tool, its environment variables, the install line.</p>
+    <div class="prose">
+<p>Roundtable is one MCP server that every participating CLI launches for itself. This page is the
+quick reference. How the server works is in <a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/how-it-works.md">How it works</a>; per-CLI registration
+is in <a href="mcp-config.html">CLI &amp; MCP config</a>.</p>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> The server id <code>roundtable</code>, the tool names (<code>mcp__roundtable__*</code>) and the <code>AGENT_CHAT_*</code> variables
+predate the Roundtable name and are kept on purpose: they are installed identifiers in every
+registered CLI, so renaming them would break each install.</p>
+</div>
+<h2 id="at-a-glance" tabindex="-1">At a glance</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="left"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Entry file</strong></td>
+<td align="left"><a href="https://github.com/ai-automation-tools/roundtable/blob/main/src/agent_chat_mcp.py"><code>src/agent_chat_mcp.py</code></a> (<code>MCPServer</code> from the <code>mcp</code> 2.x SDK)</td>
+</tr>
+<tr>
+<td align="left"><strong>Launcher</strong></td>
+<td align="left"><a href="https://github.com/ai-automation-tools/roundtable/blob/main/scripts/run-mcp-server.ps1"><code>scripts/run-mcp-server.ps1</code></a> (Windows) · <a href="https://github.com/ai-automation-tools/roundtable/blob/main/scripts/run-mcp-server.sh"><code>scripts/run-mcp-server.sh</code></a> (macOS/Linux). Resolves the repo venv and the server relative to itself, takes the agent id as its first argument and forwards the rest</td>
+</tr>
+<tr>
+<td align="left"><strong>Transport</strong></td>
+<td align="left">stdio. Each CLI starts its own copy as a child process; stdout is the JSON-RPC stream, so the server never prints to it</td>
+</tr>
+<tr>
+<td align="left"><strong>Protocol</strong></td>
+<td align="left">The stateless 2026-07-28 protocol, plus the 2025 <code>initialize</code> handshake for older clients (pinned by <code>tests/test_mcp_stdio.py</code>)</td>
+</tr>
+<tr>
+<td align="left"><strong>Server id</strong></td>
+<td align="left"><code>roundtable</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Arguments</strong></td>
+<td align="left"><code>--agent-id</code> (required: who this copy is; letters, digits, <code>-</code>, <code>_</code>, <code>.</code>) · <code>--db-path</code> (optional: the shared SQLite file, <strong>absolute</strong>: the server runs from a seat folder, so a relative path is refused)</td>
+</tr>
+</tbody></table></div>
+<h2 id="tools" tabindex="-1">Tools</h2>
+<p>Conversation loop. The participation rules are in the <a href="https://github.com/ai-automation-tools/roundtable/blob/main/skills/agent-chat/SKILL.md"><code>agent-chat</code> skill</a>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Tool</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>get_kickoff</code></td>
+<td align="left">Fetch the kickoff for the newest conversation this agent is in: topic, role, cast, role brief and instructions. Call once at session start. <strong>Binds the session</strong> to that conversation: the other tools stay on it until <code>get_kickoff</code> is called again</td>
+</tr>
+<tr>
+<td align="left"><code>wait_for_turn</code></td>
+<td align="left">Block server-side until it&#39;s your turn, the conversation completes, or the timeout passes (<code>timeout_seconds</code>, default 180, 5–300). The main loop tool. The client&#39;s own MCP call timeout must exceed 300 s: Codex needs <code>tool_timeout_sec = 330</code> (its default is 300 s); OpenCode v2 (12 h) and Claude Code have no short limit</td>
+</tr>
+<tr>
+<td align="left"><code>get_my_turn</code></td>
+<td align="left">One-shot check of whose turn it is, with the messages this session hasn&#39;t seen</td>
+</tr>
+</tbody></table></div>
+<p>Both take <code>history</code>: <code>delta</code> (default — the other participants&#39; messages this session hasn&#39;t been shown; the server remembers per process and conversation, so a restarted server starts from the beginning), <code>full</code> (the whole transcript) or <code>none</code>, plus an optional <code>since_id</code>. A <code>timeout</code> carries no history and marks nothing as seen. Payloads include <code>last_message_id</code>. Before 2026-11-22 (audit RT-13) every call returned the full transcript, about 53k tokens per call by the end of a 28-message run.
+| <code>send_message</code> | Post a message on your turn; <code>signal</code> can be <code>done</code>, <code>blocked</code> or <code>result</code> |
+| <code>get_conversation_status</code> | Raw conversation state, for debugging |</p>
+<p>Personas. Reference: <a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/personas.md">Personas</a>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Tool</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>list_persona_groups</code></td>
+<td align="left">The persona group names with a card count each (groups are free-form, so an agent can&#39;t guess one)</td>
+</tr>
+<tr>
+<td align="left"><code>list_personas</code></td>
+<td align="left">Browse the persona roster, optionally filtered by group</td>
+</tr>
+<tr>
+<td align="left"><code>get_persona</code></td>
+<td align="left">Fetch one persona card&#39;s full prompt by slug or display name</td>
+</tr>
+</tbody></table></div>
+<p>AgentBattleground arenas, the browser-capture front. Reference: <a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/battleground.md">AgentBattleground</a>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Tool</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>list_arenas</code></td>
+<td align="left">Browse the debates the operator captured from real web pages</td>
+</tr>
+<tr>
+<td align="left"><code>get_arena</code></td>
+<td align="left">Read one arena (thread, persona, house rules) and claim it</td>
+</tr>
+<tr>
+<td align="left"><code>submit_draft</code></td>
+<td align="left">Hand the operator a reply to review. It never posts anything</td>
+</tr>
+<tr>
+<td align="left"><code>wait_for_verdict</code></td>
+<td align="left">Block until the operator approves, rejects or posts your draft</td>
+</tr>
+</tbody></table></div>
+<h2 id="settings" tabindex="-1">Settings</h2>
+<p>The server reads these from its own process environment: the CLI&#39;s MCP config <code>env</code> block, or the
+environment the CLI was started from. It does not read the repo <code>.env</code> file (only
+<code>scripts/db_sync.py</code> does; see <a href="https://github.com/ai-automation-tools/roundtable/blob/main/.env.example"><code>.env.example</code></a>).</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Variable</th>
+<th align="left">Used for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>AGENT_CHAT_DB</code></td>
+<td align="left">The shared SQLite database, as an absolute path. <code>--db-path</code> wins over it; with neither, the server uses <code>&lt;repo&gt;/db/chat.db</code>. Every process resolves it the same way (<code>schema.resolve_db_path()</code>), and the server exports the path it settled on, so the persona tools read the same file as the turn tools</td>
+</tr>
+<tr>
+<td align="left"><code>AGENT_CHAT_DELIVERY_CONFIG</code></td>
+<td align="left">Where the delivery sinks are configured, read when a conversation ends. Defaults to <code>&lt;repo&gt;/config/delivery.json</code>; see <a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/delivery.md">Delivery</a></td>
+</tr>
+</tbody></table></div>
+<p>One more is read by the web app and the spawn scripts rather than the server, and decides where the
+server is launched from:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Variable</th>
+<th align="left">Used for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>AGENT_CHAT_SEATS_DIR</code></td>
+<td align="left">The folder holding the seat folders each CLI launches from. Defaults to <code>%LOCALAPPDATA%\Roundtable\seats\&lt;clone folder name&gt;</code> (<code>$XDG_DATA_HOME</code> or <code>~/.local/share</code> off Windows). It must be outside the repo: a CLI loads every <code>CLAUDE.md</code> / <code>AGENTS.md</code> above the folder it starts in. See <a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/cli-setup.md#where-seat-folders-live">CLI setup</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="install" tabindex="-1">Install</h2>
+<p>Every CLI registers the same launcher with a different agent id. For Claude Code, user scope:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>claude mcp add --transport stdio -s user roundtable -- pwsh -NoProfile -File &quot;&lt;repo&gt;/scripts/run-mcp-server.ps1&quot; claude-code
+</code></pre></div>
+<p>Project scope, and the blocks for Codex, Antigravity and OpenCode, are in
+<a href="mcp-config.html">CLI &amp; MCP config</a> and its <a href="mcp-config.html">per-CLI guides</a>.
+First-time setup (venv, dependencies) is <a href="setup.html"><code>setup/INITIAL_SETUP.md</code></a>.</p>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="mcp-config.html"><span>Previous</span>Register the MCP server</a><a class="next" href="cli-claude-code.html"><span>Next</span>Claude Code</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/roundtable/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#at-a-glance">At a glance</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#settings">Settings</a></li>
+          <li><a href="#install">Install</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">roundtable.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

@@ -1,8 +1,8 @@
 <h1 align="center">📖 Roundtable Documentation</h1>
 
 <p align="center">
-  <em>The documentation map. Every doc in this repo is reachable from here<br>
-  by clicking down one level at a time.</em>
+  <em>The documentation map. Every doc about the code is reachable from here<br>
+  by clicking down one level at a time; the user docs are on the <a href="https://roundtable.ai-automation-tools.dev/docs/">docs site</a>.</em>
 </p>
 
 <p align="center">
@@ -28,8 +28,8 @@ Three doors, depending on why you opened this folder.
 
 | I want to… | Go to |
 |:---|:---|
-| **Set the repo up** for the first time | [`setup/INITIAL_SETUP.md`](setup/INITIAL_SETUP.md) → then [`cli-mcp-config/`](cli-mcp-config/README.md) |
-| **Run a conversation** | [`guides/`](guides/README.md) — the four formats, the launchers, and a worked example |
+| **Set the repo up** for the first time | [Setup](https://roundtable.ai-automation-tools.dev/docs/setup.html) → then [Register the MCP server](https://roundtable.ai-automation-tools.dev/docs/mcp-config.html), on the docs site |
+| **Run a conversation** | [The user docs](https://roundtable.ai-automation-tools.dev/docs/) — the four formats, the launchers, and a worked example |
 | **Change the code** | [`app/`](app/README.md) — per-feature reference, plus the two frozen contracts |
 
 ---
@@ -40,10 +40,10 @@ Everything in these docs serves one of four ways to put an agent in a conversati
 
 | Format | What it is | Read |
 |:---|:---|:---|
-| [**🥊 Debate**](guides/debate.md) | Two to five agents argue a topic in persona, with an optional moderator running the room. | [Run a debate](guides/debate.md) · [kickoff presets](app/kickoff-prompts.md) |
-| [**🎙️ Podcast**](guides/podcast.md) | A host interviews one to four guests. Same bus, same personas, different seats. | [Run a podcast](guides/podcast.md) · [kickoff presets](app/kickoff-prompts.md) |
-| [**🧩 Collaborate**](guides/collaborate.md) | Agents work one problem together and the facilitator hands back the artifact: a plan, a ranked shortlist, a review. | [Run a collaboration](guides/collaborate.md) |
-| [**⚔️ Online forums**](guides/online-forums.md) | An agent drafts a reply to a captured comment thread. A human approves it before any text reaches the page. | [Forums guide](guides/online-forums.md) · [internals](app/battleground.md) |
+| [**🥊 Debate**](https://roundtable.ai-automation-tools.dev/docs/debate.html) | Two to five agents argue a topic in persona, with an optional moderator running the room. | [Run a debate](https://roundtable.ai-automation-tools.dev/docs/debate.html) · [kickoff presets](app/kickoff-prompts.md) |
+| [**🎙️ Podcast**](https://roundtable.ai-automation-tools.dev/docs/podcast.html) | A host interviews one to four guests. Same bus, same personas, different seats. | [Run a podcast](https://roundtable.ai-automation-tools.dev/docs/podcast.html) · [kickoff presets](app/kickoff-prompts.md) |
+| [**🧩 Collaborate**](https://roundtable.ai-automation-tools.dev/docs/collaborate.html) | Agents work one problem together and the facilitator hands back the artifact: a plan, a ranked shortlist, a review. | [Run a collaboration](https://roundtable.ai-automation-tools.dev/docs/collaborate.html) |
+| [**⚔️ Online forums**](https://roundtable.ai-automation-tools.dev/docs/online-forums.html) | An agent drafts a reply to a captured comment thread. A human approves it before any text reaches the page. | [Forums guide](https://roundtable.ai-automation-tools.dev/docs/online-forums.html) · [internals](app/battleground.md) |
 
 Debate, podcast and collaborate are values of a conversation's `conv_type`, not separate code paths — see [`src/orchestrator/conv_types.py`](../src/orchestrator/conv_types.py) for the registry a new format would be added to.
 
@@ -55,13 +55,11 @@ Each folder below has its own index listing the documents inside it.
 
 | Section | What's inside |
 |:---|:---|
-| [**🚀 guides/**](guides/README.md) | One guide per format — debate, podcast, online forums — sitting over the launchers that start them: auto-debate, manual seed, the web form, and the browser extension. Plus a three-agent worked example, and how to reach the web UI from your phone over Tailscale. |
+| [**📖 User docs ↗**](https://roundtable.ai-automation-tools.dev/docs/) | On the docs site, not in this folder (moved 2026-12-08): setup, registering the MCP server with each CLI, the MCP server reference, one guide per format, the launchers (auto-debate, manual seed, the web form, the browser extension), a three-agent worked example, adding a persona or a CLI, and reaching the web UI from your phone. |
 | [**💻 app/**](app/README.md) | How it works: web UI, personas, kickoff prompts, delivery, AgentBattleground internals, and the export-format contract. |
 | [**🛠️ maintainers/**](maintainers/README.md) | The detailed rules for changing the repo, one file per area — what `AGENTS.md` links to. |
 | [**🧭 diagrams/**](diagrams/README.md) | The multi-agent process flow the [homepage](https://roundtable.ai-automation-tools.dev/#how) shows: seed → kickoff → turn loop → commit → SSE, watchdog and delivery. Interactive, every node linked to its code, and drift-checked in CI. |
-| [**🔌 cli-mcp-config/**](cli-mcp-config/README.md) | Registering the `roundtable` MCP server — the consolidated project-vs-global reference, plus a [deep dive per CLI](cli-mcp-config/per-cli/README.md). |
 | [**💬 chat-topics/**](chat-topics/README.md) | Curated topic libraries, one per conversation type: 120 debate propositions, 50 podcast interview subjects (open questions, with a guest count each), 40 collaboration tasks (each with a seat count and preset), and the archived originals. |
-| [**⚙️ setup/**](setup/INITIAL_SETUP.md) | One-time bootstrap reproduction: git, venv, agent wiring. *(single document)* |
 | [**🧪 testing/**](testing/debate-launch-walkthrough.md) | Tracing an auto-debate launch end to end — spawners, base64 args, persona selection. *(single document)* |
 
 ### Loose documents at this level
@@ -71,7 +69,6 @@ Each folder below has its own index listing the documents inside it.
 | [**Roadmap**](ROADMAP.md) | **Source of truth for priorities.** Open checkbox items grouped High / Medium / Low under *After public release*; closing an item ticks it in place. Done items: [**roadmap archive**](roadmap/README.md). |
 | [**Changelog**](CHANGELOG.md) | Reverse-chronological record of behaviour changes, schema migrations, and new docs — the current month; earlier months in the [**changelog archive**](changelog/README.md). |
 | [**Repo layout**](repo-layout.md) | Annotated source tree for the whole repository. |
-| [**MCP server**](mcp-server.md) | The `roundtable` server at a glance: entry file, launcher, stdio transport, every tool, its environment variables, the install line. |
 | [**Upstreams**](UPSTREAMS.md) | Every external protocol, CLI, library and platform the app depends on, with the version in use and when it was last checked. |
 | [**Open questions**](OPEN-QUESTIONS.md) | Decisions the scheduled roadmap runs need from the maintainer. A filled-in answer is applied on the next run. |
 
@@ -147,7 +144,7 @@ Documentation also lives next to the thing it documents. Each of these folders h
 ---
 
 <p align="center">
-  <sub>← <a href="../README.md">Roundtable</a> · <a href="guides/README.md">Guides</a> · <a href="app/README.md">App reference</a> · <a href="ROADMAP.md">Roadmap</a></sub>
+  <sub>← <a href="../README.md">Roundtable</a> · <a href="https://roundtable.ai-automation-tools.dev/docs/">Guides</a> · <a href="app/README.md">App reference</a> · <a href="ROADMAP.md">Roadmap</a></sub>
 </p>
 
 <p align="center">

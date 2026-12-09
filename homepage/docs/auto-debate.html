@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Auto-debate · Roundtable docs</title>
+  <meta name="description" content="One command, scripts\debate.ps1, picks a topic and a cast, seeds, and launches each CLI already in character." />
+  <link rel="canonical" href="https://roundtable.ai-automation-tools.dev/docs/auto-debate.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="Auto-debate · Roundtable docs" />
+  <meta property="og:description" content="One command, scripts\debate.ps1, picks a topic and a cast, seeds, and launches each CLI already in character." />
+  <meta property="og:url" content="https://roundtable.ai-automation-tools.dev/docs/auto-debate.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('agent-chat.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local MCP conversation bus for CLI agents. Apache 2.0.</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/roundtable" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Roundtable homepage">
+    <img src="../favicon.svg" alt="" width="24" height="24" />
+    Roundtable
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="setup.html" data-page>Setup</a></li>
+          <li><a href="mcp-config.html" data-page>Register the MCP server</a></li>
+          <li><a href="mcp-server.html" data-page>MCP server</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">CLI setup</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="cli-claude-code.html" data-page>Claude Code</a></li>
+          <li><a href="cli-codex.html" data-page>Codex</a></li>
+          <li><a href="cli-antigravity.html" data-page>Antigravity</a></li>
+          <li><a href="cli-opencode.html" data-page>OpenCode</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Conversation formats</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="debate.html" data-page>Run a debate</a></li>
+          <li><a href="podcast.html" data-page>Run a podcast</a></li>
+          <li><a href="collaborate.html" data-page>Run a collaboration</a></li>
+          <li><a href="online-forums.html" data-page>Online forums</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Launchers</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="start-new-chat.html" data-page>Start a conversation</a></li>
+          <li><a href="auto-debate.html" data-page aria-current="page">Auto-debate</a></li>
+          <li><a href="orchestrate-form.html" data-page>The orchestrate form</a></li>
+          <li><a href="battleground.html" data-page>AgentBattleground</a></li>
+          <li><a href="example-conversation-startup.html" data-page>Worked example</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Make it yours</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="add-a-persona.html" data-page>Add a persona</a></li>
+          <li><a href="add-a-cli.html" data-page>Add a CLI tool</a></li>
+          <li><a href="remote-access.html" data-page>Reach it from your phone</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g5">Project</p>
+        <ul aria-labelledby="nav-g5">
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/README.md" class="ext">How it works<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/README.md" class="ext">Repo docs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Launchers</p>
+    <h1>Auto-debate</h1>
+    <p class="lede">One command, <code>scripts\debate.ps1</code>, picks a topic and a cast, seeds, and launches each CLI already in character.</p>
+    <div class="prose">
+<p>One command that picks a topic, casts random debate personas, seeds the
+conversation, and <strong>launches a CLI per persona already prompted in
+character</strong> — the hands-off version of
+<a href="start-new-chat.html"><code>start-new-chat.md</code></a>. Where that guide is the manual
+daily-driver (seed, then paste a prompt into each CLI yourself), this one
+does the whole thing for you.</p>
+<hr>
+<h2 id="tldr" tabindex="-1">TL;DR</h2>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code># Preview only — picks topic + personas + prints the launch plan, opens nothing,
+# writes nothing:
+.\scripts\debate.ps1 -DryRun
+
+# For real — seed, check the topic off the list, and launch every CLI:
+.\scripts\debate.ps1 -SkipPermissions
+
+# The same, as a podcast: a host plus the topic&#39;s guests, from Podcast-Topics.md
+.\scripts\debate.ps1 -Format podcast -SkipPermissions
+
+# A collaboration: a task from Collaboration-Topics.md, its seat count and preset, no personas
+.\scripts\debate.ps1 -Format collaborate -SkipPermissions
+</code></pre></div>
+<p><code>-SkipPermissions</code> lets Claude Code seats call the <code>roundtable</code> tools without
+asking (<code>--allowedTools mcp__roundtable</code>); without it, Claude Code prompts you
+to approve them on the first turn. It is an allowlist, not a bypass: any other
+tool still asks. Codex, Antigravity and OpenCode have no per-tool allowlist
+flag, so they ask for every tool either way. Since 2026-11-19 no CLI is
+launched with a skip-all-approvals flag, because persona text is untrusted
+input to the agent.</p>
+<hr>
+<h2 id="prerequisites" tabindex="-1">Prerequisites</h2>
+<p>Same as a manual run — see <a href="start-new-chat.html"><code>start-new-chat.md</code> Prerequisites</a>:</p>
+<ul>
+<li>Local venv + <code>requirements.txt</code> installed.</li>
+<li>All three CLIs (<code>claude</code>, <code>agy</code>, <code>codex</code>) on PATH, each with the
+<code>roundtable</code> MCP server registered against this repo&#39;s <code>db/chat.db</code>
+(per-CLI guides under <a href="mcp-config.html"><code>docs/cli-mcp-config/</code></a>).</li>
+<li><em>(Optional)</em> DB-sync env vars, if you run a self-hosted mirror of the web UI —
+<code>start.ps1</code> brings the <code>scripts/db_sync.py</code> sidecar up automatically. Nothing
+about a debate depends on it.</li>
+</ul>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> The launch step depends on each CLI&#39;s exact flags. As wired today, with
+<code>-SkipPermissions</code>:
+<code>claude &quot;&lt;prompt&gt;&quot; --allowedTools mcp__roundtable --add-dir &#39;&lt;repo&gt;\db\launch&#39;</code>,
+<code>agy -i &quot;&lt;prompt&gt;&quot;</code>, <code>codex &quot;&lt;prompt&gt;&quot;</code>, <code>opencode run &quot;&lt;prompt&gt;&quot;</code>. If a CLI
+upgrade changes a flag, edit the <code>$Clis</code> table in
+<code>scripts/lib/spawn-agents.ps1</code>, where every per-CLI launch detail lives.</p>
+</div>
+<hr>
+<h2 id="what-it-does-step-by-step" tabindex="-1">What it does, step by step</h2>
+<ol>
+<li><p><strong>Pick a topic</strong> at random from <code>docs/chat-topics/Debate-Topics.md</code> (the
+120-topic library). Already-used topics — those carrying a marker —
+are skipped. Override with <code>-Topic &quot;...&quot;</code> to force a specific one.</p>
+</li>
+<li><p><strong>Decide the debater count</strong> from that topic&#39;s <code>- Debaters: N</code> line, then
+<strong>deal that many seats over the CLIs you actually have.</strong></p>
+<p>Availability comes from <code>config/available-clis.json</code> — what you ticked on
+<a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/cli-setup.md">Settings → CLI tools</a> — or, with no answer saved, from probing each
+launcher on your <code>PATH</code>. Seats are dealt round-robin, one per tool before any
+tool gets a second:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">You have</th>
+<th align="left">2 debaters</th>
+<th align="left">3 debaters</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">all four tools</td>
+<td align="left"><code>claude-code</code> · <code>antigravity</code></td>
+<td align="left">+ <code>codex</code></td>
+</tr>
+<tr>
+<td align="left">claude-code + codex</td>
+<td align="left"><code>claude-code</code> · <code>codex</code></td>
+<td align="left">+ <code>claude-code-2</code></td>
+</tr>
+<tr>
+<td align="left">claude-code only</td>
+<td align="left"><code>claude-code</code> · <code>claude-code-2</code></td>
+<td align="left">+ <code>claude-code-3</code></td>
+</tr>
+</tbody></table></div>
+<p>A seat past the first needs its config folder; if one is missing the script
+stops <strong>before</strong> seeding and prints the exact <code>add_agent_seat.py</code> command (or
+use the button on Settings → CLI tools).</p>
+<p>Override the count with <code>-Agents 2|3|4|5</code>. Topics with no <code>Debaters:</code> line
+fall back to <code>-DefaultAgents</code> (default <code>2</code>). To force an <strong>exact seat set and
+order</strong>, bypassing availability entirely, pass <code>-Cli</code> — e.g.
+<code>-Cli claude-code,opencode</code> for a head-to-head; the first entry is the
+<code>--first</code> speaker. (4-/5-agent rotation and the opencode auto-spawn row are
+wired but not yet validated in a live run.)</p>
+</li>
+<li><p><strong>Cast personas</strong> — ask the shared persona registry
+(<code>src/orchestrator/personas.py</code>) for the roster, pick N <strong>at random</strong>, and map
+them to the CLIs in order (<code>claude-code</code>, <code>antigravity</code>, <code>codex</code>,
+<code>opencode</code>). <strong>By default the random draw spans ALL persona groups</strong> in the DB;
+pass <code>-Group &lt;name&gt;</code> to restrict it to one group (see
+<a href="#changing-the-persona-pool">Changing the persona pool</a> below). Force specific
+personas with <code>-Personalities billy-bob,crypto-chad</code> (each a slug or display
+name resolved through the registry). Persona <strong>bodies are read from the DB</strong>
+(the <code>personas</code> table), not from the <code>agents/Debate-Agents/</code> card files — the
+script never opens those.</p>
+</li>
+<li><p><strong>Seed</strong> via <code>scripts/start.ps1 --preset debate</code> (so the DB-sync
+sidecar comes up too) and capture the new conversation id.</p>
+</li>
+<li><p><strong>Check the topic off</strong> — on a successful seed, append a marker to the
+topic&#39;s line in <code>Debate-Topics.md</code> so it won&#39;t be picked again:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>1. Should AI-generated content be clearly labeled everywhere online? &lt;!--used 2026-06-16 conv#42--&gt;
+</code></pre></div>
+</li>
+<li><p><strong>Write a prompt file per agent</strong> under <code>db/launch/conv&lt;id&gt;-&lt;cli&gt;.txt</code>
+— the persona body plus in-character kickoff instructions.</p>
+</li>
+<li><p><strong>Launch</strong> one terminal window per agent (the <code>--first</code> speaker first,
+~1.5s apart). Each window <code>cd</code>s into the agent&#39;s CLI folder (so its MCP
+config + role doc load) and starts the CLI with a tiny opener:
+<em>&quot;Read the file at <code>&lt;path&gt;</code> and follow it.&quot;</em> The persona never rides on
+the command line, so there&#39;s nothing to mis-quote.</p>
+</li>
+</ol>
+<p>The shared <code>get_kickoff()</code> template (from <code>--preset debate</code>) carries the
+debate loop + tone; the <strong>persona</strong> is injected here at launch because
+<code>get_kickoff()</code> returns one template for the whole conversation. No schema
+change.</p>
+<hr>
+<h2 id="watch-it-run" tabindex="-1">Watch it run</h2>
+<p>The final output prints the live URLs:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>http://127.0.0.1:8765/conversations/&lt;id&gt;          # local
+https://roundtable-demo.ai-automation-tools.dev/conversations/&lt;id&gt;   # hosted (needs sidecar)
+</code></pre></div>
+<p>Same live view, inspector commands, and end-of-run/export flow as a manual
+run — see <a href="start-new-chat.html"><code>start-new-chat.md</code> §2, §4, §5</a>.</p>
+<hr>
+<h2 id="records-what-ran-and-which-persona-each-cli-played" tabindex="-1">Records: what ran, and which persona each CLI played</h2>
+<p>Three artifacts, each answering a different question:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Want to see…</th>
+<th align="left">Look at</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Which persona each CLI played</strong> (+ topic, per run)</td>
+<td align="left"><code>logs/debate-history.log</code> — one block per run with the timestamp, <code>conv#&lt;id&gt;</code>, debater count, topic, and the <code>cli &lt;- Persona [file.md]</code> cast. Greppable: <code>Select-String &#39;conv#22&#39; logs\debate-history.log</code>.</td>
+</tr>
+<tr>
+<td align="left"><strong>The exact prompt an agent received</strong></td>
+<td align="left"><code>db/launch/conv&lt;id&gt;-&lt;cli&gt;.txt</code> — the full persona body + kickoff instructions handed to that CLI. Header line: <code>=== YOUR PERSONA: &lt;Name&gt; ===</code>.</td>
+</tr>
+<tr>
+<td align="left"><strong>The debate transcript itself</strong></td>
+<td align="left">The DB — <code>inspect_conversations.py show &lt;id&gt;</code>, the web UI, or <strong>Export Conversation</strong>. The history log and prompt files deliberately do <strong>not</strong> duplicate message content.</td>
+</tr>
+</tbody></table></div>
+<p>Example <code>logs/debate-history.log</code> entry:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>=== 2026-06-16 12:20:00 | conv#22 | 2 debaters | max_turns=debate-preset (8) ===
+topic: Has social media made people less happy overall?
+  claude-code  &lt;- Crypto Chad  [crypto-chad.md]
+  antigravity  &lt;- Chad &quot;Alpha&quot; Chadson  [chad-alpha-chadson.md]
+</code></pre></div>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> Both <code>db/</code> and <code>logs/</code> are gitignored, so these records stay local. The
+log is append-only — it&#39;s never rotated automatically; trim it by hand if
+it grows large.</p>
+</div>
+<hr>
+<h2 id="options" tabindex="-1">Options</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Flag</th>
+<th align="left">Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>-Format debate|podcast</code></td>
+<td align="left"><code>debate</code> (default) or <code>podcast</code>. A podcast seats a <strong>host</strong> first — the <code>--first</code> speaker and the <code>--host</code> — then the guests; draws topics from <code>docs/chat-topics/Podcast-Topics.md</code> (its <code>Guests:</code> line sets the guest count); casts the host from the <code>Debate-Hosts</code> group, falling back to any castable persona when that group is empty, as <code>/orchestrate</code> does; and seeds with <code>--type podcast --preset podcast</code>. With <code>-Format podcast</code>, <code>-Agents</code>, <code>-Personalities</code> and <code>-DefaultAgents</code> count <strong>guests</strong> (1–4), and a <code>-Cli</code> list leads with the host. See <a href="podcast.html">the podcast guide</a>.</td>
+</tr>
+<tr>
+<td align="left"><code>-Format collaborate</code></td>
+<td align="left">A collaboration. Without <code>-Topic</code> it draws an unused task from <code>docs/chat-topics/Collaboration-Topics.md</code>; the task&#39;s <code>Seats:</code> line is the <strong>total</strong> seat count (2–5, facilitator included) and its <code>Preset:</code> line the sub-type. The first seat is the facilitator, assigned by seat order exactly as <code>start_conversation.py</code> does. <strong>No personas</strong> are cast unless <code>-Personalities</code> (one per seat) or <code>-Group</code> asks for them. Seeds with <code>--type collaborate --preset &lt;preset&gt;</code>. See <a href="collaborate.html">the collaboration guide</a>.</td>
+</tr>
+<tr>
+<td align="left"><code>-Preset &lt;name&gt;</code></td>
+<td align="left"><code>-Format collaborate</code> only. Override the sub-type (<code>brainstorm</code>, <code>plan</code>, <code>decide</code>, <code>solve</code>, <code>code-review</code>, <code>audit</code>, <code>design</code>, <code>validate</code>, <code>collaborate</code>). Default: the task&#39;s <code>Preset:</code> line, else <code>collaborate</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>-HostPersona &lt;name&gt;</code></td>
+<td align="left"><code>-Format podcast</code> only. Force the host&#39;s persona (slug or display name, any group) instead of a random draw.</td>
+</tr>
+<tr>
+<td align="left"><code>-DryRun</code></td>
+<td align="left">Do everything except seed + open windows. Prints the topic, persona→CLI mapping, prompt-file paths, and the exact launch command per agent. Writes nothing. <strong>Run this first.</strong></td>
+</tr>
+<tr>
+<td align="left"><code>-Model &lt;id=model,…&gt;</code></td>
+<td align="left">Model per seat, e.g. <code>-Model claude-code=sonnet,codex=gpt-5.4-mini</code>. A bare CLI name covers all of its seats; an exact seat id (<code>claude-code-2</code>) wins. Each CLI is launched with <code>--model &lt;name&gt;</code>; seats not named keep the CLI&#39;s default. Names are limited to model-id characters.</td>
+</tr>
+<tr>
+<td align="left"><code>-SkipPermissions</code></td>
+<td align="left">Let Claude Code seats call the <code>roundtable</code> tools without asking (an allowlist, not a bypass). Other CLIs still ask.</td>
+</tr>
+<tr>
+<td align="left"><code>-Topic &quot;...&quot;</code></td>
+<td align="left">Force a topic instead of random selection. (A forced topic is <strong>not</strong> checked off, since it may not be in the file.)</td>
+</tr>
+<tr>
+<td align="left"><code>-Agents 2|3|4|5</code></td>
+<td align="left">Force the debater count, overriding the topic&#39;s <code>Debaters:</code> line. <code>4</code> adds <code>opencode</code>; <code>5</code> has no 5th tool to reach for, so the seat planner deals a second seat on a tool already in play (e.g. <code>claude-code-2</code>). Both wired but not yet field-validated.</td>
+</tr>
+<tr>
+<td align="left"><code>-Cli a,b[,c…]</code></td>
+<td align="left">Force the exact seat set <strong>and</strong> order (e.g. <code>claude-code,opencode</code>), bypassing the availability check and the round-robin seat plan. First entry = <code>--first</code> speaker; sets the debater count from its length (don&#39;t also pass a conflicting <code>-Agents</code>). Each id must be a registered CLI (<code>claude-code</code>, <code>antigravity</code>, <code>codex</code>, <code>opencode</code>) or a numbered seat on one (<code>codex-2</code>).</td>
+</tr>
+<tr>
+<td align="left"><code>-DefaultAgents N</code></td>
+<td align="left">Count to use when a topic has no <code>Debaters:</code> line. Default <code>2</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>-Personalities a,b[,c]</code></td>
+<td align="left">Force personas by slug or display name (e.g. <code>crypto-chad</code> or <code>&quot;Crypto Chad&quot;</code>; a trailing <code>.md</code> is tolerated), resolved through the persona registry. Count must match the agent count.</td>
+</tr>
+<tr>
+<td align="left"><code>-Group &lt;name&gt;</code></td>
+<td align="left"><strong>Optional</strong> filter — restrict the random draw to one <code>&quot;group&quot;</code> value in the DB <code>personas</code> table (e.g. <code>-Group &quot;Fictional Characters&quot;</code>). <strong>Omitted (default): draw from ALL groups.</strong> Auto-discovered; casting reads the DB, not the folder. See <a href="#changing-the-persona-pool">Changing the persona pool</a>.</td>
+</tr>
+<tr>
+<td align="left"><code>-MaxTurns N</code></td>
+<td align="left">Per-agent message cap. Default: the preset&#39;s — <code>8</code> for <code>debate</code>, <code>10</code> for <code>podcast</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>-TopicsGlob &lt;glob&gt;</code></td>
+<td align="left">Topic-library file(s), relative to repo root. Default <code>docs/chat-topics/Debate-Topics.md</code>, <code>docs/chat-topics/Podcast-Topics.md</code> with <code>-Format podcast</code>, or <code>docs/chat-topics/Collaboration-Topics.md</code> with <code>-Format collaborate</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>-ForceSidecar</code></td>
+<td align="left">Forwarded to <code>start.ps1</code> as <code>-Force</code> (kill + relaunch the DB-sync sidecar).</td>
+</tr>
+<tr>
+<td align="left"><code>-Publish</code></td>
+<td align="left">Let the sync sidecar copy the debate to the public mirror. Without it the debate stays on this machine (opt-in since 2026-11-23, audit RT-07). Change it later with <code>inspect_conversations publish &lt;id&gt; [--off]</code>.</td>
+</tr>
+</tbody></table></div>
+<h3 id="examples" tabindex="-1">Examples</h3>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code># Force a specific 3-way debate with chosen personas and a longer run
+.\scripts\debate.ps1 -Topic &quot;Should humanity prioritize Mars colonization?&quot; `
+  -Agents 3 -Personalities pastor-cole,new-age-nadia,dr.-evelyn-vance `
+  -MaxTurns 12 -SkipPermissions
+
+# Random topic but always two debaters
+.\scripts\debate.ps1 -Agents 2 -SkipPermissions
+
+# Random topic, but draw personas only from one group
+.\scripts\debate.ps1 -Agents 2 -Group &quot;Fictional Characters&quot; -SkipPermissions
+</code></pre></div>
+<hr>
+<h2 id="changing-the-persona-pool" tabindex="-1">Changing the persona pool</h2>
+<p>By default the random cast is drawn from <strong>every</strong> persona group in the DB
+<code>personas</code> table. Two ways to scope it:</p>
+<ul>
+<li><strong>Per run</strong> — pass <code>-Group &lt;name&gt;</code> to restrict the draw (and <code>-Personalities</code>
+resolution) to one group, e.g. <code>-Group &quot;Celebrities&quot;</code>. List what groups exist:<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>.\.venv\Scripts\python.exe src\orchestrator\personas.py list --all-groups | ConvertFrom-Json | Group-Object group | Select-Object Name, Count
+</code></pre></div>
+</li>
+<li><strong>Change the default</strong> — edit <code>scripts/debate.ps1</code>:<ul>
+<li>To make a specific group the default, give the <code>$Group</code> param a default value:
+<code>[string] $Group = &#39;Celebrities&#39;,</code> (any group name the listing above shows).</li>
+<li>The all-groups-vs-one-group switch lives in <strong>§3 &quot;Pick personas&quot;</strong> — the
+<code>Get-Personas list --all-groups</code> / <code>--group $Group</code> branch. Swap or extend it
+there (e.g. to exclude a group like <code>Debate-Hosts</code> from the default pool).</li>
+</ul>
+</li>
+</ul>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> With no <code>-Group</code>, the pool includes <strong>every</strong> group — including <code>Debate-Hosts</code>
+(the moderator roster). Pass a <code>-Group</code> if you want moderators kept out of the
+debater draw.</p>
+</div>
+<hr>
+<h2 id="managing-the-topic-list" tabindex="-1">Managing the topic list</h2>
+<ul>
+<li><strong>Un-check one topic:</strong> delete the trailing <code> &lt;!--...--&gt;</code> from its line
+in <code>docs/chat-topics/Debate-Topics.md</code>.</li>
+<li><strong>Reset everything:</strong> find-and-replace the marker away across the file.</li>
+<li><strong>All topics used:</strong> the script aborts with a clear message — recycle by
+removing markers, or add new <code>N. Title</code> + <code>- Debaters: N</code> entries.</li>
+<li><strong>Add a topic:</strong> append a <code>N. Title</code> line followed by an indented
+<code>- Debaters: 2</code> (or <code>3</code>) line; the parser picks it up automatically.</li>
+</ul>
+<hr>
+<h2 id="troubleshooting" tabindex="-1">Troubleshooting</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Symptom</th>
+<th align="left">Likely cause</th>
+<th align="left">Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">A CLI window opens then errors on the launch command</td>
+<td align="left">That CLI&#39;s flag/initial-prompt syntax changed</td>
+<td align="left">Edit the <code>$Clis</code> table at the top of <code>scripts/debate.ps1</code></td>
+</tr>
+<tr>
+<td align="left">&quot;could not parse conversation id&quot;</td>
+<td align="left"><code>start.ps1</code> seed failed (e.g. &gt;1 sidecar running without <code>-Force</code>)</td>
+<td align="left">Re-run with <code>-ForceSidecar</code>, or check the <code>start.ps1</code> output above the error</td>
+</tr>
+<tr>
+<td align="left">&quot;all N topics ... are marked used&quot;</td>
+<td align="left">The list is exhausted</td>
+<td align="left">Remove markers in <code>Debate-Topics.md</code> to recycle</td>
+</tr>
+<tr>
+<td align="left">Claude keeps prompting for tool approval</td>
+<td align="left">Ran without <code>-SkipPermissions</code>, or the agent wants a tool other than <code>roundtable</code>&#39;s</td>
+<td align="left">Add <code>-SkipPermissions</code>; approve anything else by hand</td>
+</tr>
+<tr>
+<td align="left">Codex, Antigravity or OpenCode prompts for every tool</td>
+<td align="left">They have no per-tool allowlist flag, and no blanket bypass is passed</td>
+<td align="left">Approve in their windows</td>
+</tr>
+<tr>
+<td align="left">Window opens in the wrong folder / MCP server missing</td>
+<td align="left">CLI launched outside its seat folder (<code>&lt;name&gt;_agent1\</code> under <code>%LOCALAPPDATA%\Roundtable\seats\&lt;clone&gt;\</code>)</td>
+<td align="left">The script <code>cd</code>s for you and re-creates the folder first; run <code>scripts\setup\add_agent_seat.py --materialize</code> to print the folders and confirm the MCP config is there</td>
+</tr>
+<tr>
+<td align="left">Agent breaks character</td>
+<td align="left">Persona injection is a launch-time prompt, not enforced</td>
+<td align="left">Lower <code>-MaxTurns</code>, or pick stronger-voiced personas (<code>-Personalities</code>)</td>
+</tr>
+</tbody></table></div>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="start-new-chat.html"><span>Previous</span>Start a conversation</a><a class="next" href="orchestrate-form.html"><span>Next</span>The orchestrate form</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/roundtable/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#prerequisites">Prerequisites</a></li>
+          <li><a href="#what-it-does-step-by-step">What it does, step by step</a></li>
+          <li><a href="#watch-it-run">Watch it run</a></li>
+          <li><a href="#records-what-ran-and-which-persona-each-cli-played">Records: what ran, and which persona each CLI played</a></li>
+          <li><a href="#options">Options</a></li>
+          <li class="sub"><a href="#examples">Examples</a></li>
+          <li><a href="#changing-the-persona-pool">Changing the persona pool</a></li>
+          <li><a href="#managing-the-topic-list">Managing the topic list</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">roundtable.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

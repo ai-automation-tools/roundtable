@@ -431,8 +431,9 @@ def test_a_tailnet_host_needs_a_password():
 
 
 def test_remote_access_guide_keeps_the_password_out_of_the_environment():
-    guide = (Path(__file__).resolve().parent.parent / "docs" / "guides"
-             / "remote-access.md").read_text(encoding="utf-8")
+    # The guide is a docs-site page since 2026-12-08.
+    guide = (Path(__file__).resolve().parent.parent / "homepage" / "docs"
+             / "remote-access.html").read_text(encoding="utf-8")
     assert "setx" not in guide
 
 

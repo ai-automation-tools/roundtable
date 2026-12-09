@@ -119,6 +119,8 @@ PRODUCT_URL = "https://roundtable.ai-automation-tools.dev"
 
 # Repo home — the topbar's far-right GitHub button and a palette entry.
 GITHUB_URL = "https://github.com/ai-automation-tools/roundtable"
+# The user docs. A link that sends a user to documentation goes here, never to a repo guide.
+DOCS_URL = "https://roundtable.ai-automation-tools.dev/docs"
 
 # Shared web fonts + preconnects. Identical on the _layout() shell and the
 # homepage; kept here so the two <head>s can't drift apart.

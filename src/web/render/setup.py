@@ -15,9 +15,8 @@ from orchestrator import seats as orch_seats
 
 from web.assets import script as js_script
 from web.assets import stylesheets
-from web.render.common import _layout
+from web.render.common import DOCS_URL as _DOCS, _layout
 
-_DOCS = "https://github.com/ai-automation-tools/roundtable/blob/main/docs/cli-mcp-config"
 
 # Display name + where to get it, per tool. The per-CLI registration doc is the
 # answer to "it's installed but the config check fails".
@@ -30,10 +29,10 @@ _CLI_META: dict[str, tuple[str, str, str]] = {
 }
 
 _DOC_SLUG = {
-    "claude-code": "claude.md",
-    "codex": "codex.md",
-    "antigravity": "antigravity.md",
-    "opencode": "opencode.md",
+    "claude-code": "cli-claude-code.html",
+    "codex": "cli-codex.html",
+    "antigravity": "cli-antigravity.html",
+    "opencode": "cli-opencode.html",
 }
 
 
@@ -59,7 +58,7 @@ def _status_row(s: avail.CliStatus) -> str:
         )
     detail = ""
     if not s.config_ok and s.failure_detail:
-        doc = f"{_DOCS}/per-cli/{_DOC_SLUG.get(s.cli, 'README.md')}"
+        doc = f"{_DOCS}/{_DOC_SLUG.get(s.cli, 'mcp-config.html')}"
         detail = (
             '<p class="su-detail">'
             f"{html.escape(s.failure_detail)} "
@@ -186,7 +185,7 @@ def _render_setup_readonly() -> str:
   </div>
 
   <p class="orch-ro-foot">Registration snippets per CLI are in the
-    <a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/cli-mcp-config/README.md"
+    <a href="https://roundtable.ai-automation-tools.dev/docs/mcp-config.html"
        target="_blank" rel="noopener noreferrer">MCP config reference</a>,
     or start from the
     <a href="https://github.com/ai-automation-tools/roundtable#readme" target="_blank" rel="noopener noreferrer">README</a>.</p>

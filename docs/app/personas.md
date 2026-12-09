@@ -22,10 +22,10 @@ read-only MCP tools, so an agent can browse the cast and adopt a character
 > disk today. See [Storage & sync](#storage--sync) below.
 
 > [!TIP]
-> **Just want to add a persona?** [`../guides/add-a-persona.md`](../guides/add-a-persona.md) is the how-to — the `/personas/manage` editor, the import modal, and how your card gets cast. **Just want to look?** `/personas` is the read-only explorer (on the [demo](https://personas.ai-automation-tools.dev/) too). This
+> **Just want to add a persona?** [Add a persona](https://roundtable.ai-automation-tools.dev/docs/add-a-persona.html) is the how-to — the `/personas/manage` editor, the import modal, and how your card gets cast. **Just want to look?** `/personas` is the read-only explorer (on the [demo](https://personas.ai-automation-tools.dev/) too). This
 > document is the reference behind it.
 
-Pairs with [`scripts/debate.ps1`](../guides/auto-debate.md) (which injects a
+Pairs with [`scripts/debate.ps1`](https://roundtable.ai-automation-tools.dev/docs/auto-debate.html) (which injects a
 *random* persona per CLI at launch — cast from `-Group <name>`, default
 `Unique-Personas`) and the [`debate-mode`](../../skills/debate-mode/SKILL.md)
 skill (which teaches how to argue *in* character).
@@ -382,7 +382,7 @@ code `1` + `{"status":"not_found"}` on a miss); `import` emits
 
 ## Storage & sync
 
-> **Real people and held cards** (audit RT-22). A card with `real_or_fictional: real` is tagged `real-person` and its body opens with the `> **Parody.**` line (`personas.frame_real_person`, applied in `parse_card_text`, so every importer does it). `personas.py mark-real` backfills rows imported before that. Rows in the `Pending-Review` group (`schema.PENDING_PERSONA_GROUP`) never sync and are never drawn at random; `personas.py promote-pending` moves a row into its card's group once the card is on `main`. See [add-a-persona](../guides/add-a-persona.md#-real-people).
+> **Real people and held cards** (audit RT-22). A card with `real_or_fictional: real` is tagged `real-person` and its body opens with the `> **Parody.**` line (`personas.frame_real_person`, applied in `parse_card_text`, so every importer does it). `personas.py mark-real` backfills rows imported before that. Rows in the `Pending-Review` group (`schema.PENDING_PERSONA_GROUP`) never sync and are never drawn at random; `personas.py promote-pending` moves a row into its card's group once the card is on `main`. See [add-a-persona](https://roundtable.ai-automation-tools.dev/docs/add-a-persona.html#real-people).
 
 Personas live in a `personas` table in `db/chat.db` — the same WAL SQLite file
 that carries the conversation message bus:
@@ -602,5 +602,5 @@ rather than relying on the name to carry it.
 | Browse the cast, read a card, download it (`.md` / `.zip`) — read-only, works on the demo | `GET /personas` (see [`web-ui.md`](web-ui.md#persona-explorer-get-personas)) |
 | The card writer the downloads use (inverse of `parse_card_text()`) | `card_text()` in `src/orchestrator/personas.py` |
 | Manage personas in a browser (add/edit, inline group creation, tag chips, Markdown import) | `GET /personas/manage` (see [`web-ui.md`](web-ui.md)) |
-| Random per-CLI assignment at launch | [`scripts/debate.ps1`](../guides/auto-debate.md) |
+| Random per-CLI assignment at launch | [`scripts/debate.ps1`](https://roundtable.ai-automation-tools.dev/docs/auto-debate.html) |
 | How to argue in character | [`skills/debate-mode/SKILL.md`](../../skills/debate-mode/SKILL.md) |

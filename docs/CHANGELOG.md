@@ -6,6 +6,12 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 
 ## Unreleased
 
+### Changed — the user docs moved to the docs site (2026-12-08)
+
+- The user guides are now pages at **[roundtable.ai-automation-tools.dev/docs/](https://roundtable.ai-automation-tools.dev/docs/)**, published with the homepage from `homepage/docs/`: setup, registering the MCP server (plus one page per CLI), the MCP server reference, the four formats, the four launchers, the worked example, adding a persona or a CLI, and remote access. A sidebar, search, an outline per page and copy buttons on every code block; the Light / Dark choice is shared with the homepage.
+- Their Markdown copies are gone from the repo: `docs/guides/`, `docs/setup/INITIAL_SETUP.md`, `docs/cli-mcp-config/` and `docs/mcp-server.md`. Every link to them now points at the page, including the ones inside the app: the web UI's home page, guide links and resource tiles, Settings → CLI tools' "How to register it", the battleground and extension pages, the preflight failure messages, `start_conversation.py`'s "Next:" line, the host-allowlist error and the generated seat role docs. The Claude Code preflight message pointed at a `claude-code.md` that never existed; it now links the real page.
+- The homepage gains a **Docs** link in its nav and phone menu and a *User docs* card. `docs/app/`, `docs/maintainers/` and the rest of `docs/` are about the code and stay in the repo. `AGENTS.md` has a new *Docs site* section with the page map. `tests/test_site_homepage.py` checks every page carries the same sidebar, every link and heading anchor resolves, and nothing links to a deleted guide.
+
 ### Fixed — `wait_for_verdict` only shows a seat its own drafts
 
 - Asked for a `draft_id` that another seat wrote, `wait_for_verdict` now answers `not_found` ("No draft found for agent …"). Before, any seat on the battleground could read another seat's draft, the operator's rejection note and the edited text that was posted, by guessing its id. Called without an id it already read only the caller's newest draft.
@@ -492,7 +498,7 @@ The Debate Chat Theater on the AI-Automation-Library site is being decommissione
 ### Security — the web UI answers only to host names it knows, and write bodies must be JSON
 
 - Every request whose `Host` isn't `127.0.0.1`, `localhost` or a name in the new **`AGENT_CHAT_ALLOWED_HOSTS`** setting now gets `400 Invalid host header`, on every method (Starlette's `TrustedHostMiddleware`, outermost in `_build_middleware()`). The cross-site write guard compared `Origin` with a `Host` the client chose, so a DNS-rebinding page, same-origin with its own name, got through it.
-- `AGENT_CHAT_ALLOWED_HOSTS` is comma-separated, read at startup from the environment or the repo-root `.env` (documented in `.env.example`). **If you reach your local UI through `tailscale serve` and the phone shows `Invalid host header`, add the MagicDNS name there and restart the web UI** ([remote access](guides/remote-access.md), step 4). Same for a LAN address bound with `--host`.
+- `AGENT_CHAT_ALLOWED_HOSTS` is comma-separated, read at startup from the environment or the repo-root `.env` (documented in `.env.example`). **If you reach your local UI through `tailscale serve` and the phone shows `Invalid host header`, add the MagicDNS name there and restart the web UI** ([remote access](https://roundtable.ai-automation-tools.dev/docs/remote-access.html), step 4). Same for a LAN address bound with `--host`.
 - The hosted mirror's three names (`roundtable-demo.ai-automation-tools.dev`, `agent-chat.mikesailab.com`, `agent-chat-mikesailab.fly.dev`) are in `fly.toml`'s `[env]`, so it keeps answering after the deploy. A new custom domain needs adding there first.
 - A POST that carries a body must now be `Content-Type: application/json`, or it gets `415`. Every route that reads a body parses JSON, and the web UI, the extension and the sidecar already send it; body-less POSTs (stop, delete) are unchanged. This is what a `no-cors` page can't fake.
 - Tests: six new cases in `tests/test_web_readonly.py`. The other web suites now point their test client at `127.0.0.1:8765`, since the allowlist refuses its default `testserver` host.

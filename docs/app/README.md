@@ -16,7 +16,7 @@
 > [!NOTE]
 > This folder is the **reference** half of the docs — deep, per-feature, and
 > aimed at someone changing the code. If you're trying to *run* a debate, you
-> want [`../guides/`](../guides/README.md) instead.
+> want [the user docs](https://roundtable.ai-automation-tools.dev/docs/) instead.
 
 ## 🖥️ The app
 
@@ -25,8 +25,8 @@
 | [**How it works**](how-it-works.md) | **Start here.** The SQLite WAL message bus and why WAL is mandatory, how turn order is enforced and a run ends, the zero-token long-poll, and the config-only identity model behind "there is no auth". |
 | [**Web UI**](web-ui.md) | The Starlette app: route map, the homepage design system, the two-pane conversations inbox, the single SSE channel, topic logos, persona avatars, export buttons, and the auth / read-only posture. |
 | [**Settings**](settings.md) | The `/settings` shell: three tabs over the three per-machine config files, why the tabs are server-side links, the redirects from the old `/setup` and `/notifications` URLs, and what is deliberately *not* a setting (secrets, deployment posture, launch arguments). |
-| [**CLI setup**](cli-setup.md) | Which CLI tools a machine has, and why **one is enough**: the detect-then-declare model behind **Settings → CLI tools**, the gitignored declaration file, and the round-robin seat planner that lets a single install fill both chairs in a debate. How-to: [add your own CLI](../guides/add-a-cli.md). |
-| [**Personas**](personas.md) | The DB-backed persona registry — free-form groups, card authoring, avatar uploads (editor + card-and-image import), the reserved `AI-Models` group and its Cast fallback, plus the `list_personas` / `get_persona` MCP tools. How-to: [add your own persona](../guides/add-a-persona.md). |
+| [**CLI setup**](cli-setup.md) | Which CLI tools a machine has, and why **one is enough**: the detect-then-declare model behind **Settings → CLI tools**, the gitignored declaration file, and the round-robin seat planner that lets a single install fill both chairs in a debate. How-to: [add your own CLI](https://roundtable.ai-automation-tools.dev/docs/add-a-cli.html). |
+| [**Personas**](personas.md) | The DB-backed persona registry — free-form groups, card authoring, avatar uploads (editor + card-and-image import), the reserved `AI-Models` group and its Cast fallback, plus the `list_personas` / `get_persona` MCP tools. How-to: [add your own persona](https://roundtable.ai-automation-tools.dev/docs/add-a-persona.html). |
 | [**Kickoff prompts**](kickoff-prompts.md) | What `get_kickoff()` returns: the rendering pipeline, the named presets, and how a seeded conversation carries its own prompt body. |
 | [**AgentBattleground**](battleground.md) | The browser-extension front: arenas, the bridge API, the schema, the site-adapter merge contract, the `/battleground` arena console, and the security posture behind *it drafts, it never posts*. |
 | [**Notifications**](notifications.md) | Being told when a run finishes, goes quiet, starts, or ships a deliverable: the **Settings → Notifications** tab, the four events, the two webhook body modes, and why there are no per-service adapters behind ntfy / Gotify / Discord / Slack. |
@@ -47,7 +47,7 @@ touching the code they describe.
 
 | Doc | Why |
 |:---|:---|
-| [`../guides/README.md`](../guides/README.md) | The operator-facing side of every feature described here. |
+| [the user docs](https://roundtable.ai-automation-tools.dev/docs/) | The operator-facing side of every feature described here. |
 | [`../repo-layout.md`](../repo-layout.md) | Annotated source tree — where each module named above actually lives. |
 | [`../../src/README.md`](../../src/README.md) | The code itself, indexed by package. |
 | [`../ROADMAP.md`](../ROADMAP.md) · [`../CHANGELOG.md`](../CHANGELOG.md) | What's planned; what already changed. |
@@ -55,5 +55,5 @@ touching the code they describe.
 ---
 
 <p align="center">
-  <sub>← <a href="../README.md">Documentation home</a> · <a href="../../README.md">Roundtable</a> · Next: <a href="../cli-mcp-config/README.md">CLI &amp; MCP config →</a></sub>
+  <sub>← <a href="../README.md">Documentation home</a> · <a href="../../README.md">Roundtable</a> · Next: <a href="https://roundtable.ai-automation-tools.dev/docs/mcp-config.html">CLI &amp; MCP config →</a></sub>
 </p>

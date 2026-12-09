@@ -5,7 +5,7 @@ server, the local→Fly DB-sync sidecar being down, or a seeded debate where an 
 never speaks.
 
 > Background: each CLI must have the `roundtable` MCP server registered (see
-> `docs/cli-mcp-config/`). `scripts/start.ps1` ensures the DB-sync sidecar
+> https://roundtable.ai-automation-tools.dev/docs/mcp-config.html). `scripts/start.ps1` ensures the DB-sync sidecar
 > (`scripts/db_sync.py`) is up before seeding. Preflight checks live in
 > `src/orchestrator/preflight.py`.
 

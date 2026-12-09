@@ -67,7 +67,7 @@ a website without a human approving it first.
 - The shared SQLite DB lives at `<repo>/db/chat.db`.
 
 > **If `roundtable` isn't listed**: see
-> `docs/cli-mcp-config/per-cli/antigravity.md` for the exact JSON to paste into
+> <https://roundtable.ai-automation-tools.dev/docs/cli-antigravity.html> for the exact JSON to paste into
 > the `mcpServers` block. The launcher and DB paths must match the other seats.
 
 
