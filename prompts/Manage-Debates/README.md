@@ -99,7 +99,7 @@ category.
 </tr>
 </table>
 
-> Full references: [`docs/guides/auto-debate.md`](../../docs/guides/auto-debate.md) ·
+> Full references: [Auto-debate](https://roundtable.ai-automation-tools.dev/docs/auto-debate.html) ·
 > [`docs/app/web-ui.md`](../../docs/app/web-ui.md) · Prompts index:
 > [`../README.md`](../README.md)
 

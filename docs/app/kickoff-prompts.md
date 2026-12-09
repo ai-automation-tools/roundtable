@@ -7,7 +7,7 @@ code review, brainstorm, or plan is one `start_conversation.py`
 invocation and each per-CLI prompt collapses to two lines.
 
 Pairs with [`prompts/Kickoff/kickoff.md`](../../prompts/Kickoff/kickoff.md) (the
-canonical template body) and [`docs/guides/start-new-chat.md`](../guides/start-new-chat.md)
+canonical template body) and [Start a conversation](https://roundtable.ai-automation-tools.dev/docs/start-new-chat.html)
 (the operator daily-driver flow).
 
 ---

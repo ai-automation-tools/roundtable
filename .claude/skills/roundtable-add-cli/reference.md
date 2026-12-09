@@ -153,11 +153,11 @@ agents/CLIs/<id>_agent1/.<id>/*
 
 ## 8. Docs
 
-- **`README.md`** — add a row to the "CLI MCP Registration" table (CLI → config file → setup-guide link); update the "Supported CLIs" shields.io badge string (it's currently stale — safe to refresh the whole list while you're there).
-- **`docs/cli-mcp-config/README.md`** — three tables to update: the "Jump to your CLI × scope" table, the canonical-id prose list, and the vendor-docs table.
-- **`docs/cli-mcp-config/per-cli/<id>.md`** — NEW deep-dive file. Copy `opencode.md` as the template; preflight failure messages reference these by name.
+- **`README.md`** — add a row to the "CLI MCP Registration" table (CLI → config location → docs-site page link); update the "Supported CLIs" shields.io badge string (it's currently stale — safe to refresh the whole list while you're there).
+- **`homepage/docs/mcp-config.html`** (the docs site) — three tables to update: the "Jump to your CLI × scope" table, the canonical-id prose list, and the vendor-docs table.
+- **`homepage/docs/cli-<id>.html`** — NEW deep-dive page. Copy `cli-opencode.html` as the template, add it to every page's sidebar and the neighbours' pagers; preflight failure messages reference these by name.
 - **`AGENTS.md`** — the intro one-paragraph CLI list, and the `agents/CLIs/` annotation in the repo-layout tree (one line: role doc + MCP config filename). If this skill list is shown there, it's already covered.
-- **`docs/guides/start-new-chat.md`** — the per-CLI "where each CLI reads its config" bullet list.
+- **`homepage/docs/start-new-chat.html`** — the per-CLI "where each CLI reads its config" bullet list.
 - **`docs/CHANGELOG.md`** — new reverse-chron entry. The "OpenCode CLI support" entry is a ready-made template listing exactly what a CLI-add touched.
 - **`docs/ROADMAP.md`** — if an "add <tool>" item is open, tick it in place with ` — done YYYY-MM-DD: …` (today's date).
 
@@ -169,7 +169,7 @@ There's no single flag. To mark a CLI deprecated while it is phased out (rare �
 - `availability.py` `DEPRECATED_CLIS` → the /setup page tags it *deprecated*.
 - `home.py` `_SUPPORTED_CLIS` → drop it from the advertised set (or `is_active=False` + a `"Deprecated"` label).
 - `model_personas.py` → `"deprecated"` tag + a line in the card body.
-- Docs → `(deprecated)` in the README table, CLI-MCP-Config README, start-new-chat bullet, AGENTS.md.
+- Docs → `(deprecated)` in the README table, `homepage/docs/mcp-config.html` and `cli-<id>.html`, the start-new-chat page bullet, AGENTS.md.
 - Omit from the `$Clis` spawn registry (preflight-supported but not auto-launched).
 
-To remove a CLI entirely, walk every section of this file in reverse and delete the seat folder and its `per-cli/<id>.md`. Leave `docs/CHANGELOG.md` / `docs/ROADMAP.md` history alone. Old conversations keep the retired agent id; the reader page falls back to the bare id (no AI-Models card, default avatar), and `tests/test_model_personas.py` pins that.
+To remove a CLI entirely, walk every section of this file in reverse and delete the seat folder and its `homepage/docs/cli-<id>.html` (and its sidebar entries). Leave `docs/CHANGELOG.md` / `docs/ROADMAP.md` history alone. Old conversations keep the retired agent id; the reader page falls back to the bare id (no AI-Models card, default avatar), and `tests/test_model_personas.py` pins that.

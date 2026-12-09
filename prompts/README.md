@@ -39,7 +39,7 @@ prompts/
 | 🧩 [`Kickoff/`](Kickoff/) | Canonical kickoff template — what `get_kickoff()` returns and what you paste for a manual (non-debate) seed | [`kickoff.md`](Kickoff/kickoff.md) |
 | ▶️ [`Auto-Debate/`](Auto-Debate/) | **Start a debate** — sample operator prompts for the `start-debate` skill | [`Auto-Debate/README.md`](Auto-Debate/README.md) |
 | 🛠️ [`Manage-Debates/`](Manage-Debates/) | **Run a debate** — watch, stop, review/export, browse the cast, troubleshoot | [`Manage-Debates/README.md`](Manage-Debates/README.md) |
-| ⚔️ [`Battleground/`](Battleground/) | **Fight on the web** — send an agent into a debate captured from a real page, manage arenas, troubleshoot ([guide](../docs/guides/battleground.md)) | [`Battleground/README.md`](Battleground/README.md) |
+| ⚔️ [`Battleground/`](Battleground/) | **Fight on the web** — send an agent into a debate captured from a real page, manage arenas, troubleshoot ([guide](https://roundtable.ai-automation-tools.dev/docs/battleground.html)) | [`Battleground/README.md`](Battleground/README.md) |
 | 🎨 [`Avatars/`](Avatars/) | **Persona avatars** — image-generation prompts, one file per persona group, in the house comic-book style | [`Avatars/README.md`](Avatars/README.md) |
 
 ## ▶️ Start a debate
@@ -99,8 +99,8 @@ operator prompt (Auto-Debate/**/*.md)
 |:---|:---|
 | [`skills/start-debate/SKILL.md`](../skills/start-debate/SKILL.md) | The skill these debate prompts trigger |
 | [`skills/agent-chat/SKILL.md`](../skills/agent-chat/SKILL.md) | Participation loop for joining a conversation |
-| [`docs/guides/auto-debate.md`](../docs/guides/auto-debate.md) | Full `debate.ps1` flag reference |
-| [`docs/guides/start-new-chat.md`](../docs/guides/start-new-chat.md) | Manual-seed daily-driver recipe |
+| [Auto-debate](https://roundtable.ai-automation-tools.dev/docs/auto-debate.html) | Full `debate.ps1` flag reference |
+| [Start a conversation](https://roundtable.ai-automation-tools.dev/docs/start-new-chat.html) | Manual-seed daily-driver recipe |
 | [`docs/app/web-ui.md`](../docs/app/web-ui.md) | Web UI routes, SSE, export, auth |
 
 <p align="center">

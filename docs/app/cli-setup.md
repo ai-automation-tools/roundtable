@@ -16,7 +16,7 @@ the first N keys of its `$Clis` table and hoped; the homepage advertised "6
 CLIs" as though that were the entry price.
 
 > [!TIP]
-> **Just want to set up your CLIs?** [`../guides/add-a-cli.md`](../guides/add-a-cli.md) is the how-to — declaring
+> **Just want to set up your CLIs?** [Add a CLI tool](https://roundtable.ai-automation-tools.dev/docs/add-a-cli.html) is the how-to — declaring
 > what this machine has, seating one tool twice, and what it takes to add a
 > CLI that isn't supported yet. This document is the reference behind it.
 
@@ -173,7 +173,7 @@ any machine, which made "one CLI is enough" false for it.
 > extra seat only gets its own `--agent-id` by relocating `CODEX_HOME` — which
 > moves credentials with it. The tab says so after creating one; the spawn
 > layer exports the variable at launch. See
-> [Per-CLI: Codex](../cli-mcp-config/per-cli/codex.md).
+> [Per-CLI: Codex](https://roundtable.ai-automation-tools.dev/docs/cli-codex.html).
 
 ---
 
@@ -201,7 +201,7 @@ and — when the plan needs folders that don't exist — a button to create them
 
 Nothing on this page installs a CLI or edits an MCP config. When a tool needs
 registering, the answer is a link to
-[`docs/cli-mcp-config/`](../cli-mcp-config/README.md), not a mutation of the
+[Register the MCP server](https://roundtable.ai-automation-tools.dev/docs/mcp-config.html), not a mutation of the
 operator's machine.
 
 **Hosted:** a local-only explainer. Which CLIs you have is a fact about your own

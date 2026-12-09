@@ -6,7 +6,10 @@ Decisions the scheduled roadmap runs can't make on their own. Fill in an
 
 ## Open
 
-_None right now._
+### Should the user-facing pages under `docs/app/` move to the docs site too?
+- Asked: 2026-12-08 by agent-chat-roadmap
+- Context: The docs-site move (2026-12-08) took `docs/guides/`, `docs/setup/`, `docs/cli-mcp-config/` and `docs/mcp-server.md` to `homepage/docs/` and kept `docs/app/` in the repo, because `docs/README.md` files it under "Change the code" and `AGENTS.md` and the maintainer docs cite it as the rationale for the invariants. But the org playbook counts features, settings and troubleshooting as user docs, and some `docs/app/` pages are mostly that: `settings.md`, `notifications.md`, `running-the-local-app.md` (start/stop/health/backup tasks), `delivery.md` (setting up `config/delivery.json`) and `kickoff-prompts.md` (presets). Options: (1) leave `docs/app/` as developer docs, as now; (2) move those five as docs-site pages (a sixth sidebar group, *Reference*), leaving `how-it-works`, `web-ui`, `personas`, `battleground`, `cli-setup` and the `export-format` contract in the repo; (3) move all of `docs/app/`. Recommendation: (2). It puts what an operator configures on the site and leaves the internals and the frozen contract beside the code.
+- Answer:
 
 ## Answered
 

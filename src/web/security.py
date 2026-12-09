@@ -124,7 +124,7 @@ def exposure_error() -> str | None:
     return (
         f"AGENT_CHAT_ALLOWED_HOSTS names {', '.join(remote)}, which other machines "
         "can reach, but no AGENT_CHAT_BASIC_AUTH_PASSWORD is set. Add one to the "
-        "repo's .env (docs/guides/remote-access.md) or remove the host."
+        "repo's .env (https://roundtable.ai-automation-tools.dev/docs/remote-access.html) or remove the host."
     )
 
 
@@ -299,7 +299,7 @@ class BasicAuthMiddleware(BaseHTTPMiddleware):
     fronts you with (Cloudflare Access, a Tailscale identity policy, etc.).
     For phone access to a *local* instance, ``tailscale serve`` over the
     loopback bind is the answer and this gate is the second factor —
-    docs/guides/remote-access.md.
+    https://roundtable.ai-automation-tools.dev/docs/remote-access.html
     """
 
     def __init__(self, app, username: str, password: str) -> None:

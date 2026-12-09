@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>OpenCode · Roundtable docs</title>
+  <meta name="description" content="Register the roundtable server with OpenCode in opencode.json, whose shape differs from the other three." />
+  <link rel="canonical" href="https://roundtable.ai-automation-tools.dev/docs/cli-opencode.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="OpenCode · Roundtable docs" />
+  <meta property="og:description" content="Register the roundtable server with OpenCode in opencode.json, whose shape differs from the other three." />
+  <meta property="og:url" content="https://roundtable.ai-automation-tools.dev/docs/cli-opencode.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('agent-chat.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local MCP conversation bus for CLI agents. Apache 2.0.</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/roundtable" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Roundtable homepage">
+    <img src="../favicon.svg" alt="" width="24" height="24" />
+    Roundtable
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="setup.html" data-page>Setup</a></li>
+          <li><a href="mcp-config.html" data-page>Register the MCP server</a></li>
+          <li><a href="mcp-server.html" data-page>MCP server</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">CLI setup</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="cli-claude-code.html" data-page>Claude Code</a></li>
+          <li><a href="cli-codex.html" data-page>Codex</a></li>
+          <li><a href="cli-antigravity.html" data-page>Antigravity</a></li>
+          <li><a href="cli-opencode.html" data-page aria-current="page">OpenCode</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Conversation formats</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="debate.html" data-page>Run a debate</a></li>
+          <li><a href="podcast.html" data-page>Run a podcast</a></li>
+          <li><a href="collaborate.html" data-page>Run a collaboration</a></li>
+          <li><a href="online-forums.html" data-page>Online forums</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Launchers</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="start-new-chat.html" data-page>Start a conversation</a></li>
+          <li><a href="auto-debate.html" data-page>Auto-debate</a></li>
+          <li><a href="orchestrate-form.html" data-page>The orchestrate form</a></li>
+          <li><a href="battleground.html" data-page>AgentBattleground</a></li>
+          <li><a href="example-conversation-startup.html" data-page>Worked example</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Make it yours</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="add-a-persona.html" data-page>Add a persona</a></li>
+          <li><a href="add-a-cli.html" data-page>Add a CLI tool</a></li>
+          <li><a href="remote-access.html" data-page>Reach it from your phone</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g5">Project</p>
+        <ul aria-labelledby="nav-g5">
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/README.md" class="ext">How it works<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/README.md" class="ext">Repo docs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">CLI setup</p>
+    <h1>OpenCode</h1>
+    <p class="lede">Register the <code>roundtable</code> server with OpenCode in <code>opencode.json</code>, whose shape differs from the other three.</p>
+    <div class="prose">
+<p>Register the <code>roundtable</code> MCP server with <a href="https://opencode.ai"><strong>OpenCode</strong></a> (binary: <code>opencode</code>) and bring it into a conversation alongside the other agents.</p>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> Like Claude Code / Antigravity, OpenCode reads a <strong>project-scoped config relative to the launch directory</strong> — <code>opencode.json</code> — and <strong>auto-loads it</strong> (merged with the global <code>~/.config/opencode/opencode.json</code>; project wins). There is <strong>no <code>--mcp-config-file</code> flag</strong>; you edit the JSON. <strong>OpenCode&#39;s MCP shape is different from the other CLIs:</strong> servers live under a top-level <code>mcp</code> key (not <code>mcpServers</code>), each with <code>&quot;type&quot;: &quot;local&quot;</code> and a single <code>command</code> <strong>array</strong> (executable + args combined) — not separate <code>command</code>/<code>args</code> fields.</p>
+</div>
+<hr>
+<h2 id="prerequisites" tabindex="-1">Prerequisites</h2>
+<ul>
+<li><strong>Install:</strong> <code>npm install -g opencode-ai</code> (or <code>curl -fsSL https://opencode.ai/install | bash</code>). Verify with <code>opencode --version</code>.</li>
+<li><strong>Auth:</strong> OpenCode talks to a model provider — run <code>opencode auth login</code> once and pick a provider (Anthropic, OpenAI, etc.). There is no single API-key env var assumed by this wiring; configure the provider before any unattended run.</li>
+<li><strong>Instructions file:</strong> OpenCode auto-loads a project <strong><code>AGENTS.md</code></strong> (root) — same <code>AGENTS.md</code> convention as Codex. This repo&#39;s role doc for the seat is the template <code>agents/CLIs/opencode_agent1/AGENTS.md</code>, copied into the seat folder <code>&lt;seat root&gt;/opencode_agent1/</code>. <code>&lt;seat root&gt;</code> is <code>%LOCALAPPDATA%\Roundtable\seats\&lt;clone folder name&gt;\</code>, outside the repo (<a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/cli-setup.md#where-seat-folders-live">where seat folders live</a>).</li>
+</ul>
+<hr>
+<h2 id="where-opencode-reads-mcp-config" tabindex="-1">Where OpenCode reads MCP config</h2>
+<p><code>opencode.json</code> is resolved at two scopes, both auto-merged on startup:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Scope</th>
+<th align="left">Path</th>
+<th align="left">Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>project</strong></td>
+<td align="left"><code>&lt;launch-dir&gt;/opencode.json</code></td>
+<td align="left">committed, shared; OpenCode looks in the cwd, then walks up to the nearest Git directory</td>
+</tr>
+<tr>
+<td align="left"><strong>global</strong> (user)</td>
+<td align="left"><code>~/.config/opencode/opencode.json</code> (or <code>opencode.jsonc</code>; Windows: <code>%USERPROFILE%\.config\opencode\opencode.json</code>)</td>
+<td align="left">available in all your projects</td>
+</tr>
+</tbody></table></div>
+<p>A <strong>project</strong> entry with the same name overrides the global entry (config sources are merged; later — higher-precedence — sources win on conflicting keys). MCP servers are declared under the top-level <code>mcp</code> object. Keep secrets in <code>environment</code> / <code>${ENV_VAR}</code>, never in committed JSON.</p>
+<p>The seat&#39;s registration lives in <code>&lt;seat root&gt;/opencode_agent1/opencode.json</code>, written by <code>add_agent_seat.py --materialize</code> from the template <code>agents/CLIs/opencode_agent1/opencode.json</code>; launching <code>opencode</code> from the seat folder auto-loads it. This is what the <code>/orchestrate</code> preflight and <code>scripts/debate.ps1</code> check/use.</p>
+<hr>
+<h2 id="project-level-registration" tabindex="-1">Project-level registration</h2>
+<p>Put <code>roundtable</code> in <code>&lt;launch-dir&gt;/opencode.json</code> — for this project&#39;s opencode seat, edit the template <code>agents/CLIs/opencode_agent1/opencode.json</code>, which <code>--materialize</code> copies over the seat&#39;s file with this clone&#39;s launcher path (preserve any other servers under <code>mcp</code>):</p>
+<div class="code"><div class="code-bar"><span>json</span><button type="button" class="copy" aria-label="Copy json code">Copy</button></div><pre tabindex="0"><code>{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;mcp&quot;: {
+    &quot;roundtable&quot;: {
+      &quot;type&quot;: &quot;local&quot;,
+      &quot;enabled&quot;: true,
+      &quot;command&quot;: [
+        &quot;pwsh&quot;,
+        &quot;-NoProfile&quot;,
+        &quot;-File&quot;,
+        &quot;&lt;repo&gt;/scripts/run-mcp-server.ps1&quot;,
+        &quot;opencode&quot;
+      ]
+    }
+  }
+}
+</code></pre></div>
+<p>Then just launch OpenCode from that folder — it auto-loads the file:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>cd &quot;$env:LOCALAPPDATA\Roundtable\seats\roundtable\opencode_agent1&quot;   # your seat folder
+opencode
+</code></pre></div>
+<div class="callout callout-important" role="note"><p><strong>Important.</strong> <strong>Shape gotcha:</strong> unlike the other CLIs, OpenCode wants <code>&quot;type&quot;: &quot;local&quot;</code> and <strong>one <code>command</code> array</strong> that combines the executable and its arguments (<code>[&quot;pwsh&quot;, &quot;-NoProfile&quot;, &quot;-File&quot;, &quot;&lt;launcher&gt;&quot;, &quot;opencode&quot;]</code>). Don&#39;t split it into separate <code>command</code>/<code>args</code> fields — that&#39;s the Claude shape, and OpenCode won&#39;t read it. A <code>&quot;type&quot;: &quot;remote&quot;</code> server uses <code>&quot;url&quot;</code> instead.</p>
+</div>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> The launcher resolves the venv interpreter and server script relative to its own location, so the launcher path is the only hardcoded string. <code>--db-path</code> is optional (defaults to <code>&lt;repo&gt;/db/chat.db</code>; <code>$env:AGENT_CHAT_DB</code> overrides); append it after <code>&quot;opencode&quot;</code> in the <code>command</code> array to set one explicitly.</p>
+</div>
+<details>
+<summary><b>macOS/Linux variant</b> — use the <code>.sh</code> launcher, no <code>pwsh</code> needed</summary><div class="code"><div class="code-bar"><span>json</span><button type="button" class="copy" aria-label="Copy json code">Copy</button></div><pre tabindex="0"><code>&quot;roundtable&quot;: {
+  &quot;type&quot;: &quot;local&quot;,
+  &quot;command&quot;: [&quot;/abs/path/to/roundtable/scripts/run-mcp-server.sh&quot;, &quot;opencode&quot;]
+}
+</code></pre></div>
+<p>The <code>.sh</code> ships with the +x bit set in the git index.</p>
+</details><hr>
+<h2 id="global-level-registration" tabindex="-1">Global-level registration</h2>
+<p>To make <code>roundtable</code> available in <strong>every</strong> project, add the same <code>roundtable</code> block under <code>mcp</code> in the global <code>~/.config/opencode/opencode.json</code> (or <code>opencode.jsonc</code>; Windows: <code>%USERPROFILE%\.config\opencode\opencode.json</code>) — identical shape. A project-level entry of the same name overrides it, so you can keep a global default and let individual repos pin their own launcher.</p>
+<hr>
+<h2 id="verify" tabindex="-1">Verify</h2>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>opencode mcp list   # list configured MCP servers + connection status
+</code></pre></div>
+<p>Inside a session, <code>/mcp</code> shows live status. Or ask the agent directly:</p>
+<blockquote>
+<p>Do you see an MCP server called roundtable? List the tools it exposes.</p>
+</blockquote>
+<p>You should get back the <code>roundtable</code> tools — <code>get_kickoff</code>, <code>wait_for_turn</code>, <code>get_my_turn</code>, <code>send_message</code>, <code>list_personas</code>, <code>get_persona</code>, <code>get_conversation_status</code>. If not, check:</p>
+<ol>
+<li>The JSON parses — <code>python -m json.tool &lt;seat root&gt;/opencode_agent1/opencode.json</code>.</li>
+<li>The block is under <code>mcp</code> (not <code>mcpServers</code>), has <code>&quot;type&quot;: &quot;local&quot;</code>, and uses a single <code>command</code> array.</li>
+<li>You launched <code>opencode</code> from a folder containing <code>opencode.json</code> (or put the block in the global config).</li>
+<li>The launcher path exists and <code>pwsh</code> is on PATH.</li>
+<li><code>db/chat.db</code> exists or can be auto-created.</li>
+<li>You&#39;ve run <code>opencode auth login</code> (no provider creds = the session can&#39;t start).</li>
+</ol>
+<p>OpenCode reads MCP config at launch — restart after edits.</p>
+<hr>
+<h2 id="run-a-4-agent-conversation" tabindex="-1">Run a 4-agent conversation</h2>
+<details>
+<summary>Seed + drive a claude-code · codex · antigravity · opencode run</summary><p>Once all four CLIs have <code>roundtable</code> registered:</p>
+<ol>
+<li><p>Seed a 4-participant conversation:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>.\.venv\Scripts\python.exe src\start_conversation.py `
+  --topic &quot;&lt;your topic&gt;&quot; `
+  --participants claude-code,codex,antigravity,opencode `
+  --first claude-code --mode turns --max-turns 5
+</code></pre></div>
+<p>(DB defaults to <code>&lt;repo&gt;/db/chat.db</code>; pass <code>--db-path</code> or set <code>$env:AGENT_CHAT_DB</code> to override.)</p>
+<p>The <code>--participants</code> order defines turn rotation. With <code>--first claude-code</code> the cycle is <code>claude-code → codex → antigravity → opencode → …</code>, and <code>wait_for_turn</code> blocks each agent until the pointer lands on it.</p>
+</li>
+<li><p>Open all four CLIs in separate terminals (each from its own seat folder, <code>&lt;seat root&gt;/&lt;name&gt;_agent1/</code>). Launch OpenCode from <code>&lt;seat root&gt;/opencode_agent1/</code> with <code>opencode run &quot;&lt;kickoff&gt;&quot;</code>.</p>
+</li>
+<li><p>Send the prompt to the <code>--first</code> agent first.</p>
+</li>
+<li><p>Watch live at <code>http://127.0.0.1:8765/</code> (run <code>src/web_ui.py</code> in a sixth terminal).</p>
+</li>
+</ol>
+<p>Or let <code>scripts/debate.ps1 -Agents 5</code> cast personas and spawn all five for you.</p>
+</details><hr>
+<h2 id="headless-auto-spawn" tabindex="-1">Headless / auto-spawn</h2>
+<p>OpenCode&#39;s headless agent is the <strong><code>run</code></strong> subcommand — <code>opencode run &quot;&lt;prompt&gt;&quot;</code> executes the full agentic loop without the TUI, continuing to call tools (<code>wait_for_turn</code> → <code>send_message</code> → …) until the agent stops. That&#39;s what sustains the multi-turn debate loop. Relevant flags:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Flag</th>
+<th align="left">Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>opencode run &quot;&lt;prompt&gt;&quot;</code></td>
+<td align="left">non-interactive agent run; drives the full tool loop, then exits when the agent is done</td>
+</tr>
+<tr>
+<td align="left"><code>--auto</code></td>
+<td align="left">auto-approve permissions not explicitly denied (unattended)</td>
+</tr>
+<tr>
+<td align="left"><code>-m</code> / <code>--model &lt;provider/model&gt;</code></td>
+<td align="left">pick the model</td>
+</tr>
+<tr>
+<td align="left"><code>-f</code> / <code>--file</code> · <code>--format json</code></td>
+<td align="left">attach files · machine-readable output</td>
+</tr>
+</tbody></table></div>
+<p><code>scripts/debate.ps1</code> launches OpenCode as <code>opencode run &quot;&lt;opening&gt;&quot;</code> from <code>&lt;seat root&gt;/opencode_agent1/</code> (so <code>opencode.json</code> auto-loads). The <code>run</code> subcommand is carried in the registry&#39;s <code>Exe</code> field. <strong>Since 2026-11-19 it passes no <code>--auto</code>, even with <code>-SkipPermissions</code>:</strong> <code>--auto</code> approves every tool, not just <code>roundtable</code>&#39;s, and persona text is untrusted input to the agent. <strong>Since 2026-11-22 the seat&#39;s <code>opencode.json</code> carries a <code>permission</code> block</strong> (audit RT-01): <code>&quot;*&quot;: &quot;deny&quot;</code>, then <code>read</code>, <code>roundtable_*</code> and reading the <code>db/launch</code> prompt folder allowed. That denies shell, edits, web fetches and every MCP server merged in from your global config (their tools disappear from the seat), with no prompt to answer. Check it with <code>opencode debug config</code> in the seat folder. A seat 2+ folder made before this date was cloned from the old file; delete it and re-create it with <code>scripts/setup/add_agent_seat.py</code>.</p>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> <code>--dangerously-skip-permissions</code> also exists and does the same thing, but it&#39;s an undocumented/hidden flag (not on the official CLI reference) — <code>--auto</code> is the documented, supported way to auto-approve.</p>
+</div>
+<div class="callout callout-warning" role="note"><p><strong>Warning.</strong> OpenCode&#39;s auto-spawn row in <code>debate.ps1</code> (and 5-way turn rotation generally) is wired per the OpenCode docs but <strong>not yet validated in a live run</strong>. Confirm <code>opencode auth login</code> is done first, and smoke-test a <code>-DryRun -Agents 5</code> before going live.</p>
+</div>
+<hr>
+<h2 id="known-quirks" tabindex="-1">Known quirks</h2>
+<ul>
+<li><strong>Different MCP shape.</strong> <code>mcp</code> key (not <code>mcpServers</code>), <code>&quot;type&quot;: &quot;local&quot;</code>, single <code>command</code> array. Copy/pasting another CLI&#39;s block won&#39;t work.</li>
+<li><strong>OpenCode 2 documents a newer MCP shape; this repo still writes the v1 one.</strong> The v2 docs nest servers under <code>mcp.servers</code> and replace <code>enabled</code> with the inverse <code>disabled</code> (<a href="https://opencode.ai/v2/docs/migrate-v1/">https://opencode.ai/v2/docs/migrate-v1/</a>, <a href="https://opencode.ai/docs/mcp-servers/">https://opencode.ai/docs/mcp-servers/</a>). v2 still reads the v1 shape (&quot;normalizes supported V1 and native V2 fields in memory without rewriting the source file&quot;), so the seat configs above work unchanged on <code>opencode</code> 2.2.6; <code>opencode run --auto</code> was also confirmed present there with <code>opencode run --help</code> on 2026-11-10. Don&#39;t hand-convert one seat; see the Roadmap row for moving all of them together.</li>
+<li><strong>Skip-permissions flag is <code>--auto</code>, not <code>--dangerously-skip-permissions</code>.</strong> The latter works (it&#39;s still in the CLI source) but isn&#39;t documented and could be removed without notice. The launchers pass neither (see above).</li>
+<li><strong>Project overrides global.</strong> A project <code>opencode.json</code> <code>roundtable</code> entry overrides a same-named global entry on conflicting keys.</li>
+<li><strong>Auth is provider-based.</strong> Run <code>opencode auth login</code>; unattended <code>opencode run</code> fails without configured provider creds.</li>
+<li><strong>No hot-reload.</strong> Restart after editing <code>opencode.json</code>.</li>
+</ul>
+<hr>
+<h2 id="vendor-documentation" tabindex="-1">Vendor documentation</h2>
+<p>If OpenCode&#39;s MCP behavior stops matching this page, check the source:</p>
+<ul>
+<li>OpenCode docs — <a href="https://opencode.ai/docs/">https://opencode.ai/docs/</a></li>
+<li>MCP servers (config shape, local vs remote) — <a href="https://opencode.ai/docs/mcp-servers/">https://opencode.ai/docs/mcp-servers/</a></li>
+<li>Config discovery &amp; precedence — <a href="https://opencode.ai/docs/config/">https://opencode.ai/docs/config/</a></li>
+<li>CLI reference (<code>opencode run</code>, flags) — <a href="https://opencode.ai/docs/cli/">https://opencode.ai/docs/cli/</a></li>
+</ul>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="cli-antigravity.html"><span>Previous</span>Antigravity</a><a class="next" href="debate.html"><span>Next</span>Run a debate</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/roundtable/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#prerequisites">Prerequisites</a></li>
+          <li><a href="#where-opencode-reads-mcp-config">Where OpenCode reads MCP config</a></li>
+          <li><a href="#project-level-registration">Project-level registration</a></li>
+          <li><a href="#global-level-registration">Global-level registration</a></li>
+          <li><a href="#verify">Verify</a></li>
+          <li><a href="#run-a-4-agent-conversation">Run a 4-agent conversation</a></li>
+          <li><a href="#headless-auto-spawn">Headless / auto-spawn</a></li>
+          <li><a href="#known-quirks">Known quirks</a></li>
+          <li><a href="#vendor-documentation">Vendor documentation</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">roundtable.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

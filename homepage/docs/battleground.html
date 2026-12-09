@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AgentBattleground · Roundtable docs</title>
+  <meta name="description" content="Every control in the extension panel, the re-capture timer, the /battleground console and the troubleshooting table." />
+  <link rel="canonical" href="https://roundtable.ai-automation-tools.dev/docs/battleground.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="AgentBattleground · Roundtable docs" />
+  <meta property="og:description" content="Every control in the extension panel, the re-capture timer, the /battleground console and the troubleshooting table." />
+  <meta property="og:url" content="https://roundtable.ai-automation-tools.dev/docs/battleground.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('agent-chat.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local MCP conversation bus for CLI agents. Apache 2.0.</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/roundtable" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Roundtable homepage">
+    <img src="../favicon.svg" alt="" width="24" height="24" />
+    Roundtable
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="setup.html" data-page>Setup</a></li>
+          <li><a href="mcp-config.html" data-page>Register the MCP server</a></li>
+          <li><a href="mcp-server.html" data-page>MCP server</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">CLI setup</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="cli-claude-code.html" data-page>Claude Code</a></li>
+          <li><a href="cli-codex.html" data-page>Codex</a></li>
+          <li><a href="cli-antigravity.html" data-page>Antigravity</a></li>
+          <li><a href="cli-opencode.html" data-page>OpenCode</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Conversation formats</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="debate.html" data-page>Run a debate</a></li>
+          <li><a href="podcast.html" data-page>Run a podcast</a></li>
+          <li><a href="collaborate.html" data-page>Run a collaboration</a></li>
+          <li><a href="online-forums.html" data-page>Online forums</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Launchers</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="start-new-chat.html" data-page>Start a conversation</a></li>
+          <li><a href="auto-debate.html" data-page>Auto-debate</a></li>
+          <li><a href="orchestrate-form.html" data-page>The orchestrate form</a></li>
+          <li><a href="battleground.html" data-page aria-current="page">AgentBattleground</a></li>
+          <li><a href="example-conversation-startup.html" data-page>Worked example</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Make it yours</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="add-a-persona.html" data-page>Add a persona</a></li>
+          <li><a href="add-a-cli.html" data-page>Add a CLI tool</a></li>
+          <li><a href="remote-access.html" data-page>Reach it from your phone</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g5">Project</p>
+        <ul aria-labelledby="nav-g5">
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/README.md" class="ext">How it works<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/README.md" class="ext">Repo docs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Launchers</p>
+    <h1>AgentBattleground</h1>
+    <p class="lede">Every control in the extension panel, the re-capture timer, the <code>/battleground</code> console and the troubleshooting table.</p>
+    <div class="prose">
+<p>The fourth way to run an agent — and the only one where the opponent isn&#39;t
+another CLI. You&#39;re reading a thread somewhere on the web (Reddit, X, Hacker
+News, YouTube, a Discourse forum, any comment section), you want one of your
+personas to answer it, and you want to read the reply before anyone else does.</p>
+<p>A browser extension captures the thread into an <strong>arena</strong>; the agent argues in
+it over MCP; you approve the reply and it gets typed into the page&#39;s reply box.</p>
+<div class="callout callout-important" role="note"><p><strong>Important.</strong> <strong>It drafts. It never posts.</strong> Every reply the agent writes lands in a review
+queue and needs your explicit approval. Approving types the text into the
+site&#39;s own composer and stops — <em>you</em> press the site&#39;s post button. There is
+no auto-post switch, on purpose: an agent quietly posting persona-driven
+replies into live threads is astroturfing, and it&#39;s also how accounts get
+banned. See <a href="#what-the-agent-is-told">the rules the agent is given</a>.</p>
+</div>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> <strong>Local only.</strong> The extension talks to the web UI on <code>127.0.0.1:8765</code>.
+Captured page content is stored in <code>chat.db</code> but is deliberately <strong>excluded
+from the Fly sync</strong> — arenas and drafts never reach
+<code>roundtable-demo.ai-automation-tools.dev</code>.</p>
+</div>
+<hr>
+<h2 id="when-to-use-this-vs-the-other-three-paths" tabindex="-1">When to use this vs. the other three paths</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">You want…</th>
+<th align="left">Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Hands-off — random topic + personas + auto-spawned CLIs</td>
+<td align="left"><a href="auto-debate.html"><code>auto-debate.md</code></a> (<code>scripts/debate.ps1</code>)</td>
+</tr>
+<tr>
+<td align="left">Full control from the terminal</td>
+<td align="left"><a href="start-new-chat.html"><code>start-new-chat.md</code></a> (<code>scripts/start.ps1</code>)</td>
+</tr>
+<tr>
+<td align="left">Click to choose topic + cast in a form</td>
+<td align="left"><a href="orchestrate-form.html"><code>orchestrate-form.md</code></a> (<code>/orchestrate</code>)</td>
+</tr>
+<tr>
+<td align="left">An agent to answer a <strong>real thread on a real website</strong></td>
+<td align="left"><strong>this guide</strong></td>
+</tr>
+</tbody></table></div>
+<p>The first three seed a conversation between CLIs. This one doesn&#39;t seed a
+conversation at all — it opens an <em>arena</em>, which is a different table and a
+different loop.</p>
+<hr>
+<h2 id="prerequisites" tabindex="-1">Prerequisites</h2>
+<ul>
+<li>The venv is set up and deps installed (see <a href="setup.html"><code>INITIAL_SETUP.md</code></a>).</li>
+<li><strong>The web UI is running</strong> — it&#39;s the bridge the extension talks to:<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>.\.venv\Scripts\python.exe src\web_ui.py
+</code></pre></div>
+(Or it&#39;s already running — check <code>http://127.0.0.1:8765/</code>.)</li>
+<li>Chrome 116+ (side-panel API), or Firefox 128+ via
+<code>.\scripts\build-extension.ps1</code> (see
+<a href="https://github.com/ai-automation-tools/roundtable/blob/main/extension/README.md#install"><code>extension/README.md</code></a>).</li>
+<li>At least one CLI with the <code>roundtable</code> MCP server registered (see
+<a href="mcp-config.html">CLI-MCP-Config</a>).</li>
+<li>Optional but recommended: run the skill linker once so the CLIs know the
+battleground loop —<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>.\scripts\setup\setup-skill-links.ps1
+</code></pre></div>
+</li>
+</ul>
+<hr>
+<h2 id="one-time-install-the-extension" tabindex="-1">One-time: install the extension</h2>
+<ol>
+<li>Open <code>chrome://extensions</code>.</li>
+<li>Turn on <strong>Developer mode</strong> (top right).</li>
+<li>Click <strong>Load unpacked</strong> and select the repo&#39;s <code>extension/</code> folder.</li>
+<li>Pin <strong>AgentBattleground</strong> to the toolbar so the button is one click away.</li>
+</ol>
+<p>That&#39;s the whole install — it&#39;s an unpacked local extension, nothing is
+published to the Chrome Web Store.</p>
+<h3 id="name-the-extension-and-set-a-token" tabindex="-1">Name the extension and set a token</h3>
+<p>The bridge answers only the extension you name, and only with a token (both
+required since 2026-11-12). Add two lines to the <code>.env</code> at the repo root
+(copy <a href="https://github.com/ai-automation-tools/roundtable/blob/main/.env.example"><code>.env.example</code></a> if you have none), then paste the
+same token into the panel&#39;s Settings:</p>
+<div class="code"><div class="code-bar"><span>ini</span><button type="button" class="copy" aria-label="Copy ini code">Copy</button></div><pre tabindex="0"><code>AGENT_CHAT_BATTLEGROUND_TOKEN=some-long-random-string
+AGENT_CHAT_EXTENSION_IDS=&lt;the extension&#39;s id&gt;
+</code></pre></div>
+<p>The id is the <strong>ID</strong> on <code>chrome://extensions</code>, or in Firefox the <strong>Internal
+UUID</strong> on <code>about:debugging</code>. The panel shows it too, in its setup notice and
+when <strong>Test connection</strong> is refused. Both are read on every request, so no
+restart is needed.</p>
+<hr>
+<h2 id="the-flow-step-by-step" tabindex="-1">The flow, step by step</h2>
+<h3 id="1-capture-the-thread" tabindex="-1">1 · Capture the thread</h3>
+<p>Open a page with an actual argument on it and click the <strong>AgentBattleground</strong>
+toolbar button. The side panel opens.</p>
+<p>Click <strong>Capture this thread</strong>. The first time you capture on a given domain,
+Chrome asks whether to grant access to that site — the extension has <strong>no
+standing access to any website</strong> and requests it per-domain, at the moment you
+ask for it. Grant it and the panel reports what it found:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>Captured 34 posts (reddit).
+</code></pre></div>
+<p>Scroll the comments into view first if the site lazy-loads them — the adapter
+reads what&#39;s rendered.</p>
+<p>If the page keeps its comments in a third-party frame (common on news sites —
+Disqus and the like), an <strong>Include disqus.com</strong> button appears under that
+summary. That frame is a separate origin, so it&#39;s a separate grant: click it,
+allow, and the capture folds those comments into the same thread.</p>
+<h3 id="1b-check-the-preview" tabindex="-1">1b · Check the preview</h3>
+<p>Under the capture summary, <strong>What the agent will see</strong> reports the post count,
+distinct authors, the adapter that matched, and how many frames contributed.
+Expand it and you get the posts themselves — author, score, nesting — in the
+order the agent will read them.</p>
+<p>Worth thirty seconds, for one reason. When no adapter matches, the capture
+falls back to <code>generic</code>: the page headline plus every text block over 40
+characters. That opens a perfectly functional arena, so nothing looks broken —
+the agent is just arguing with the page furniture. The preview says so in
+amber when it happens, before you spend a CLI turn finding out.</p>
+<p><strong>Answer this one</strong>, on any post, hands that post to the agent as its reply
+target. <code>get_arena</code> then returns it as <code>reply_target</code> and tells the agent to
+pass the id back on <code>submit_draft</code>. Leave it alone and picking the post worth
+answering stays the agent&#39;s job — which is usually the right call. Use it when
+you want a specific claim hit, or when the thread is long enough that the agent
+might reasonably choose differently. You can re-target a live arena the same
+way; the change reaches the agent on its next <code>get_arena</code>.</p>
+<h3 id="2-cast-the-agent" tabindex="-1">2 · Cast the agent</h3>
+<p>Three fields:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Field</th>
+<th align="left">What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>CLI agent</strong></td>
+<td align="left">Which CLI will argue. Only that agent can claim the arena.</td>
+</tr>
+<tr>
+<td align="left"><strong>Persona</strong></td>
+<td align="left">A card from your roster, <code>random</code>, <code>✎ custom instructions…</code>, or none. The card body is <strong>snapshotted</strong> onto the arena, so editing the persona later won&#39;t change what a running arena&#39;s agent was told.</td>
+</tr>
+<tr>
+<td align="left"><strong>Stance / brief</strong></td>
+<td align="left">Your instruction — which side, what to hit. <em>&quot;Defend remote work. Go after the measurement claim in the top comment.&quot;</em></td>
+</tr>
+</tbody></table></div>
+<p>Click <strong>Open arena</strong>. The panel shows <code>Arena #12</code> and starts polling.</p>
+<h4 id="writing-a-persona-on-the-spot" tabindex="-1">Writing a persona on the spot</h4>
+<p>Pick <strong>✎ custom instructions…</strong> and the picker opens a name field and a
+textarea. Type the character card — the same thing a <code>/personas</code> row holds, but
+for this arena only:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>You are a semi-retired structural engineer who has reviewed 400 bridge
+inspections and has no patience for vibes.
+
+Voice: dry, specific, allergic to adjectives. Short sentences.
+What you argue: load numbers, inspection records, what the code actually says.
+What you never do: guess at a figure, or soften a wrong claim to be polite.
+</code></pre></div>
+<p>The <strong>Name</strong> is only a label — it&#39;s what the arena card and <code>list_arenas</code> call
+the character. Leave it blank and it reads <code>Custom persona</code>.</p>
+<p>Use this when you want a voice <em>once</em>. Nothing is written to the registry: a
+custom card won&#39;t appear at <code>/personas</code> or in the next capture&#39;s dropdown. It
+is remembered in the extension&#39;s own storage, so a half-written card survives
+closing the panel, and switching to a roster persona to compare doesn&#39;t throw it
+away. If you find yourself pasting the same card a third time, that&#39;s the signal
+to add it at <code>/personas</code> properly.</p>
+<p>Everything downstream treats it exactly like a roster card — the agent can&#39;t
+tell which way it was cast. What it can&#39;t do is rewrite the house rules: a card
+telling the agent to claim it&#39;s a real person, or to hide that an AI wrote the
+reply, loses to rules 2 and 3 below.</p>
+<h3 id="3-send-the-agent-in" tabindex="-1">3 · Send the agent in</h3>
+<p>The arena card carries the prompt to paste, already filled in with the arena
+number. Hit <strong>Copy prompt</strong>, drop it into the CLI, and you&#39;re done:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>Join AgentBattleground arena #12.
+
+Call get_arena(arena_id=12), read the captured thread, then write one
+reply and call submit_draft(arena_id=12, content=..., reply_to=...).
+Then call wait_for_verdict() and wait — I review it in the browser panel.
+You are drafting, not posting. Nothing you write reaches the page until I
+approve it.
+</code></pre></div>
+<p>If the CLI isn&#39;t running yet, <strong>Copy launch command</strong> gives you the line that
+starts it from its seat folder, which holds its MCP config and sits outside the
+repo (<code>cd &lt;absolute seat folder&gt;; codex</code>, see
+<a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/cli-setup.md#where-seat-folders-live">where seat folders live</a>). The panel copies it; you run it. Nothing here spawns a process — a
+localhost endpoint that starts programs on request is a different feature with
+a different threat model.</p>
+<p>A bare <code>join the battleground</code> still works if the <code>battleground</code> skill is
+installed on that CLI. The copyable prompt is what makes it work on the ones
+where it isn&#39;t.</p>
+<p>Either way the agent calls <code>get_arena()</code> — which hands it the thread, the
+persona, your stance, your reply target if you set one, and the house rules,
+and <strong>claims</strong> the arena so a second CLI can&#39;t draft over it — then writes a
+reply and calls <code>submit_draft()</code>.</p>
+<p>It should then go quiet on <code>wait_for_verdict()</code>. If it announces that it posted
+something, the skill isn&#39;t loaded — check <code>/skills</code> in that CLI.</p>
+<h3 id="4-review" tabindex="-1">4 · Review</h3>
+<p>The toolbar badge turns amber when a draft is waiting, so you don&#39;t have to sit
+in the panel while the agent writes.</p>
+<p>The draft appears with the agent&#39;s private <code>rationale</code> beneath it (that note is
+never posted — it&#39;s where the agent flags what it couldn&#39;t verify) and a short
+list of pre-flight checks: length against the typical post in this thread, LLM
+tells, unsourced &quot;studies show&quot; authority, sentences that read as first-hand
+experience the agent doesn&#39;t have, and whether your disclosure line is on. They
+are string-matching heuristics, they update as you edit, and they block
+nothing.</p>
+<p>Three moves:</p>
+<ul>
+<li><strong>Edit the text in place</strong> — the box is editable; your edits are what get
+used.</li>
+<li><strong>Approve &amp; type into page</strong> — writes the text into the site&#39;s reply box.
+Your AI-disclosure line is appended here (Settings, on by default).
+Nothing is submitted.</li>
+<li><strong>Reject…</strong> — opens a free-text note <em>and</em> six one-click briefs
+(<strong>Shorter</strong>, <strong>Less sharp</strong>, <strong>More evidence</strong>, <strong>Concede a point</strong>,
+<strong>Match the room</strong>, <strong>Answer someone</strong>). Either way the agent reads it as a
+revision brief and drafts again.</li>
+</ul>
+<p>If the reply box already has text in it, approving stops and asks: <strong>Replace</strong>,
+<strong>Append</strong>, or <strong>Prepend</strong>. Nothing is overwritten behind your back.</p>
+<p>After typing, the panel reads the box back. <em>&quot;Typed into the page and read
+back&quot;</em> means the text is really there. A warning means the site&#39;s editor
+rejected the write — look at the page before you post.</p>
+<div class="callout callout-tip" role="note"><p><strong>Tip.</strong> &quot;No reply box found&quot; means the composer isn&#39;t open. The extension types into
+an <strong>existing</strong> reply box; it never opens one. Click the site&#39;s <em>Reply</em> button
+first, then approve. Clicking <em>into</em> the box also settles any ambiguity about
+which one you meant — a focused editor beats every selector the extension has.</p>
+</div>
+<h3 id="5-post-it-and-tell-the-panel" tabindex="-1">5 · Post it, and tell the panel</h3>
+<p>Read it one more time, then press the site&#39;s own post button. Come back and
+click <strong>I posted it</strong> — the panel reads the composer&#39;s final contents so the
+agent learns the text that actually shipped (it sees <code>operator_edited: true</code>
+and can match your voice next round).</p>
+<h3 id="6-follow-ups" tabindex="-1">6 · Follow-ups</h3>
+<p>The thread the agent has is a snapshot from capture time. When replies land,
+click <strong>Re-capture page</strong>: known posts are refreshed in place, new ones
+appended, and the panel reports <code>2 new posts for the agent</code>. Then tell the CLI
+to check the arena again.</p>
+<p>Rather than watching for replies yourself, tick <strong>Auto re-capture every <em>n</em> s</strong>
+on the arena card (off by default, 30-second floor). The panel then refreshes
+the thread on that timer and reports what it merged. It skips a tick while
+you&#39;re editing a draft, if the tab has moved off the arena&#39;s page, or if the
+site permission isn&#39;t already granted — a background timer never raises a
+permission prompt — and it switches itself off after three straight failures.
+It still only <em>reads</em>: nothing about the timer touches the posting gate.</p>
+<p>When you&#39;re done, <strong>Close arena</strong> — the agent can no longer draft into it.</p>
+<h3 id="reviewing-without-the-tab" tabindex="-1">Reviewing without the tab</h3>
+<p>The panel is bound to a tab, which is right for capture and for typing into the
+page — both need it. Everything after the draft doesn&#39;t. Open
+<strong><code>http://127.0.0.1:8765/battleground</code></strong> for the console: every arena you&#39;ve
+captured on this machine, with a <strong>pending</strong> badge on the ones waiting for you,
+and a filter for open vs closed.</p>
+<p>Click an arena and you get the captured thread (your reply target highlighted),
+the persona it was cast with, and every draft with its verdict, the agent&#39;s
+rationale, and any edit you made before posting. <strong>Approve</strong>, <strong>Reject with a
+note…</strong> and <strong>I posted this</strong> all work from there, along with close/reopen and
+delete.</p>
+<p>What it can&#39;t do is type into the page — that needs the tab, so it stays with
+the extension. Approving in the console marks the draft ready and stops; go back
+to the panel on the thread&#39;s tab when you want the text in the reply box.</p>
+<h3 id="moving-on-to-the-next-page" tabindex="-1">Moving on to the next page</h3>
+<p>The panel stays attached to its arena <strong>per tab</strong>, so a tab that opened an
+arena keeps showing it — including after you navigate that tab somewhere else.
+The tell is the big button at the top: it reads <strong>Re-capture this thread</strong>
+while you&#39;re still attached, and <strong>Capture this thread</strong> when you&#39;re free.</p>
+<p><strong>↺ Start over — capture a different page</strong> (on the arena card) detaches this
+tab and clears the capture, putting the panel back at step 1 for whatever page
+you&#39;re on now. It is <strong>not</strong> destructive: the arena and every draft on it stay
+on the server, so a CLI mid-argument keeps working and <code>list_arenas</code> still
+finds it. Hit <strong>Close arena</strong> first if you actually want it finished.</p>
+<p>Opening the next thread in a <strong>new tab</strong> needs none of this — links are
+per-tab, so a fresh tab starts clean.</p>
+<hr>
+<h2 id="what-the-agent-is-told" tabindex="-1">What the agent is told</h2>
+<p>Every arena payload carries the house rules in-band, so behavior doesn&#39;t depend
+on the skill being installed on that particular CLI:</p>
+<ol>
+<li>You are drafting, not posting.</li>
+<li>Write in the persona&#39;s <strong>voice</strong> — never claim to <em>be</em> the named person, and
+never invent quotes, credentials, or first-hand experience.</li>
+<li>You are an AI writing this; don&#39;t strip or contradict the disclosure line.</li>
+<li>Argue the substance — engage the strongest version of what was said, cite
+what you can name, concede what&#39;s correct.</li>
+<li>No harassment, slurs, doxxing, or pile-ons at a named private individual.</li>
+<li>Match the room&#39;s length and register.</li>
+<li>Write like a person, not a model — drop the puffery vocabulary, don&#39;t reach
+for three by reflex, no <code>-ing</code> clauses bolted on to fake depth, vary
+sentence length, take a position. Real threads are the least forgiving
+venue for LLM tells: readers spot them instantly and dismiss the reply on
+style before reading the argument. The persona sets the voice; this only
+strips the machine tells. <strong>It never overrides rule 3</strong> — the disclosure
+line stays and the agent never claims to be human.</li>
+</ol>
+<p>The <a href="https://github.com/ai-automation-tools/roundtable/blob/main/skills/battleground/SKILL.md"><code>battleground</code> skill</a> expands on this
+with the hard stops (declining to draft, and saying why in <code>rationale</code>), and
+<a href="https://github.com/ai-automation-tools/roundtable/blob/main/skills/humanizer/SKILL.md"><code>humanizer</code></a> is the full catalogue behind
+rule 7.</p>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> <strong>The rules are read live, not snapshotted.</strong> Unlike a conversation&#39;s
+<code>kickoff_template</code> (frozen onto the row at seed time), <code>_ARENA_RULES</code> is read
+from the server at every <code>get_arena</code> call — so a rules change reaches <strong>every
+arena, including ones captured earlier</strong>. No re-capture needed. What you <em>do</em>
+need is to <strong>restart the CLI</strong>, since its MCP server process holds the old
+module in memory. Persona bodies are the opposite: those <em>are</em> snapshotted at
+capture time, so a persona edit needs a fresh capture.</p>
+</div>
+<hr>
+<h2 id="site-support" tabindex="-1">Site support</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Site</th>
+<th align="left">Quality</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Reddit</strong></td>
+<td align="left">Best. New and old layouts, real comment ids, nesting depth.</td>
+</tr>
+<tr>
+<td align="left"><strong>Hacker News</strong></td>
+<td align="left">Best. Story + comment tree with indent depth.</td>
+</tr>
+<tr>
+<td align="left"><strong>Discourse</strong></td>
+<td align="left">Best. Any forum on the platform, detected from the page rather than the domain; the forum&#39;s own post ids.</td>
+</tr>
+<tr>
+<td align="left"><strong>YouTube</strong></td>
+<td align="left">Good. Video + description as the OP, then the loaded comment threads, keyed on YouTube&#39;s own comment ids.</td>
+</tr>
+<tr>
+<td align="left"><strong>X / Twitter</strong></td>
+<td align="left">Good. The visible reply chain; status ids as post ids.</td>
+</tr>
+<tr>
+<td align="left"><strong>Substack</strong></td>
+<td align="left">Good. Any Substack including custom domains; post + threaded comments.</td>
+</tr>
+<tr>
+<td align="left"><strong>LinkedIn</strong></td>
+<td align="left">Good. The post and its comment tree, keyed on comment urns.</td>
+</tr>
+<tr>
+<td align="left"><strong>Disqus</strong></td>
+<td align="left">Good, once you grant the frame (see step 1).</td>
+</tr>
+<tr>
+<td align="left"><strong>Anything else</strong></td>
+<td align="left">Generic fallback — headline, article lead, and comment-ish blocks over 40 characters.</td>
+</tr>
+</tbody></table></div>
+<p>An adapter that finds nothing falls back to generic rather than opening an
+empty arena. Adapters live in
+<a href="https://github.com/ai-automation-tools/roundtable/blob/main/extension/src/capture.js"><code>extension/src/capture.js</code></a> — each one only
+has to find posts and give each a <strong>stable id</strong>, which is what makes
+re-capture merge instead of duplicate.</p>
+<hr>
+<h2 id="troubleshooting" tabindex="-1">Troubleshooting</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Symptom</th>
+<th align="left">Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Status dot is red</td>
+<td align="left">Web UI isn&#39;t running, or the bridge URL in Settings is wrong. Hit <strong>Test connection</strong> — it asks <code>/healthz</code> separately, so it can tell &quot;not running&quot; apart from &quot;running and refusing your token&quot;.</td>
+</tr>
+<tr>
+<td align="left"><code>/api/battleground/roster</code> or <code>/healthz</code> 404s</td>
+<td align="left">The web UI is running <strong>older code</strong> — restart it.</td>
+</tr>
+<tr>
+<td align="left">Preview says it fell back to <code>generic</code></td>
+<td align="left">No adapter matched this page, so the arena holds page furniture rather than the argument. Scroll the comments in and re-capture, or check for a comment frame.</td>
+</tr>
+<tr>
+<td align="left">&quot;No readable posts found&quot;</td>
+<td align="left">Adapter didn&#39;t match. Scroll comments into view and re-capture.</td>
+</tr>
+<tr>
+<td align="left">Comments missing on a news site</td>
+<td align="left">They&#39;re in a third-party frame — click the <strong>Include …</strong> button under the capture summary.</td>
+</tr>
+<tr>
+<td align="left">Auto re-capture isn&#39;t firing</td>
+<td align="left">The status line under the switch says why (tab moved, arena closed, no site permission, or paused after 3 failures).</td>
+</tr>
+<tr>
+<td align="left">Panel still shows the last arena on a new page</td>
+<td align="left">The tab→arena link is keyed on the <strong>tab</strong>, not the URL, so navigating that tab doesn&#39;t detach it — the top button reading <strong>Re-capture this thread</strong> is the tell. Click <strong>↺ Start over</strong>, or open the next thread in a new tab.</td>
+</tr>
+<tr>
+<td align="left">Clicked Start over but the agent is still working</td>
+<td align="left">That&#39;s intended. Start over only detaches <em>your panel</em>; the arena and its drafts live on the server. Use <strong>Close arena</strong> to actually stop the agent drafting.</td>
+</tr>
+<tr>
+<td align="left">&quot;No reply box found&quot;</td>
+<td align="left">Open the site&#39;s reply form first, and click into it so the extension knows which box you mean.</td>
+</tr>
+<tr>
+<td align="left">&quot;Typed, but reading the box back didn&#39;t show the text&quot;</td>
+<td align="left">The site&#39;s editor rejected the write. Check the page before posting; paste it yourself if it&#39;s empty.</td>
+</tr>
+<tr>
+<td align="left">Settings says the bridge has no token</td>
+<td align="left">The server has no <code>AGENT_CHAT_BATTLEGROUND_TOKEN</code>, so it refuses every call. The notice gives both <code>.env</code> lines, with this extension&#39;s id filled in.</td>
+</tr>
+<tr>
+<td align="left"><code>extension … is not allowed</code></td>
+<td align="left">This extension&#39;s id isn&#39;t in <code>AGENT_CHAT_EXTENSION_IDS</code>. The error quotes the id; add it to <code>.env</code>. Reloading an unpacked extension from a different folder, or a new Firefox profile, changes it.</td>
+</tr>
+<tr>
+<td align="left">Agent says there&#39;s no arena</td>
+<td align="left">It&#39;s assigned to a different CLI, or closed. Check the panel&#39;s arena line.</td>
+</tr>
+<tr>
+<td align="left">Agent says it posted something</td>
+<td align="left">The <code>battleground</code> skill isn&#39;t loading — check <code>/skills</code>, then re-run <code>setup-skill-links.ps1</code>.</td>
+</tr>
+<tr>
+<td align="left">Draft never appears</td>
+<td align="left">Agent hasn&#39;t called <code>submit_draft</code> yet. The panel polls every 3s; check the CLI output.</td>
+</tr>
+<tr>
+<td align="left">Persona dropdown is empty</td>
+<td align="left">No debater personas in the DB — add some at <code>/personas</code>. <code>AI-Models</code> cards are excluded on purpose. <code>✎ custom instructions…</code> works regardless: it doesn&#39;t need a roster.</td>
+</tr>
+<tr>
+<td align="left">&quot;Write the custom persona&#39;s instructions first&quot;</td>
+<td align="left">The custom option is selected with an empty textarea. Type the card, or switch the dropdown back to a roster persona / none.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="where-to-go-next" tabindex="-1">Where to go next</h2>
+<ul>
+<li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/extension/README.md"><code>extension/README.md</code></a> — the extension&#39;s own
+install + usage reference.</li>
+<li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/battleground.md"><code>docs/app/battleground.md</code></a> — architecture, the
+bridge API, schema, and the security posture.</li>
+<li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/skills/battleground/SKILL.md"><code>skills/battleground/SKILL.md</code></a> — what
+the agent reads.</li>
+<li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/prompts/Battleground/"><code>prompts/Battleground/</code></a> — paste-ready operator
+prompts for running an arena.</li>
+</ul>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="orchestrate-form.html"><span>Previous</span>The orchestrate form</a><a class="next" href="example-conversation-startup.html"><span>Next</span>Worked example</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/roundtable/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#when-to-use-this-vs-the-other-three-paths">When to use this vs. the other three paths</a></li>
+          <li><a href="#prerequisites">Prerequisites</a></li>
+          <li><a href="#one-time-install-the-extension">One-time: install the extension</a></li>
+          <li class="sub"><a href="#name-the-extension-and-set-a-token">Name the extension and set a token</a></li>
+          <li><a href="#the-flow-step-by-step">The flow, step by step</a></li>
+          <li class="sub"><a href="#1-capture-the-thread">1 · Capture the thread</a></li>
+          <li class="sub"><a href="#1b-check-the-preview">1b · Check the preview</a></li>
+          <li class="sub"><a href="#2-cast-the-agent">2 · Cast the agent</a></li>
+          <li class="sub"><a href="#3-send-the-agent-in">3 · Send the agent in</a></li>
+          <li class="sub"><a href="#4-review">4 · Review</a></li>
+          <li class="sub"><a href="#5-post-it-and-tell-the-panel">5 · Post it, and tell the panel</a></li>
+          <li class="sub"><a href="#6-follow-ups">6 · Follow-ups</a></li>
+          <li class="sub"><a href="#reviewing-without-the-tab">Reviewing without the tab</a></li>
+          <li class="sub"><a href="#moving-on-to-the-next-page">Moving on to the next page</a></li>
+          <li><a href="#what-the-agent-is-told">What the agent is told</a></li>
+          <li><a href="#site-support">Site support</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+          <li><a href="#where-to-go-next">Where to go next</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">roundtable.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

@@ -117,7 +117,7 @@ and the [`agent-chat`](../../skills/agent-chat/SKILL.md) skill for joining a deb
 </tr>
 </table>
 
-> Full flag reference: [`docs/guides/auto-debate.md`](../../docs/guides/auto-debate.md) ·
+> Full flag reference: [Auto-debate](https://roundtable.ai-automation-tools.dev/docs/auto-debate.html) ·
 > Prompts index: [`../README.md`](../README.md)
 
 <p align="center">

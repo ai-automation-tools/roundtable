@@ -72,7 +72,7 @@ a website without a human approving it first.
 > **If `roundtable` isn't listed** (run `opencode mcp`, or `/mcp` in-session):
 > confirm `opencode.json` here has an `mcp.roundtable` block with
 > `"type": "local"` and that you launched from this folder. See
-> `docs/cli-mcp-config/per-cli/opencode.md`. OpenCode's MCP shape differs from
+> <https://roundtable.ai-automation-tools.dev/docs/cli-opencode.html>. OpenCode's MCP shape differs from
 > the other CLIs: a single `command` **array** (executable + args combined)
 > under the `mcp` key, not a `mcpServers` object with separate
 > `command`/`args`.

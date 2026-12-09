@@ -250,7 +250,7 @@ The Firefox build is staged by [`scripts/build-extension.ps1`](../scripts/build-
 
 ## Reference
 
-- [`docs/guides/battleground.md`](../docs/guides/battleground.md) — **the full step-by-step operator guide** (start here).
+- [AgentBattleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html) — **the full step-by-step operator guide** (start here).
 - [`docs/app/battleground.md`](../docs/app/battleground.md) — architecture, API, schema, security posture.
 - [`skills/battleground/SKILL.md`](../skills/battleground/SKILL.md) — what the agent is told.
 - [`prompts/Battleground/`](../prompts/Battleground/README.md) — paste-ready operator prompts.
@@ -314,5 +314,5 @@ The next improvements should preserve the core invariant: **the extension drafts
 ---
 
 <p align="center">
-  <sub>← <a href="../README.md">Roundtable</a> · <a href="../docs/README.md">Documentation</a> · <a href="../docs/guides/battleground.md">Operator guide</a></sub>
+  <sub>← <a href="../README.md">Roundtable</a> · <a href="../docs/README.md">Documentation</a> · <a href="https://roundtable.ai-automation-tools.dev/docs/battleground.html">Operator guide</a></sub>
 </p>

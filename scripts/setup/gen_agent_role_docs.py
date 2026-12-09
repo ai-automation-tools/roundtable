@@ -223,7 +223,7 @@ SEATS = {
         ),
         troubleshoot=(
             "> **If `roundtable` isn't listed**: see\n"
-            "> `docs/cli-mcp-config/per-cli/antigravity.md` for the exact JSON to paste into\n"
+            "> <https://roundtable.ai-automation-tools.dev/docs/cli-antigravity.html> for the exact JSON to paste into\n"
             "> the `mcpServers` block. The launcher and DB paths must match the other seats.\n\n"
         ),
     ),
@@ -243,7 +243,7 @@ SEATS = {
             "> **If `roundtable` isn't listed** (run `opencode mcp`, or `/mcp` in-session):\n"
             "> confirm `opencode.json` here has an `mcp.roundtable` block with\n"
             "> `\"type\": \"local\"` and that you launched from this folder. See\n"
-            "> `docs/cli-mcp-config/per-cli/opencode.md`. OpenCode's MCP shape differs from\n"
+            "> <https://roundtable.ai-automation-tools.dev/docs/cli-opencode.html>. OpenCode's MCP shape differs from\n"
             "> the other CLIs: a single `command` **array** (executable + args combined)\n"
             "> under the `mcp` key, not a `mcpServers` object with separate\n"
             "> `command`/`args`.\n\n"

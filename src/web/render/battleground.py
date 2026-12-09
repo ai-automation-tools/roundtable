@@ -38,9 +38,7 @@ from web.db import (
     DRAFT_POSTED,
     DRAFT_REJECTED,
 )
-from web.render.common import _layout
-
-_REPO = "https://github.com/ai-automation-tools/roundtable"
+from web.render.common import DOCS_URL, _layout
 
 # Adapter id → what the operator calls that site. Same map the /extension page
 # keeps; duplicated rather than imported so neither page's copy can quietly
@@ -484,7 +482,7 @@ def _render_battleground_readonly() -> str:
     <p>Run the web UI locally and the console lives at
        <code>http://127.0.0.1:8765/battleground</code>.</p>
     <p><a href="/extension">What AgentBattleground is &rarr;</a> &middot;
-       <a href="{_REPO}/blob/main/docs/guides/online-forums.md" target="_blank" rel="noopener noreferrer">How to participate in online forums &#8599;</a></p>
+       <a href="{DOCS_URL}/online-forums.html" target="_blank" rel="noopener noreferrer">How to participate in online forums &#8599;</a></p>
   </div>
 </div>
 """

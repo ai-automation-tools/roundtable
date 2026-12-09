@@ -78,6 +78,46 @@ def test_docs_carry_no_dead_host_or_machine_path():
         assert not out, (needle, out)
 
 
+def test_docs_site_pages_share_one_sidebar_and_resolve():
+    """The user docs are hand-edited HTML in homepage/docs/ with the sidebar
+    repeated in every page, so a page added to one sidebar and not the rest,
+    or a link to a page or heading that isn't there, is the drift to catch."""
+    import re
+    docs = SITE / "docs"
+    pages = sorted(docs.glob("*.html"))
+    assert len(pages) >= 20 and 'href="docs/"' in PAGE
+    sidebars = {p.name: re.findall(r'<a href="([^"]+)" data-page', p.read_text(encoding="utf-8")) for p in pages}
+    first = sidebars["index.html"]
+    assert sorted(h for h in first if h != "./") == sorted(p.name for p in pages if p.name != "index.html")
+    for name, nav in sidebars.items():
+        assert nav == first, name
+    ids = {p.name: set(re.findall(r'\sid="([^"]+)"', p.read_text(encoding="utf-8"))) for p in pages}
+    ids["./"] = ids["index.html"]
+    for p in pages:
+        for ref in re.findall(r'(?:href|src)="([^"]+)"', p.read_text(encoding="utf-8")):
+            ref = ref.replace("https://roundtable.ai-automation-tools.dev/docs/", "")
+            if re.match(r"^[a-z]+:|^#$", ref):
+                continue
+            path, _, frag = ref.partition("#")
+            path = path or p.name
+            if path in ids:
+                assert not frag or frag in ids[path], (p.name, ref)
+            else:
+                target = docs / path / "index.html" if path.endswith("/") else docs / path
+                assert target.resolve().is_file(), (p.name, ref)
+
+
+def test_no_link_to_a_moved_guide():
+    """The user guides moved to the docs site on 2026-12-08 and their Markdown
+    was deleted; a link to one of the old paths is a dead link."""
+    import subprocess
+    pattern = r"(\]\(|href=\")[^)\"]*(docs/guides|guides/[a-z-]+\.md|setup/INITIAL_SETUP|cli-mcp-config|docs/mcp-server\.md|per-cli/)"
+    out = subprocess.run(["git", "grep", "-n", "-E", pattern], cwd=SITE.parent,
+                         capture_output=True, text=True, encoding="utf-8").stdout
+    stale = [l for l in out.splitlines() if "roundtable.ai-automation-tools.dev/docs" not in l]
+    assert not stale, stale[:5]
+
+
 def test_every_suite_is_in_the_tests_readme():
     readme = (SITE.parent / "tests" / "README.md").read_text(encoding="utf-8")
     missing = [f.name for f in (SITE.parent / "tests").glob("test_*.py")

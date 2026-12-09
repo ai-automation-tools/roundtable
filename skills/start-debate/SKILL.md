@@ -133,12 +133,12 @@ own `codex login`.
 
 ## Alternatives (when debate.ps1 doesn't fit)
 
-- **Manual control** — `scripts/start.ps1` seeds a conversation (your exact topic/participants), then you launch each CLI and paste the one-line `get_kickoff()` prompt. Guide: [`docs/guides/start-new-chat.md`](../../docs/guides/start-new-chat.md).
-- **Web form** — the local `/orchestrate` page is the point-and-click equivalent of `debate.ps1`: pick the topic + participants, assign a persona per CLI (specific / `🎲 random` / none), optionally **add a moderator/host** (its own CLI, opens + keeps turns on track + wraps up), and leave **Spawn** + **Skip permissions** on to seed, cast in character, and auto-open one terminal per agent. Use it when the operator wants to *choose* topic/cast in a browser rather than pass flags. Auto-spawn is local-Windows only; otherwise it seeds and shows the manual launch command. Guide: [`docs/guides/orchestrate-form.md`](../../docs/guides/orchestrate-form.md).
+- **Manual control** — `scripts/start.ps1` seeds a conversation (your exact topic/participants), then you launch each CLI and paste the one-line `get_kickoff()` prompt. Guide: [Start a conversation](https://roundtable.ai-automation-tools.dev/docs/start-new-chat.html).
+- **Web form** — the local `/orchestrate` page is the point-and-click equivalent of `debate.ps1`: pick the topic + participants, assign a persona per CLI (specific / `🎲 random` / none), optionally **add a moderator/host** (its own CLI, opens + keeps turns on track + wraps up), and leave **Spawn** + **Skip permissions** on to seed, cast in character, and auto-open one terminal per agent. Use it when the operator wants to *choose* topic/cast in a browser rather than pass flags. Auto-spawn is local-Windows only; otherwise it seeds and shows the manual launch command. Guide: [The orchestrate form](https://roundtable.ai-automation-tools.dev/docs/orchestrate-form.html).
 
 ## Prerequisites
 
-- **At least one** CLI with the `roundtable` MCP server registered (see `docs/cli-mcp-config/`), and `pwsh` on PATH. Not all of them — one. If the operator hasn't confirmed which they have, send them to `http://127.0.0.1:8765/setup` first.
+- **At least one** CLI with the `roundtable` MCP server registered (see https://roundtable.ai-automation-tools.dev/docs/mcp-config.html), and `pwsh` on PATH. Not all of them — one. If the operator hasn't confirmed which they have, send them to `http://127.0.0.1:8765/setup` first.
 - The `personas` table has enough personas (across all groups, or the chosen `-Group`) to fill the agent count.
 
-Full reference for everything `debate.ps1` does: [`docs/guides/auto-debate.md`](../../docs/guides/auto-debate.md).
+Full reference for everything `debate.ps1` does: [Auto-debate](https://roundtable.ai-automation-tools.dev/docs/auto-debate.html).

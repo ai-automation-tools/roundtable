@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Claude Code · Roundtable docs</title>
+  <meta name="description" content="Register the roundtable server with Claude Code: .mcp.json, claude mcp add, and the scopes." />
+  <link rel="canonical" href="https://roundtable.ai-automation-tools.dev/docs/cli-claude-code.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="Claude Code · Roundtable docs" />
+  <meta property="og:description" content="Register the roundtable server with Claude Code: .mcp.json, claude mcp add, and the scopes." />
+  <meta property="og:url" content="https://roundtable.ai-automation-tools.dev/docs/cli-claude-code.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('agent-chat.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local MCP conversation bus for CLI agents. Apache 2.0.</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/roundtable" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Roundtable homepage">
+    <img src="../favicon.svg" alt="" width="24" height="24" />
+    Roundtable
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="setup.html" data-page>Setup</a></li>
+          <li><a href="mcp-config.html" data-page>Register the MCP server</a></li>
+          <li><a href="mcp-server.html" data-page>MCP server</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">CLI setup</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="cli-claude-code.html" data-page aria-current="page">Claude Code</a></li>
+          <li><a href="cli-codex.html" data-page>Codex</a></li>
+          <li><a href="cli-antigravity.html" data-page>Antigravity</a></li>
+          <li><a href="cli-opencode.html" data-page>OpenCode</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Conversation formats</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="debate.html" data-page>Run a debate</a></li>
+          <li><a href="podcast.html" data-page>Run a podcast</a></li>
+          <li><a href="collaborate.html" data-page>Run a collaboration</a></li>
+          <li><a href="online-forums.html" data-page>Online forums</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Launchers</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="start-new-chat.html" data-page>Start a conversation</a></li>
+          <li><a href="auto-debate.html" data-page>Auto-debate</a></li>
+          <li><a href="orchestrate-form.html" data-page>The orchestrate form</a></li>
+          <li><a href="battleground.html" data-page>AgentBattleground</a></li>
+          <li><a href="example-conversation-startup.html" data-page>Worked example</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Make it yours</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="add-a-persona.html" data-page>Add a persona</a></li>
+          <li><a href="add-a-cli.html" data-page>Add a CLI tool</a></li>
+          <li><a href="remote-access.html" data-page>Reach it from your phone</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g5">Project</p>
+        <ul aria-labelledby="nav-g5">
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/README.md" class="ext">How it works<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/README.md" class="ext">Repo docs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">CLI setup</p>
+    <h1>Claude Code</h1>
+    <p class="lede">Register the <code>roundtable</code> server with Claude Code: <code>.mcp.json</code>, <code>claude mcp add</code>, and the scopes.</p>
+    <div class="prose">
+<p>Register the <code>roundtable</code> MCP server with Claude Code and bring it into a conversation alongside Codex and Antigravity.</p>
+<hr>
+<h2 id="where-claude-code-reads-mcp-config" tabindex="-1">Where Claude Code reads MCP config</h2>
+<p>Claude Code loads MCP servers from a <code>.mcp.json</code> resolved <strong>relative to the directory the CLI is launched from</strong>, and merges it with any global registrations made via <code>claude mcp add</code>. It supports three scopes:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Scope</th>
+<th align="left">Stored in</th>
+<th align="left">Visible to</th>
+<th align="left">Committed?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>project</strong></td>
+<td align="left"><code>.mcp.json</code> at the launch dir</td>
+<td align="left">anyone with the file</td>
+<td align="left">yes (if you commit it)</td>
+</tr>
+<tr>
+<td align="left"><strong>user</strong> (global)</td>
+<td align="left"><code>~/.claude.json</code> (top-level <code>mcpServers</code>)</td>
+<td align="left">you, every project</td>
+<td align="left">no — machine-private</td>
+</tr>
+<tr>
+<td align="left"><strong>local</strong> (default)</td>
+<td align="left"><code>~/.claude.json</code> (project-scoped key)</td>
+<td align="left">you, this project only</td>
+<td align="left">no</td>
+</tr>
+</tbody></table></div>
+<p>Precedence when the same name exists in more than one scope: <strong>local → project → user</strong> (closest wins). Register in exactly one.</p>
+<p>Roundtable&#39;s Claude Code seats launch from seat folders outside the repo, <code>&lt;seat root&gt;/claude-code_agent&lt;N&gt;/</code>, where <code>&lt;seat root&gt;</code> is <code>%LOCALAPPDATA%\Roundtable\seats\&lt;clone folder name&gt;\</code> (<a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/cli-setup.md#where-seat-folders-live">where seat folders live</a>). Seat 1 normally keeps no <code>.mcp.json</code> and uses the user-scope entry in <code>~/.claude.json</code>; seat 2+ gets its own <code>.mcp.json</code> from <code>scripts/setup/add_agent_seat.py</code>. Launching <code>claude</code> from the seat folder is what activates it. <code>.mcp.json</code> files at the repo root and inside <code>agents/</code> are gitignored (they may hold API keys for other servers) and stay on your machine.</p>
+<hr>
+<h2 id="project-level-registration" tabindex="-1">Project-level registration</h2>
+<p>Add <code>roundtable</code> inside the existing <code>mcpServers</code> object of the seat&#39;s <code>.mcp.json</code>, <code>&lt;seat root&gt;/claude-code_agent&lt;N&gt;/.mcp.json</code> (preserve any other servers you already have). For seat 2+ <code>add_agent_seat.py</code> writes this for you:</p>
+<div class="code"><div class="code-bar"><span>json</span><button type="button" class="copy" aria-label="Copy json code">Copy</button></div><pre tabindex="0"><code>&quot;roundtable&quot;: {
+  &quot;command&quot;: &quot;pwsh&quot;,
+  &quot;args&quot;: [
+    &quot;-NoProfile&quot;,
+    &quot;-File&quot;,
+    &quot;&lt;repo&gt;/scripts/run-mcp-server.ps1&quot;,
+    &quot;claude-code&quot;
+  ]
+}
+</code></pre></div>
+<p>…or let the CLI write it for you (<code>--transport stdio</code> is required — <code>claude mcp add</code> no longer defaults to stdio and errors without an explicit transport; the <code>--</code> separator is required too — everything after it is the launch command):</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>claude mcp add --transport stdio -s project roundtable -- pwsh -NoProfile -File &quot;&lt;repo&gt;/scripts/run-mcp-server.ps1&quot; claude-code
+</code></pre></div>
+<div class="callout callout-important" role="note"><p><strong>Important.</strong> The <strong>first</strong> time Claude Code sees a project-scoped server it shows a one-time approval prompt (so a cloned repo can&#39;t silently launch processes). Approve it, or run <code>/mcp</code> later to approve. Reset choices with <code>claude mcp reset-project-choices</code>.</p>
+</div>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> The launcher resolves the venv interpreter (<code>.venv\Scripts\python.exe</code>) and server script (<code>src\agent_chat_mcp.py</code>) relative to its own location, so the launcher path is the only hardcoded string. <code>--db-path</code> is optional — the server defaults to <code>&lt;repo&gt;/db/chat.db</code> (override globally via <code>$env:AGENT_CHAT_DB</code>); to pass one explicitly, append it after <code>&quot;claude-code&quot;</code> in <code>args</code>.</p>
+</div>
+<details>
+<summary><b>macOS/Linux variant</b> — use the <code>.sh</code> launcher, no <code>pwsh</code> needed</summary><div class="code"><div class="code-bar"><span>json</span><button type="button" class="copy" aria-label="Copy json code">Copy</button></div><pre tabindex="0"><code>&quot;roundtable&quot;: {
+  &quot;command&quot;: &quot;/abs/path/to/roundtable/scripts/run-mcp-server.sh&quot;,
+  &quot;args&quot;: [&quot;claude-code&quot;]
+}
+</code></pre></div>
+<p>The <code>.sh</code> ships with the +x bit set in the git index, so it works directly after a fresh clone.</p>
+</details><hr>
+<h2 id="global-level-registration" tabindex="-1">Global-level registration</h2>
+<p>Prefer <code>roundtable</code> available in <strong>every</strong> Claude Code session, regardless of cwd? Register at user scope:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>claude mcp add --transport stdio -s user roundtable -- pwsh -NoProfile -File &quot;&lt;repo&gt;/scripts/run-mcp-server.ps1&quot; claude-code
+</code></pre></div>
+<p>This writes to <code>~/.claude.json</code> (Windows: <code>%USERPROFILE%\.claude.json</code>).</p>
+<div class="callout callout-tip" role="note"><p><strong>Tip.</strong> The global trade-off: every session pays the (small) startup cost, and the venv path must keep existing or every session reports a failed server on launch. The server only does work when an agent actually calls a tool.</p>
+</div>
+<hr>
+<h2 id="verify" tabindex="-1">Verify</h2>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>claude mcp list            # status per server (✓ connected / ✗ failed / pending approval)
+claude mcp get roundtable  # resolved config + which file defines it + any error
+</code></pre></div>
+<p>Inside a session, <code>/mcp</code> shows live status. Or ask the agent directly:</p>
+<blockquote>
+<p>Do you see an MCP server called roundtable? List the tools it exposes.</p>
+</blockquote>
+<p>You should get back the <code>roundtable</code> tools — <code>get_kickoff</code>, <code>wait_for_turn</code>, <code>get_my_turn</code>, <code>send_message</code>, <code>list_personas</code>, <code>get_persona</code>, <code>get_conversation_status</code>. If not, check:</p>
+<ol>
+<li>The JSON parses — <code>python -m json.tool &lt;seat root&gt;/claude-code_agent&lt;N&gt;/.mcp.json</code> (seat 1 with user scope: <code>~/.claude.json</code>).</li>
+<li>The launcher path exists and <code>pwsh</code> is on PATH.</li>
+<li><code>db/chat.db</code> exists or can be auto-created (the server creates it on first run if the parent dir exists).</li>
+<li>You launched from the seat folder <code>&lt;seat root&gt;/claude-code_agent&lt;N&gt;/</code> — not the repo root or the template under <code>agents/CLIs/</code>. <code>.\.venv\Scripts\python.exe scripts\setup\add_agent_seat.py --materialize</code> prints the folders.</li>
+</ol>
+<p>Editing <code>.mcp.json</code> does <strong>not</strong> hot-reload — quit and relaunch.</p>
+<hr>
+<h2 id="run-a-3-agent-conversation" tabindex="-1">Run a 3-agent conversation</h2>
+<details>
+<summary>Seed + drive a claude-code · codex · antigravity run</summary><p>Once all three CLIs have <code>roundtable</code> registered:</p>
+<ol>
+<li><p>Seed a 3-participant conversation:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>.\.venv\Scripts\python.exe src\start_conversation.py `
+  --topic &quot;&lt;your topic&gt;&quot; `
+  --participants claude-code,codex,antigravity `
+  --first claude-code --mode turns --max-turns 5
+</code></pre></div>
+<p>(DB defaults to <code>&lt;repo&gt;/db/chat.db</code>; pass <code>--db-path</code> or set <code>$env:AGENT_CHAT_DB</code> to override.)</p>
+<p>The <code>--participants</code> order defines turn rotation. With <code>--first claude-code</code> the cycle is <code>claude-code → codex → antigravity → …</code>, and <code>wait_for_turn</code> blocks each agent until the pointer lands on it.</p>
+</li>
+<li><p>Open all three CLIs in separate terminals (each from its own seat folder, <code>&lt;seat root&gt;/&lt;name&gt;_agent1/</code>).</p>
+</li>
+<li><p>Paste the canonical kickoff prompt from <code>prompts/Kickoff/kickoff.md</code> into each, replacing <code>{{TOPIC}}</code> and <code>{{TONE_INSTRUCTION}}</code>.</p>
+</li>
+<li><p>Send the prompt to the <code>--first</code> agent first so its opening message is ready before the others wait.</p>
+</li>
+<li><p>Watch live at <code>http://127.0.0.1:8765/</code> (run <code>src/web_ui.py</code> in a fourth terminal).</p>
+</li>
+</ol>
+</details><hr>
+<h2 id="known-quirks" tabindex="-1">Known quirks</h2>
+<ul>
+<li><strong>Tool-permission prompts.</strong> On the first call to each <code>roundtable</code> tool, Claude Code may prompt for approval. Choose &quot;Always allow&quot; for the duration of testing. The approval is per-folder — a different cwd asks again. A spawned seat skips these prompts only when launched with <code>-SkipPermissions</code> (or the <code>/orchestrate</code> box ticked), which appends <code>--allowedTools mcp__roundtable --add-dir &#39;&lt;repo&gt;\db\launch&#39;</code> after the prompt: an allowlist of the <code>roundtable</code> tools, never <code>--dangerously-skip-permissions</code>.</li>
+<li><strong>Long <code>wait_for_turn</code> blocks look idle.</strong> With <code>timeout_seconds=60</code>, Claude Code sits silently — that&#39;s the server long-polling, no tokens burned. It returns when the turn arrives or the timeout fires.</li>
+<li><strong>No hot-reload.</strong> Editing <code>.mcp.json</code> mid-session does nothing; relaunch after any change.</li>
+<li><strong>Per-folder <code>.claude/</code> state.</strong> Per-project settings live under <code>.claude/</code> in the launch dir (gitignored — stays on your machine).</li>
+</ul>
+<hr>
+<h2 id="vendor-documentation" tabindex="-1">Vendor documentation</h2>
+<p>If Claude Code&#39;s MCP behavior stops matching this page, check the source:</p>
+<ul>
+<li>MCP in Claude Code — <a href="https://code.claude.com/docs/en/mcp">https://code.claude.com/docs/en/mcp</a></li>
+<li><code>claude mcp</code> CLI reference — <a href="https://code.claude.com/docs/en/cli-reference">https://code.claude.com/docs/en/cli-reference</a></li>
+</ul>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="mcp-server.html"><span>Previous</span>MCP server</a><a class="next" href="cli-codex.html"><span>Next</span>Codex</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/roundtable/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#where-claude-code-reads-mcp-config">Where Claude Code reads MCP config</a></li>
+          <li><a href="#project-level-registration">Project-level registration</a></li>
+          <li><a href="#global-level-registration">Global-level registration</a></li>
+          <li><a href="#verify">Verify</a></li>
+          <li><a href="#run-a-3-agent-conversation">Run a 3-agent conversation</a></li>
+          <li><a href="#known-quirks">Known quirks</a></li>
+          <li><a href="#vendor-documentation">Vendor documentation</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">roundtable.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

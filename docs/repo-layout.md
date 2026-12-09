@@ -47,6 +47,10 @@ roundtable/
 │       ├── model_personas.py     #   built-in AI-Models cards (one per CLI) — Cast fallback
 │       └── export.py             #   export-bundle renderers — single source of truth
 ├── homepage/                     # Static product homepage → GitHub Pages (.github/workflows/homepage.yml)
+│   ├── docs/ ★                   #   THE USER DOCS (roundtable.ai-automation-tools.dev/docs/): one HTML page per guide —
+│   │                             #   setup, MCP registration + one page per CLI, the MCP server, the 4 formats,
+│   │                             #   the launchers, a worked example, personas, CLIs, remote access. Hand-edited.
+│   └── fonts/                    #   Self-hosted Inter + JetBrains Mono for the docs pages
 │   ├── index.html · 404.html     #   the page · deep-link redirect to the -demo host (the hosted app)
 │   └── favicon.svg · CNAME       #   shared app icon · roundtable.ai-automation-tools.dev
 ├── extension/                    # AgentBattleground — MV3 extension (the browser front)
@@ -129,12 +133,6 @@ roundtable/
 ├── logs/                         # debate-history.log + orchestrator audit logs (gitignored)
 ├── docs/
 │   ├── README.md ★               # THE HUB — architecture diagram + map of every section
-│   ├── guides/ ★                 # The 4 ways to run an agent + a worked example
-│   │   ├── start-new-chat.md     #   Manual CLI seed — daily-driver operator flow ⭐
-│   │   ├── auto-debate.md        #   Auto-debate — one-command launcher (scripts/debate.ps1)
-│   │   ├── orchestrate-form.md   #   Web UI seed form (local /orchestrate)
-│   │   ├── battleground.md       #   AgentBattleground — argue in a real web debate (extension)
-│   │   └── example-conversation-startup.md  # Concrete 3-agent worked example
 │   ├── app/ ★                    # Per-feature application reference
 │   │   ├── how-it-works.md       #   Technical guide — WAL bus, turn enforcement, long-poll, no-auth
 │   │   ├── web-ui.md             #   Routes, homepage design system, SSE, topic logos, export, auth
@@ -146,17 +144,13 @@ roundtable/
 │   │   ├── running-the-local-app.md  # Scheduled tasks: start/stop/restart/health/backup
 │   │   └── export-format.md      #   Export-bundle format CONTRACT (downloads · delivery)
 │   ├── diagrams/ ★               # Process-flow diagram: JSON source (edit) + generated HTML/PNG
-│   ├── cli-mcp-config/ ★         # MCP registration — project + global, per CLI
-│   │   └── per-cli/ ★            #   Deep dives: claude · codex · antigravity · opencode
 │   ├── chat-topics/ ★            # Curated topic libraries
 │   │   ├── Debate-Topics.md      #   120 debate propositions, ✅-checked-off as used
 │   │   ├── Podcast-Topics.md     #   50 podcast interview subjects, with guest counts
 │   │   ├── Collaboration-Topics.md # 40 collaboration tasks, each with seats + preset
 │   │   └── legacy/ ★             #   Earlier 50-Topics-GPT / 50-Topics-Grok sets
-│   ├── setup/INITIAL_SETUP.md    # Bootstrap reproduction (git, venv, agent wiring) — single doc
 │   ├── testing/                  # debate-launch-walkthrough.md — single doc
 │   ├── repo-layout.md            # This file
-│   ├── mcp-server.md             # The roundtable MCP server at a glance: tools, env vars, install
 │   ├── CHANGELOG.md              # Reverse-chronological changelog
 │   ├── OPEN-QUESTIONS.md         # Decisions the scheduled roadmap runs need from the maintainer
 │   └── ROADMAP.md                # Priorities: checkbox items, High / Medium / Low
@@ -176,18 +170,17 @@ Documentation is a tree of `README.md` index files. Each one lists its
 
 ```
 README.md  (root — front door)
+   ├─► roundtable.ai-automation-tools.dev/docs/  (the user docs, homepage/docs/ — its sidebar lists every page)
    ├─► docs/README.md  (the hub / map)
-   │      ├─► docs/guides/README.md      ─► the 5 guides
    │      ├─► docs/app/README.md         ─► the 9 app docs
    │      ├─► docs/diagrams/README.md    ─► process-flow.html (+ .png, .json)
-   │      ├─► docs/cli-mcp-config/README.md ─► per-cli/README.md ─► the 6 CLI guides
    │      └─► docs/chat-topics/README.md ─► Debate-Topics.md · Podcast-Topics.md · Collaboration-Topics.md · legacy/README.md
    ├─► src/README.md · scripts/README.md · tests/README.md
    ├─► skills/README.md · prompts/README.md · extension/README.md
    └─► agents/README.md · images/README.md
 ```
 
-A folder holding a **single** document (`docs/setup/`, `docs/testing/`) is linked
+A folder holding a **single** document (`docs/testing/`) is linked
 straight to that document rather than getting an index of its own.
 
 ---
