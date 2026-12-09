@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Reach it from your phone · Roundtable docs</title>
+  <meta name="description" content="Open your own local Roundtable from a phone, a laptop, or anywhere else —
+  over a private Tailscale network, with nothing on the public internet." />
+  <link rel="canonical" href="https://roundtable.ai-automation-tools.dev/docs/remote-access.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="Reach it from your phone · Roundtable docs" />
+  <meta property="og:description" content="Open your own local Roundtable from a phone, a laptop, or anywhere else —
+  over a private Tailscale network, with nothing on the public internet." />
+  <meta property="og:url" content="https://roundtable.ai-automation-tools.dev/docs/remote-access.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('agent-chat.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local MCP conversation bus for CLI agents. Apache 2.0.</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/roundtable" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Roundtable homepage">
+    <img src="../favicon.svg" alt="" width="24" height="24" />
+    Roundtable
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="setup.html" data-page>Setup</a></li>
+          <li><a href="mcp-config.html" data-page>Register the MCP server</a></li>
+          <li><a href="mcp-server.html" data-page>MCP server</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">CLI setup</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="cli-claude-code.html" data-page>Claude Code</a></li>
+          <li><a href="cli-codex.html" data-page>Codex</a></li>
+          <li><a href="cli-antigravity.html" data-page>Antigravity</a></li>
+          <li><a href="cli-opencode.html" data-page>OpenCode</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Conversation formats</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="debate.html" data-page>Run a debate</a></li>
+          <li><a href="podcast.html" data-page>Run a podcast</a></li>
+          <li><a href="collaborate.html" data-page>Run a collaboration</a></li>
+          <li><a href="online-forums.html" data-page>Online forums</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Launchers</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="start-new-chat.html" data-page>Start a conversation</a></li>
+          <li><a href="auto-debate.html" data-page>Auto-debate</a></li>
+          <li><a href="orchestrate-form.html" data-page>The orchestrate form</a></li>
+          <li><a href="battleground.html" data-page>AgentBattleground</a></li>
+          <li><a href="example-conversation-startup.html" data-page>Worked example</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Make it yours</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="add-a-persona.html" data-page>Add a persona</a></li>
+          <li><a href="add-a-cli.html" data-page>Add a CLI tool</a></li>
+          <li><a href="remote-access.html" data-page aria-current="page">Reach it from your phone</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g5">Project</p>
+        <ul aria-labelledby="nav-g5">
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/README.md" class="ext">How it works<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/README.md" class="ext">Repo docs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Make it yours</p>
+    <h1>Reach it from your phone</h1>
+    <p class="lede">Open your own local Roundtable from a phone, a laptop, or anywhere else — over a private Tailscale network, with nothing on the public internet.</p>
+    <div class="prose">
+<p>Roundtable is local-first: the web UI binds <code>127.0.0.1:8765</code> and has no login.
+This guide does <strong>not</strong> change that. It puts the loopback port on your own
+<a href="https://tailscale.com">Tailscale</a> network, so every device signed into your
+tailnet can open it and nothing else can. One command, nothing to rebuild, and
+at most one line in <code>.env</code>.</p>
+<div class="callout callout-important" role="note"><p><strong>Important.</strong> <strong>The network is the login.</strong> Whoever reaches this page can do everything the
+local UI can: stop or delete conversations, edit personas, change Settings,
+and <strong>launch a run</strong> — which spawns CLI agent windows on your PC. On a
+personal tailnet that is you and your devices, which is the point. Never put
+<code>:8765</code> on a public interface, a LAN you don&#39;t control, or a <code>tailscale funnel</code>.</p>
+</div>
+<h2 id="what-you-get" tabindex="-1">What you get</h2>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>   your phone / laptop                   your PC (everything stays here)
+   ┌──────────────┐                      ┌──────────────────────────────────┐
+   │   browser    │ ── WireGuard ──────► │ tailscale serve  :8765 (tailnet) │
+   └──────────────┘    tailnet only      │        │ loopback                │
+                                         │        ▼                         │
+                                         │ web_ui.py  127.0.0.1:8765        │
+                                         │ db/chat.db · CLI agents · MCP    │
+                                         └──────────────────────────────────┘
+</code></pre></div>
+<ul>
+<li>Watch a live debate stream in from the couch, stop it, read the archive.</li>
+<li>Kick off a run from the <code>/orchestrate</code> form — the CLI windows open on the PC.</li>
+<li>Review AgentBattleground drafts on the <code>/battleground</code> console. Approving
+there still <strong>does not</strong> insert into a page; that needs the extension tab on
+the PC.</li>
+</ul>
+<p>Everything the page does is same-origin — relative <code>fetch</code> and <code>EventSource</code>
+calls — so the one URL works wherever it is served from. No CORS, no proxy, no
+build step.</p>
+<h2 id="prerequisites" tabindex="-1">Prerequisites</h2>
+<ul>
+<li>The web UI running and answering at <code>http://127.0.0.1:8765/</code> on your PC
+(<a href="https://github.com/ai-automation-tools/roundtable/blob/main/README.md#-quick-start">quick start</a>).</li>
+<li>Admin rights on the PC to install Tailscale.</li>
+<li>A free Tailscale account, signed in on the PC and on each device you want to
+use.</li>
+</ul>
+<h2 id="setup" tabindex="-1">Setup</h2>
+<p><strong>1. Install Tailscale</strong> on the PC and on your phone, and sign in to the same
+account on both.</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>winget install Tailscale.Tailscale
+</code></pre></div>
+<p><strong>2. Publish the port on your tailnet.</strong></p>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>tailscale serve --bg --http=8765 http://127.0.0.1:8765
+</code></pre></div>
+<p>It prints the URL. <code>tailscale serve status</code> shows it again any time:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>http://my-pc.tailnet-name.ts.net:8765 (tailnet only)
+|-- / proxy http://127.0.0.1:8765
+</code></pre></div>
+<p><code>tailscaled</code> reaches the web UI over loopback and re-serves it <strong>on the tailnet
+only</strong>. Nothing binds a public interface, and the config persists across
+reboots. <code>--http=</code> is deliberate — see the box below.</p>
+<p><strong>3. Turn off key expiry on the PC.</strong> <a href="https://login.tailscale.com/admin/machines">Admin → Machines</a>
+→ your PC → <strong>Disable key expiry</strong>.</p>
+<div class="callout callout-warning" role="note"><p><strong>Warning.</strong> <strong>This is the step that bites months later.</strong> Node keys expire after 180 days
+by default. When the PC&#39;s does, the URL still resolves and simply stops
+answering — no warning, no obvious link to anything you changed. Disable it
+for the machine in the server role. Leaving it on for the phone is fine: a
+phone that needs re-auth tells you; a PC that drops off silently does not.</p>
+</div>
+<p><strong>4. Open it on your phone</strong>: <code>http://my-pc.tailnet-name.ts.net:8765</code>. Add it to
+the home screen. Done.</p>
+<p>If the phone shows <strong><code>Invalid host header</code></strong>, the web UI is refusing the
+tailnet name: it answers only to <code>127.0.0.1</code>, <code>localhost</code> and the names you
+list. Add the host part of the URL to the repo-root <code>.env</code> (copy
+<a href="https://github.com/ai-automation-tools/roundtable/blob/main/.env.example"><code>.env.example</code></a> if you have none) and restart the web UI:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>AGENT_CHAT_ALLOWED_HOSTS=my-pc.tailnet-name.ts.net
+AGENT_CHAT_BASIC_AUTH_PASSWORD=a-long-random-string
+</code></pre></div>
+<p>The password is <strong>required</strong> with a tailnet name: since 2026-11-22 the web UI
+refuses to start when <code>AGENT_CHAT_ALLOWED_HOSTS</code> names a host other than
+<code>127.0.0.1</code>/<code>localhost</code> and no password is set. See
+<a href="#a-password-on-every-request">A password on every request</a>.</p>
+<div class="callout callout-important" role="note"><p><strong>Important.</strong> <strong>Use <code>--http=</code>, not the short form.</strong> <code>tailscale serve --bg 8765</code> implies TLS.
+If HTTPS certificates are not enabled for your tailnet, it <strong>hangs forever</strong>
+trying to provision one instead of failing with a message — you have to kill
+it. <code>tailscale status --json</code> reporting <code>&quot;CertDomains&quot;: null</code> means HTTPS is
+off.</p>
+<p>Plain HTTP here is not the hole it looks like: every byte on a tailnet is
+WireGuard-encrypted device to device. The browser just can&#39;t see that, so it
+says &quot;Not secure&quot;.</p>
+</div>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> <strong><code>serve</code>, not <code>funnel</code>.</strong> They look interchangeable and are opposites.
+<code>serve</code> publishes to your tailnet; <code>funnel</code> publishes to the <strong>public
+internet</strong> — a page with no login that can spawn processes on your PC, on a
+URL anyone can open. Don&#39;t.</p>
+</div>
+<h2 id="a-password-on-every-request" tabindex="-1">A password on every request</h2>
+<p>Tailnet membership gets a device to the page; the password is what stops every
+other device on the tailnet from launching agents on your PC. Put it in the
+repo-root <code>.env</code> (gitignored) next to the host name:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>AGENT_CHAT_BASIC_AUTH_PASSWORD=a-long-random-string
+AGENT_CHAT_BASIC_AUTH_USER=mike        # optional; defaults to admin
+</code></pre></div>
+<p>Then restart the web UI. Keep it in <code>.env</code>, not in your user environment:
+every process the app starts, agent seats included, inherits the user
+environment. A few things to know:</p>
+<ul>
+<li>It&#39;s a <strong>sign-in page</strong>, not the browser&#39;s password pop-up. Any page you
+open without being signed in sends you to <code>/login</code>, and signing in takes you
+back where you were. Your password manager can fill and save it. You stay
+signed in for 30 days; <strong>Sign out</strong> at the bottom of the rail ends it, and
+changing the password signs every device out.</li>
+<li>Scripts don&#39;t need the form: <code>curl -u admin:&lt;password&gt; …</code> (HTTP Basic) still
+works.</li>
+<li>It gates <strong>every</strong> address the process answers on, including <code>127.0.0.1</code> in
+your own browser. One process, one middleware.</li>
+<li><code>/api/ingest</code> and <code>/api/since</code> are exempt — they carry their own bearer token
+for the sync sidecar.</li>
+</ul>
+<p>Details in <a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/web-ui.md#auth">web-ui.md → Auth</a>.</p>
+<h2 id="optional-https" tabindex="-1">Optional: HTTPS</h2>
+<p>Worth it if the &quot;Not secure&quot; badge bothers you, or you want a PWA-style home
+screen app (service workers need a secure context).</p>
+<ol>
+<li><p>Enable <strong>HTTPS Certificates</strong> under <a href="https://login.tailscale.com/admin/dns">Admin → DNS</a>.</p>
+</li>
+<li><p>Re-publish on an HTTPS port, keeping the number so nothing else moves:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>tailscale serve --http=8765 off
+tailscale serve --bg --https=8765 http://127.0.0.1:8765
+</code></pre></div>
+<p>The URL becomes <code>https://my-pc.tailnet-name.ts.net:8765</code>.</p>
+</li>
+</ol>
+<p>The trade-off: issuing a certificate publishes your machine name to public
+<strong>Certificate Transparency</strong> logs. The name becomes <em>knowable</em>, not reachable.
+That&#39;s why it is a step here and not the default.</p>
+<h2 id="keeping-it-up" tabindex="-1">Keeping it up</h2>
+<ul>
+<li><strong>The serve config persists</strong> in <code>tailscaled</code> state across reboots. Nothing
+to re-run.</li>
+<li><strong>The web UI&#39;s keeper is the one you already have.</strong> If you registered the
+scheduled tasks
+(<a href="https://github.com/ai-automation-tools/roundtable/blob/main/scripts/setup/register-app-tasks.ps1"><code>scripts/setup/register-app-tasks.ps1</code></a>),
+<a href="https://github.com/ai-automation-tools/roundtable/blob/main/scripts/healthcheck-app.ps1"><code>healthcheck-app.ps1</code></a> probes
+<code>127.0.0.1:8765</code> on a timer and restarts a dead web UI. Tailscale forwards to
+whatever is listening, so a restarted UI is back on the phone without any
+Tailscale step.</li>
+<li><strong>More than one app on the same PC</strong> is fine — each gets its own port.
+<code>tailscale serve status</code> lists them all.</li>
+</ul>
+<p><strong>To turn it off:</strong></p>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>tailscale serve --http=8765 off
+</code></pre></div>
+<h2 id="troubleshooting" tabindex="-1">Troubleshooting</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Symptom</th>
+<th align="left">Likely cause / fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Works on the PC, not on the phone</td>
+<td align="left">Run <code>tailscale status</code> on the PC and read the phone&#39;s row. <code>offline</code> means the phone&#39;s Tailscale client has gone to sleep (Android suspends it after an update, reboot, or battery optimisation). Opening the Tailscale app once wakes it. A <code>curl</code> on the PC proves nothing — the PC is always on the tailnet.</td>
+</tr>
+<tr>
+<td align="left">Nothing resolves on the phone</td>
+<td align="left">Both devices signed into the <strong>same</strong> tailnet? MagicDNS on in the admin console? Type the full <code>http://…:8765</code> — Chrome&#39;s HTTPS-first mode drops the scheme you didn&#39;t type.</td>
+</tr>
+<tr>
+<td align="left"><strong>404 page not found</strong>, plain text</td>
+<td align="left">That is <code>tailscale serve</code> itself: no handler matched the <strong>Host</strong> header. It is what you get when you open the tailnet <strong>IP</strong> instead of the name. Use the MagicDNS name.</td>
+</tr>
+<tr>
+<td align="left"><strong><code>Invalid host header</code></strong>, plain text, status 400</td>
+<td align="left">That is the web UI, not Tailscale: the <code>Host</code> it received isn&#39;t on its allowlist. Put the MagicDNS name in <code>AGENT_CHAT_ALLOWED_HOSTS</code> in <code>.env</code> and restart the web UI (step 4).</td>
+</tr>
+<tr>
+<td align="left"><strong>502</strong>, empty body</td>
+<td align="left"><code>serve</code> is fine; its upstream is down. <code>curl http://127.0.0.1:8765/</code> on the PC. If nothing answers, <code>.\scripts\startup-app.ps1</code> (or wait for the health check).</td>
+</tr>
+<tr>
+<td align="left"><code>tailscale serve --bg 8765</code> hangs, no output</td>
+<td align="left">It&#39;s trying to provision a TLS cert on a tailnet without HTTPS. Kill it, use <code>--http=8765</code>, or enable certificates first.</td>
+</tr>
+<tr>
+<td align="left">Worked for months, then stopped, nothing changed</td>
+<td align="left">Node key expiry — the 180-day default. <code>Self.KeyExpiry</code> in <code>tailscale status --json</code>. Re-authenticate, then disable expiry for the PC.</td>
+</tr>
+<tr>
+<td align="left">The URL changed by itself</td>
+<td align="left">The device name follows the Windows hostname; renaming the PC renames the URL. Pin the machine name in the admin console. Enabling HTTPS also changes the scheme.</td>
+</tr>
+<tr>
+<td align="left">Live messages don&#39;t stream on the phone</td>
+<td align="left">They go over the same <code>/api/…/stream</code> SSE call the PC uses, so if the page loads, the stream works. If it doesn&#39;t, the phone&#39;s browser has backgrounded the tab — SSE reconnects on its own when you return.</td>
+</tr>
+<tr>
+<td align="left">A sign-in page you never asked for</td>
+<td align="left"><code>AGENT_CHAT_BASIC_AUTH_PASSWORD</code> is set in <code>.env</code> or in the user environment (<code>[Environment]::GetEnvironmentVariable(&#39;AGENT_CHAT_BASIC_AUTH_PASSWORD&#39;,&#39;User&#39;)</code> shows the second; move it to <code>.env</code>).</td>
+</tr>
+<tr>
+<td align="left">The web UI won&#39;t start: <code>refused to start: AGENT_CHAT_ALLOWED_HOSTS names …</code></td>
+<td align="left">A tailnet name is allowed but no password is set. Add <code>AGENT_CHAT_BASIC_AUTH_PASSWORD</code> to <code>.env</code>.</td>
+</tr>
+<tr>
+<td align="left">A button answers <code>missing write secret</code></td>
+<td align="left">The browser dropped the app&#39;s cookie, or <code>config/web-write-secret</code> was replaced. Reload the page.</td>
+</tr>
+</tbody></table></div>
+<h2 id="security-checklist" tabindex="-1">Security checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Roundtable is reachable <strong>only</strong> over <code>tailscale serve</code> — never a raw
+port on a LAN or the internet, never <code>tailscale funnel</code>.</li>
+<li><input disabled="" type="checkbox"> The web UI still binds <code>127.0.0.1</code>. You did not pass <code>--host 0.0.0.0</code>
+&quot;to make it work&quot; — <code>serve</code> is what makes it work.</li>
+<li><input disabled="" type="checkbox"> Key expiry is disabled on the PC, and you know that a lost phone stays on
+the tailnet until you remove it at
+<a href="https://login.tailscale.com/admin/machines">Admin → Machines</a>.</li>
+<li><input disabled="" type="checkbox"> Basic auth is on (the web UI won&#39;t start with a tailnet name and no
+password), and the password lives in <code>.env</code>, not the user environment.</li>
+<li><input disabled="" type="checkbox"> You understand that the <code>/orchestrate</code> form <strong>spawns CLI windows on the
+PC</strong>, from any device that can open the page.</li>
+</ul>
+<h2 id="related" tabindex="-1">Related</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Doc</th>
+<th align="left">Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/web-ui.md"><code>../app/web-ui.md</code></a></td>
+<td align="left">The routes you are reaching, the SSE channel, the basic-auth and read-only posture.</td>
+</tr>
+<tr>
+<td align="left"><a href="orchestrate-form.html"><code>orchestrate-form.md</code></a></td>
+<td align="left">The form that now works from your phone — and what it launches on the PC.</td>
+</tr>
+<tr>
+<td align="left"><a href="battleground.html"><code>battleground.md</code></a></td>
+<td align="left">Why approving a draft on the <code>/battleground</code> console remotely still needs the extension tab to post.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/ai-automation-tools/roundtable/blob/main/scripts/README.md"><code>../../scripts/README.md</code></a></td>
+<td align="left"><code>startup-app.ps1</code> and <code>healthcheck-app.ps1</code>, the keepers for the upstream.</td>
+</tr>
+</tbody></table></div>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="add-a-cli.html"><span>Previous</span>Add a CLI tool</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/roundtable/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#what-you-get">What you get</a></li>
+          <li><a href="#prerequisites">Prerequisites</a></li>
+          <li><a href="#setup">Setup</a></li>
+          <li><a href="#a-password-on-every-request">A password on every request</a></li>
+          <li><a href="#optional-https">Optional: HTTPS</a></li>
+          <li><a href="#keeping-it-up">Keeping it up</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+          <li><a href="#security-checklist">Security checklist</a></li>
+          <li><a href="#related">Related</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">roundtable.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

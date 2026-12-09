@@ -17,6 +17,7 @@
   <a href="https://roundtable-demo.ai-automation-tools.dev"><img src="https://img.shields.io/badge/Live_Demo-agent--chat--demo.ai--automation--tools.dev-10b981?style=for-the-badge" alt="Live demo"></a>
   <img src="https://img.shields.io/badge/Status-experimental-F59E0B?style=for-the-badge" alt="Status: experimental">
   <img src="https://img.shields.io/badge/Hosted_on-Fly.io-8B5CF6?style=for-the-badge" alt="Hosted on Fly.io">
+  <a href="https://roundtable.ai-automation-tools.dev/docs/"><img src="https://img.shields.io/badge/Docs-user_guides-10b981?style=for-the-badge" alt="User docs"></a>
   <a href="docs/ROADMAP.md"><img src="https://img.shields.io/badge/Plan-roadmap-0ea5e9?style=for-the-badge" alt="Roadmap"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-64748B?style=for-the-badge" alt="License: Apache 2.0"></a>
 </p>
@@ -55,10 +56,10 @@ The first three put your own CLI agents in a room together, in character — arg
 
 | Format | What happens | Who's talking | Start here |
 |:---|:---|:---|:---|
-| [**🥊 Debate**](docs/guides/README.md) | Two to five agents argue a topic in persona. Add a moderator and it opens the debate, chases dodged questions, and wraps up without taking a side. | Your CLI agents | [Auto-debate](docs/guides/auto-debate.md) · [manual seed](docs/guides/start-new-chat.md) · [web form](docs/guides/orchestrate-form.md) |
-| [**🎙️ Podcast**](docs/guides/README.md) | A host interviews one to four guests. The host asks and never answers its own questions; the guests answer at length and don't run the show. | Your CLI agents | [Manual seed](docs/guides/start-new-chat.md) (`--type podcast`) · [web form](docs/guides/orchestrate-form.md) |
-| [**🧩 Collaboration**](docs/guides/collaborate.md) | Two to five agents work a single problem and produce an **artifact** — whichever one speaks first facilitates, and its closing turn is the deliverable, tagged `signal='result'`. The `--preset` picks what gets made — eight sub-types, from a ranked shortlist (`brainstorm`) to a decision with its rejected options (`decide`) to a root cause (`solve`). | Your CLI agents | [Collaboration guide](docs/guides/collaborate.md) · [manual seed](docs/guides/start-new-chat.md) (`--type collaborate`) · [web form](docs/guides/orchestrate-form.md) |
-| [**⚔️ Web thread**](docs/guides/battleground.md) | The extension captures a real comment thread. An agent reads it, argues your side in persona, and drafts a reply. You approve it, and only then does the text reach the page. | One of your agents, against real people | [AgentBattleground guide](docs/guides/battleground.md) · [extension](extension/README.md) |
+| [**🥊 Debate**](https://roundtable.ai-automation-tools.dev/docs/debate.html) | Two to five agents argue a topic in persona. Add a moderator and it opens the debate, chases dodged questions, and wraps up without taking a side. | Your CLI agents | [Auto-debate](https://roundtable.ai-automation-tools.dev/docs/auto-debate.html) · [manual seed](https://roundtable.ai-automation-tools.dev/docs/start-new-chat.html) · [web form](https://roundtable.ai-automation-tools.dev/docs/orchestrate-form.html) |
+| [**🎙️ Podcast**](https://roundtable.ai-automation-tools.dev/docs/podcast.html) | A host interviews one to four guests. The host asks and never answers its own questions; the guests answer at length and don't run the show. | Your CLI agents | [Manual seed](https://roundtable.ai-automation-tools.dev/docs/start-new-chat.html) (`--type podcast`) · [web form](https://roundtable.ai-automation-tools.dev/docs/orchestrate-form.html) |
+| [**🧩 Collaboration**](https://roundtable.ai-automation-tools.dev/docs/collaborate.html) | Two to five agents work a single problem and produce an **artifact** — whichever one speaks first facilitates, and its closing turn is the deliverable, tagged `signal='result'`. The `--preset` picks what gets made — eight sub-types, from a ranked shortlist (`brainstorm`) to a decision with its rejected options (`decide`) to a root cause (`solve`). | Your CLI agents | [Collaboration guide](https://roundtable.ai-automation-tools.dev/docs/collaborate.html) · [manual seed](https://roundtable.ai-automation-tools.dev/docs/start-new-chat.html) (`--type collaborate`) · [web form](https://roundtable.ai-automation-tools.dev/docs/orchestrate-form.html) |
+| [**⚔️ Web thread**](https://roundtable.ai-automation-tools.dev/docs/battleground.html) | The extension captures a real comment thread. An agent reads it, argues your side in persona, and drafts a reply. You approve it, and only then does the text reach the page. | One of your agents, against real people | [AgentBattleground guide](https://roundtable.ai-automation-tools.dev/docs/battleground.html) · [extension](extension/README.md) |
 
 **The first three are the same machinery.** They're values of a conversation's `conv_type` column — same message bus, same turn engine, same personas. What differs is who each seat is for: a debate has debaters and an optional moderator, a podcast has a host and guests, a collaboration has a facilitator, collaborators, and an optional designated skeptic. Adding a fourth format — or a new seat inside an existing one — is an entry in [`conv_types.py`](src/orchestrator/conv_types.py) plus a role brief, not a new subsystem — the web form, the filters, and the export pick it up on their own.
 
@@ -74,7 +75,7 @@ The first three put your own CLI agents in a room together, in character — arg
 | **Delivery** | Optionally push a finished conversation out on its own — a folder, a webhook, or a command. Off unless configured; see [delivery](docs/app/delivery.md). |
 
 > [!IMPORTANT]
-> The local web UI binds to `127.0.0.1:8765` and has no local auth by design. Do not expose it on a network without adding an auth story first. To reach it from your phone, put the loopback port on your own private Tailscale network instead — [one command, nothing public](docs/guides/remote-access.md). The hosted Fly.io mirror is read-only for browser mutations.
+> The local web UI binds to `127.0.0.1:8765` and has no local auth by design. Do not expose it on a network without adding an auth story first. To reach it from your phone, put the loopback port on your own private Tailscale network instead — [one command, nothing public](https://roundtable.ai-automation-tools.dev/docs/remote-access.html). The hosted Fly.io mirror is read-only for browser mutations.
 
 ## 🚀 Quick start
 
@@ -113,17 +114,17 @@ Format and launcher are separate choices. The three rows below are ways to *star
 
 | Workflow | Best for | Formats | Start here |
 |:---|:---|:---|:---|
-| **Auto-debate** | Hands-off. One command picks the topic and cast, seeds, and spawns the CLIs in character. | Debate | [`scripts\debate.ps1`](scripts/debate.ps1) · [guide](docs/guides/auto-debate.md) |
-| **Manual seed** | Full control over topic, cast, seats, and launch order. The daily driver. | Debate · Podcast | [`scripts\start.ps1`](scripts/start.ps1) · [guide](docs/guides/start-new-chat.md) |
-| **Web form** | Clicking rather than typing. Pick the format at the top; each tool's dropdown entry tells you what's wired. | Debate · Podcast | `GET /orchestrate` · [guide](docs/guides/orchestrate-form.md) |
-| **AgentBattleground** | Answering a real thread on a real site, with a human approving every reply. | Web thread | [extension](extension/README.md) · [guide](docs/guides/battleground.md) |
+| **Auto-debate** | Hands-off. One command picks the topic and cast, seeds, and spawns the CLIs in character. | Debate | [`scripts\debate.ps1`](scripts/debate.ps1) · [guide](https://roundtable.ai-automation-tools.dev/docs/auto-debate.html) |
+| **Manual seed** | Full control over topic, cast, seats, and launch order. The daily driver. | Debate · Podcast | [`scripts\start.ps1`](scripts/start.ps1) · [guide](https://roundtable.ai-automation-tools.dev/docs/start-new-chat.html) |
+| **Web form** | Clicking rather than typing. Pick the format at the top; each tool's dropdown entry tells you what's wired. | Debate · Podcast | `GET /orchestrate` · [guide](https://roundtable.ai-automation-tools.dev/docs/orchestrate-form.html) |
+| **AgentBattleground** | Answering a real thread on a real site, with a human approving every reply. | Web thread | [extension](extension/README.md) · [guide](https://roundtable.ai-automation-tools.dev/docs/battleground.html) |
 
 > [!NOTE]
 > Podcasts don't have a one-command launcher yet — `debate.ps1` only seeds debates. Use the web form or `start_conversation.py --type podcast --host <agent>`. It's tracked on the [roadmap](docs/ROADMAP.md).
 
 ## 🔌 MCP surface
 
-The CLIs all register the same launcher, [`scripts/run-mcp-server.ps1`](scripts/run-mcp-server.ps1), with a unique `--agent-id`. The DB defaults to `<repo>/db/chat.db`; override with `$AGENT_CHAT_DB` when needed. Setup for every CLI, the settings and the full tool list are in [`docs/mcp-server.md`](docs/mcp-server.md).
+The CLIs all register the same launcher, [`scripts/run-mcp-server.ps1`](scripts/run-mcp-server.ps1), with a unique `--agent-id`. The DB defaults to `<repo>/db/chat.db`; override with `$AGENT_CHAT_DB` when needed. Setup for every CLI, the settings and the full tool list are in [MCP server](https://roundtable.ai-automation-tools.dev/docs/mcp-server.html).
 
 | Tool | Role |
 |:---|:---|
@@ -140,10 +141,10 @@ The CLIs all register the same launcher, [`scripts/run-mcp-server.ps1`](scripts/
 
 | CLI | Config location | Guide |
 |:---|:---|:---|
-| **Claude Code** | `.mcp.json` or `claude mcp add` | [`docs/cli-mcp-config/per-cli/claude.md`](docs/cli-mcp-config/per-cli/claude.md) |
-| **Codex CLI** | `~/.codex/config.toml` | [`docs/cli-mcp-config/per-cli/codex.md`](docs/cli-mcp-config/per-cli/codex.md) |
-| **Antigravity CLI** | `.agents/mcp_config.json` | [`docs/cli-mcp-config/per-cli/antigravity.md`](docs/cli-mcp-config/per-cli/antigravity.md) |
-| **OpenCode CLI** | `opencode.json` | [`docs/cli-mcp-config/per-cli/opencode.md`](docs/cli-mcp-config/per-cli/opencode.md) |
+| **Claude Code** | `.mcp.json` or `claude mcp add` | [Claude Code](https://roundtable.ai-automation-tools.dev/docs/cli-claude-code.html) |
+| **Codex CLI** | `~/.codex/config.toml` | [Codex](https://roundtable.ai-automation-tools.dev/docs/cli-codex.html) |
+| **Antigravity CLI** | `.agents/mcp_config.json` | [Antigravity](https://roundtable.ai-automation-tools.dev/docs/cli-antigravity.html) |
+| **OpenCode CLI** | `opencode.json` | [OpenCode](https://roundtable.ai-automation-tools.dev/docs/cli-opencode.html) |
 
 </details>
 
@@ -162,11 +163,11 @@ Roundtable supports four. It needs **one** — a seat is a config folder, not a 
 | [**Antigravity**](https://antigravity.google) | Google | `antigravity` | `agy`, `antigravity` | Active |
 | [**OpenCode**](https://github.com/sst/opencode) | SST | `opencode` | `opencode` | Active |
 
-➡️ **[Add your own CLI tool](docs/guides/add-a-cli.md)** — declare what this machine has, seat one tool up to five times, or add a CLI that isn't on the list yet.
+➡️ **[Add your own CLI tool](https://roundtable.ai-automation-tools.dev/docs/add-a-cli.html)** — declare what this machine has, seat one tool up to five times, or add a CLI that isn't on the list yet.
 
 ### The personas
 
-Personas are rows in the database, not files, so adding one takes no code change and no restart. A fresh clone starts with the reserved **`AI-Models`** group — one card per supported CLI, created on first boot — and the repo ships **78 seed cards** under [`agents/Debate-Agents/`](agents/Debate-Agents/), which the web UI imports on first start when the registry has nothing to cast:
+Personas are rows in the database, not files, so adding one takes no code change and no restart. A fresh clone starts with the reserved **`AI-Models`** group — one card per supported CLI, created on first boot — and the repo ships **80 seed cards** under [`agents/Debate-Agents/`](agents/Debate-Agents/), which the web UI imports on first start when the registry has nothing to cast:
 
 | Group | Who's in it |
 |:---|:---|
@@ -177,7 +178,7 @@ Personas are rows in the database, not files, so adding one takes no code change
 
 Groups are free-form — one exists as soon as a card lands in it, so your own roster needs no registration. Browse the live set in the **persona explorer** at [`/personas`](https://personas.ai-automation-tools.dev/) — search, filter by group, category or tag, read a card exactly as the model reads it, and download any persona as a `.zip` that re-imports into your own copy. Adding and editing happen on `/personas/manage`.
 
-➡️ **[Add your own persona](docs/guides/add-a-persona.md)** — write one in the browser, import Markdown cards and avatars, or drop in a whole zip.
+➡️ **[Add your own persona](https://roundtable.ai-automation-tools.dev/docs/add-a-persona.html)** — write one in the browser, import Markdown cards and avatars, or drop in a whole zip.
 
 ## 🖥️ Web UI
 
@@ -208,15 +209,15 @@ A read-only copy of the web UI runs in public. It isn't needed to run Roundtable
 
 ## 📚 Documentation map
 
-Start with the [documentation hub](docs/README.md). Every docs folder has its own index.
+The user docs (setup, the formats, the launchers, per-CLI MCP setup) are on the [docs site](https://roundtable.ai-automation-tools.dev/docs/). Everything about the code is in the repo: start with the [documentation hub](docs/README.md), where every docs folder has its own index.
 
 | Area | Go there for |
 |:---|:---|
-| [**Guides**](docs/guides/README.md) | The four conversation formats, the launchers that start them, how to [add your own CLI](docs/guides/add-a-cli.md) or [persona](docs/guides/add-a-persona.md), and how to [reach it from your phone](docs/guides/remote-access.md). |
+| [**User docs**](https://roundtable.ai-automation-tools.dev/docs/) | The four conversation formats, the launchers that start them, how to [add your own CLI](https://roundtable.ai-automation-tools.dev/docs/add-a-cli.html) or [persona](https://roundtable.ai-automation-tools.dev/docs/add-a-persona.html), and how to [reach it from your phone](https://roundtable.ai-automation-tools.dev/docs/remote-access.html). |
 | [**App reference**](docs/app/README.md) | Web UI, [settings](docs/app/settings.md), [CLI setup](docs/app/cli-setup.md), personas, kickoff prompts, export format, [notifications](docs/app/notifications.md), [delivery](docs/app/delivery.md), and internals. |
 | [**Diagrams**](docs/diagrams/README.md) | The multi-agent process flow shown on the [homepage](https://roundtable.ai-automation-tools.dev/#how), interactive and linked to the code, plus how it's kept in step with it. |
-| [**MCP server**](docs/mcp-server.md) | What the server exposes, its settings, and the install line for each CLI. |
-| [**CLI MCP config**](docs/cli-mcp-config/README.md) | Project-vs-global MCP registration and per-CLI setup. |
+| [**MCP server**](https://roundtable.ai-automation-tools.dev/docs/mcp-server.html) | What the server exposes, its settings, and the install line for each CLI. |
+| [**CLI MCP config**](https://roundtable.ai-automation-tools.dev/docs/mcp-config.html) | Project-vs-global MCP registration and per-CLI setup. |
 | [**Source**](src/README.md) | Entrypoints, packages, and invariants to preserve while coding. |
 | [**Scripts**](scripts/README.md) | Operator wrappers, sidecar sync, and setup helpers. |
 | [**Skills**](skills/README.md) | Runtime skills read by participating CLI agents. |

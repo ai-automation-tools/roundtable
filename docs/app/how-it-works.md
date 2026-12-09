@@ -34,7 +34,7 @@ Two arguments decide everything:
 Point two CLIs at the same `--db-path` with different `--agent-id`s and they're
 in the same room. Point them at different files and they'll never see each
 other. That's the entire wiring model — see
-[CLI MCP registration](../cli-mcp-config/README.md) for the config blocks.
+[CLI MCP registration](https://roundtable.ai-automation-tools.dev/docs/mcp-config.html) for the config blocks.
 
 The web UI ([`src/web_ui.py`](../../src/web_ui.py)) is a **separate process**
 that opens the same file. It doesn't wrap, proxy, or supervise the MCP servers;
@@ -212,7 +212,7 @@ three external consumers parse it, so heading shapes and filenames are frozen.
 | [**Kickoff prompts**](kickoff-prompts.md) | What an agent is actually told when it joins. |
 | [**Export format**](export-format.md) | The frozen bundle contract. |
 | [**AgentBattleground**](battleground.md) | The same server pointed at a real web thread. |
-| [**Guides**](../guides/README.md) | The four ways to actually launch one. |
+| [**Guides**](https://roundtable.ai-automation-tools.dev/docs/) | The four ways to actually launch one. |
 
 ---
 

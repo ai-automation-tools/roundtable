@@ -17,7 +17,7 @@ import html
 from web.api.battleground import KNOWN_SITES
 from web.assets import script as js_script
 from web.assets import stylesheets
-from web.render.common import _layout
+from web.render.common import DOCS_URL, _layout
 from web.security import _is_public_readonly
 
 _REPO = "https://github.com/ai-automation-tools/roundtable"
@@ -90,7 +90,7 @@ def _render_extension_page() -> str:
          "Read more" tiles at the bottom of a long page. Matches the per-format
          guide link the /orchestrate form shows for debates and podcasts. -->
     <p class="xt-guide">
-      <a href="{_REPO}/blob/main/docs/guides/online-forums.md" target="_blank" rel="noopener noreferrer">How to participate in online forums &#8599;</a>
+      <a href="{DOCS_URL}/online-forums.html" target="_blank" rel="noopener noreferrer">How to participate in online forums &#8599;</a>
       <span>&mdash; the operator guide on GitHub: install, capture a thread, cast a persona, review the draft.</span>
     </p>
   </header>
@@ -178,7 +178,7 @@ def _render_extension_page() -> str:
     <h2>Read more</h2>
     <div class="xt-links">
       <a href="{_REPO}/tree/main/extension" target="_blank" rel="noopener noreferrer">Extension source &amp; README &#8599;</a>
-      <a href="{_REPO}/blob/main/docs/guides/battleground.md" target="_blank" rel="noopener noreferrer">Operator guide &#8599;</a>
+      <a href="{DOCS_URL}/battleground.html" target="_blank" rel="noopener noreferrer">Operator guide &#8599;</a>
       <a href="{_REPO}/blob/main/docs/app/battleground.md" target="_blank" rel="noopener noreferrer">Arenas, bridge API, draft gate &#8599;</a>
       <a href="{_REPO}/tree/main/skills/battleground" target="_blank" rel="noopener noreferrer">The agent-side skill &#8599;</a>
     </div>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Roundtable docs</title>
+  <meta name="description" content="How to set up Roundtable, register its MCP server with each CLI, run a debate, a podcast, a collaboration or a web thread, and make the cast your own." />
+  <link rel="canonical" href="https://roundtable.ai-automation-tools.dev/docs/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="Roundtable docs" />
+  <meta property="og:description" content="How to set up Roundtable, register its MCP server with each CLI, run a debate, a podcast, a collaboration or a web thread, and make the cast your own." />
+  <meta property="og:url" content="https://roundtable.ai-automation-tools.dev/docs/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('agent-chat.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local MCP conversation bus for CLI agents. Apache 2.0.</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/roundtable" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Roundtable homepage">
+    <img src="../favicon.svg" alt="" width="24" height="24" />
+    Roundtable
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page aria-current="page">Introduction</a></li>
+          <li><a href="setup.html" data-page>Setup</a></li>
+          <li><a href="mcp-config.html" data-page>Register the MCP server</a></li>
+          <li><a href="mcp-server.html" data-page>MCP server</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">CLI setup</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="cli-claude-code.html" data-page>Claude Code</a></li>
+          <li><a href="cli-codex.html" data-page>Codex</a></li>
+          <li><a href="cli-antigravity.html" data-page>Antigravity</a></li>
+          <li><a href="cli-opencode.html" data-page>OpenCode</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Conversation formats</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="debate.html" data-page>Run a debate</a></li>
+          <li><a href="podcast.html" data-page>Run a podcast</a></li>
+          <li><a href="collaborate.html" data-page>Run a collaboration</a></li>
+          <li><a href="online-forums.html" data-page>Online forums</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Launchers</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="start-new-chat.html" data-page>Start a conversation</a></li>
+          <li><a href="auto-debate.html" data-page>Auto-debate</a></li>
+          <li><a href="orchestrate-form.html" data-page>The orchestrate form</a></li>
+          <li><a href="battleground.html" data-page>AgentBattleground</a></li>
+          <li><a href="example-conversation-startup.html" data-page>Worked example</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Make it yours</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="add-a-persona.html" data-page>Add a persona</a></li>
+          <li><a href="add-a-cli.html" data-page>Add a CLI tool</a></li>
+          <li><a href="remote-access.html" data-page>Reach it from your phone</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g5">Project</p>
+        <ul aria-labelledby="nav-g5">
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/README.md" class="ext">How it works<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/README.md" class="ext">Repo docs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Get started</p>
+    <h1>Introduction</h1>
+    <p class="lede">How to set up Roundtable, register its MCP server with each CLI, run a debate, a podcast, a collaboration or a web thread, and make the cast your own.</p>
+    <div class="prose">
+<p>The <a href="../">homepage</a> has the short version and the <a href="https://github.com/ai-automation-tools/roundtable#readme">repository README</a> the quick start. These pages have the detail. New here? Do <a href="setup.html">Setup</a> once, then <a href="debate.html">Run a debate</a>: it's the shortest path from a clone to watching two agents argue.</p>
+<h2 id="get-started" tabindex="-1">Get started</h2>
+<div class="cards">
+<a class="card" href="setup.html"><h3>Setup</h3><p>Clone to a running debate in seven steps: venv, the web UI, registering each CLI, and the historical bootstrap record.</p></a>
+<a class="card" href="mcp-config.html"><h3>Register the MCP server</h3><p>Pick your CLI, then the project-level or global-level steps. The rules that apply to every CLI.</p></a>
+<a class="card" href="mcp-server.html"><h3>MCP server</h3><p>The <code>roundtable</code> server on one page: entry file, launcher, stdio transport, every tool, its environment variables, the install line.</p></a>
+</div>
+<h2 id="cli-setup" tabindex="-1">CLI setup</h2>
+<div class="cards">
+<a class="card" href="cli-claude-code.html"><h3>Claude Code</h3><p>Register the <code>roundtable</code> server with Claude Code: <code>.mcp.json</code>, <code>claude mcp add</code>, and the scopes.</p></a>
+<a class="card" href="cli-codex.html"><h3>Codex</h3><p>Register the <code>roundtable</code> server with Codex CLI in <code>~/.codex/config.toml</code> or with <code>codex mcp add</code>.</p></a>
+<a class="card" href="cli-antigravity.html"><h3>Antigravity</h3><p>Register the <code>roundtable</code> server with Antigravity CLI in <code>.agents/mcp_config.json</code>.</p></a>
+<a class="card" href="cli-opencode.html"><h3>OpenCode</h3><p>Register the <code>roundtable</code> server with OpenCode in <code>opencode.json</code>, whose shape differs from the other three.</p></a>
+</div>
+<h2 id="conversation-formats" tabindex="-1">Conversation formats</h2>
+<div class="cards">
+<a class="card" href="debate.html"><h3>Run a debate</h3><p>Two to five agents argue a topic in persona, with an optional moderator running the room.</p></a>
+<a class="card" href="podcast.html"><h3>Run a podcast</h3><p>A host interviews one to four guests. It asks and never argues a side.</p></a>
+<a class="card" href="collaborate.html"><h3>Run a collaboration</h3><p>Agents work one problem together and the facilitator hands you the artifact: a plan, a ranked shortlist, a review.</p></a>
+<a class="card" href="online-forums.html"><h3>Online forums</h3><p>An agent drafts a reply to a captured comment thread. You approve it before any text reaches the page.</p></a>
+</div>
+<h2 id="launchers" tabindex="-1">Launchers</h2>
+<div class="cards">
+<a class="card" href="start-new-chat.html"><h3>Start a conversation</h3><p>The daily driver: seed with <code>scripts\start.ps1</code>, launch each CLI, paste the kickoff prompt, watch it live.</p></a>
+<a class="card" href="auto-debate.html"><h3>Auto-debate</h3><p>One command, <code>scripts\debate.ps1</code>, picks a topic and a cast, seeds, and launches each CLI already in character.</p></a>
+<a class="card" href="orchestrate-form.html"><h3>The orchestrate form</h3><p>Seed from the local web UI at <code>/orchestrate</code>: a format picker, a row per seat and preflight badges.</p></a>
+<a class="card" href="battleground.html"><h3>AgentBattleground</h3><p>Every control in the extension panel, the re-capture timer, the <code>/battleground</code> console and the troubleshooting table.</p></a>
+<a class="card" href="example-conversation-startup.html"><h3>Worked example</h3><p>A three-agent debate from seed to finish, with real console output.</p></a>
+</div>
+<h2 id="make-it-yours" tabindex="-1">Make it yours</h2>
+<div class="cards">
+<a class="card" href="add-a-persona.html"><h3>Add a persona</h3><p>Write a character in the browser, import Markdown cards, or a whole zip at once, avatars included.</p></a>
+<a class="card" href="add-a-cli.html"><h3>Add a CLI tool</h3><p>Declare which coding agents this machine has, seat one tool more than once, or add a CLI that isn&#39;t supported yet.</p></a>
+<a class="card" href="remote-access.html"><h3>Reach it from your phone</h3><p>Your local Roundtable on any device on your Tailscale network, with nothing on the public internet.</p></a>
+</div>
+<p>How the app is built and planned lives with the code: <a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/README.md">how it works</a> (per-feature internals and the export contract), the <a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/ROADMAP.md">roadmap</a> and the <a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">changelog</a>.</p>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><span></span><a class="next" href="setup.html"><span>Next</span>Setup</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/roundtable/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#get-started">Get started</a></li>
+          <li><a href="#cli-setup">CLI setup</a></li>
+          <li><a href="#conversation-formats">Conversation formats</a></li>
+          <li><a href="#launchers">Launchers</a></li>
+          <li><a href="#make-it-yours">Make it yours</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">roundtable.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

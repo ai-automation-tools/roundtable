@@ -29,7 +29,7 @@ python -m venv .venv
 ```
 
 Always invoke the venv interpreter explicitly rather than relying on activation. Full
-walkthrough: [`docs/setup/INITIAL_SETUP.md`](docs/setup/INITIAL_SETUP.md).
+walkthrough: [Setup](https://roundtable.ai-automation-tools.dev/docs/setup.html).
 
 ## Tests
 

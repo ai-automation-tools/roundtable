@@ -229,7 +229,7 @@ def main() -> int:
         print('  "You\'re agent <id> on the roundtable MCP server.')
         print('   Call get_kickoff() and follow the instructions it returns."')
     else:
-        print("Next: see docs/guides/start-new-chat.md §3 (\"Prompt each agent\") for the kickoff prompt to paste into each CLI.")
+        print("Next: see https://roundtable.ai-automation-tools.dev/docs/start-new-chat.html#3-prompt-each-agent for the kickoff prompt to paste into each CLI.")
     return 0
 
 

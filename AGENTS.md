@@ -48,12 +48,14 @@ agents/         # CLIs/<cli>_agent1 = TEMPLATES for each CLI's seat (role doc + 
                 #   A seat is a full-stack developer that can also join a conversation.
                 #   Debate-Agents/ = one-time seed cards; live personas are DB rows.
 db/ config/     # chat.db at runtime; available-clis.json written by /setup. Both gitignored.
-docs/           # app/ · maintainers/ (the rules per area) · guides/ · diagrams/ · setup/ · cli-mcp-config/ · testing/ · chat-topics/ · mcp-server.md ·
+docs/           # app/ · maintainers/ (the rules per area) · diagrams/ · testing/ · chat-topics/ ·
                 #   Local/ (operator-only, gitignored) · ROADMAP.md · CHANGELOG.md
 prompts/        # Reusable operator prompts: Kickoff/ · Auto-Debate/ · Manage-Debates/ · Battleground/
 skills/         # Agent Skills read by the PARTICIPATING CLIs at runtime
 homepage/       # Static product homepage (roundtable.ai-automation-tools.dev) — GitHub Pages via
-                #   .github/workflows/homepage.yml. Not the app: the hosted app is the -demo host on Fly.
+                #   .github/workflows/homepage.yml. docs/ = the USER DOCS (one HTML page per guide,
+                #   hand-edited; see Docs site below) · fonts/ = their self-hosted fonts.
+                #   Not the app: the hosted app is the -demo host on Fly.
 extension/      # AgentBattleground MV3 extension (Chrome + Firefox manifests, src/panel/lib/ modules)
 scripts/        # Operator helpers — debate.ps1, db_sync.py, run-mcp-server.ps1,
                 #   lib/spawn-agents.ps1 (shared CLI registry), setup/ (one-per-clone helpers)
@@ -71,7 +73,7 @@ When you add a new top-level concern, update this map (here in `AGENTS.md`), `do
 - **Python 3.11+** in a local venv. Always invoke it explicitly: `.\.venv\Scripts\python.exe ...` — never rely on activation state. **On Windows that launcher re-execs the base interpreter**, so a running process reports `C:\Python312\python.exe` to WMI while being the venv (`sys.executable`/`sys.prefix` are the venv's). Never identify one of this app's processes by `ExecutablePath` — match the command line against this clone's path, as `healthcheck-app.ps1` / `startup-app.ps1` / `stop-app.ps1` do (pinned by `tests/test_availability.py`; `start.ps1` is exempt, it counts launchers).
 - **Deps** are pinned exactly in `requirements.txt`. Upgrade by regenerating the full pin set with `pip freeze`, not by hand-editing lines. `requirements-dev.txt` adds the CI-only browser-test pins (Playwright) on top — if you installed it into `.venv`, take `playwright`, `greenlet` and `pyee` back out of a fresh freeze before it lands in `requirements.txt`.
 - **Git user:** Mike, with the GitHub noreply address (`225616888+michaelschecht@users.noreply.github.com`). GitHub rejects pushes carrying a personal email (GH007).
-- **Paths:** `scripts/run-mcp-server.ps1` resolves the venv and server relative to itself, and the DB defaults to `<repo>/db/chat.db` (override with `$AGENT_CHAT_DB`), so the launcher path is the only absolute path left in each MCP config. Others still live in the README install blocks, the global `~/.codex/config.toml`, `docs/setup/INITIAL_SETUP.md`, and the CHANGELOG. Don't add **new** hardcoded paths; if you touch existing ones, change all sites in one PR.
+- **Paths:** `scripts/run-mcp-server.ps1` resolves the venv and server relative to itself, and the DB defaults to `<repo>/db/chat.db` (override with `$AGENT_CHAT_DB`), so the launcher path is the only absolute path left in each MCP config. Others still live in the README install blocks, the global `~/.codex/config.toml`, the docs site (`homepage/docs/`), and the CHANGELOG. Don't add **new** hardcoded paths; if you touch existing ones, change all sites in one PR.
 
 ---
 
@@ -100,11 +102,47 @@ Each line is the part most often broken; [`docs/maintainers/`](docs/maintainers/
 Full rules: [`docs-git-deploy.md`](docs/maintainers/docs-git-deploy.md).
 
 - **README.md** is the public face. **`docs/ROADMAP.md`** is the priority list of *open* items: close one in place (`- [x] … — done YYYY-MM-DD: …`, `/close-roadmap-item`), never delete one; done items are archived in [`docs/roadmap/`](docs/roadmap/README.md). **`docs/CHANGELOG.md`** holds the current month, newest first; earlier months are in [`docs/changelog/`](docs/changelog/README.md). Add an entry for any user-visible or schema change.
-- Docs are a tree of `README.md` indexes — a new doc gets a row in its folder's README. `docs/setup/INITIAL_SETUP.md` changes with any setup step.
+- Docs are a tree of `README.md` indexes — a new doc gets a row in its folder's README. The docs site's `setup.html` changes with any setup step.
 - **`skills/` must stay in sync with behaviour** (the CLIs read it at runtime); a new skill also needs its `.gitignore` line. Role briefs live in `_ROLE_BRIEFS` plus the `<type>-mode` skill.
 - **The process-flow diagram is pinned to code.** When conversation-life code moves, fix `docs/diagrams/process-flow.json`'s ranges and run `scripts/build_diagram.py --pin-head` after committing the code.
 - **Git:** feature branches off `main` (the working branch is often `mike_desktop`); short imperative subjects, no conventional commits; one Roadmap item per PR; never push to `main` directly. Never commit `.venv/`, `db/*.db*`, `.env*`, `.mcp.json`, local `.claude/` state, or a seat 2+ folder.
 - **Deploy:** CI deploys the hosted mirror on every push to `main` touching `src/web_ui.py`, `src/web/`, `requirements.txt`, `fly.toml`/`Dockerfile` or the avatars, after `test`, `test-linux` and `lint` pass — so **merging a web change is the deploy**. A manual `fly deploy` is outward-facing: confirm first. A new synced column: deploy the web app before restarting the sidecar.
+
+---
+
+## Docs site
+
+The user docs live at [roundtable.ai-automation-tools.dev/docs/](https://roundtable.ai-automation-tools.dev/docs/), in this
+repo's `homepage/docs/` (one HTML page per guide, published with the homepage by `homepage.yml`). They moved there from
+`docs/guides/`, `docs/setup/`, `docs/cli-mcp-config/` and `docs/mcp-server.md` on 2026-12-08, so this repo has no user
+guide any more: a change a user can see is not finished until the page that describes it is true. `docs/app/`,
+`docs/maintainers/` and the rest of `docs/` are about the code and stay here.
+
+**A change needs a docs update when it** adds a feature or changes how one behaves; fixes a bug the docs describe,
+work around or list as a known limit; adds, renames or removes a setting, `.env` variable, file location, command,
+script flag, web page, MCP tool or tool argument; or changes what the security model allows. A refactor, a test or a
+change no user can notice needs none.
+
+| The change touches | Page in `homepage/docs/` |
+|:---|:---|
+| Install, the venv, the web UI's first run, `.env` | `setup.html` |
+| Registering the `roundtable` server with a CLI, scopes, seat folders | `mcp-config.html`; the CLI's own `cli-claude-code.html`, `cli-codex.html`, `cli-antigravity.html`, `cli-opencode.html` |
+| An MCP tool, its arguments, the server's env vars or launcher | `mcp-server.html` |
+| A conversation format: debate, podcast, collaboration, the web thread | `debate.html`, `podcast.html`, `collaborate.html`, `online-forums.html` |
+| `start.ps1` / `start_conversation.py`, `debate.ps1`, the `/orchestrate` form | `start-new-chat.html`, `auto-debate.html`, `orchestrate-form.html` |
+| The AgentBattleground extension panel and the `/battleground` console | `battleground.html` |
+| Personas, `/personas/manage`, card import | `add-a-persona.html` |
+| Settings → CLI tools, extra seats, a new CLI | `add-a-cli.html` (and a `cli-<id>.html` page for a new CLI) |
+| `tailscale serve`, the host allowlist, basic auth | `remote-access.html` |
+| A new format or launcher | A page of its own (below), a card on `index.html` |
+
+**How:** the pages change in the same PR as the code (same repo, no site pair). Edit the HTML by hand; never re-run
+the converter over them. A new `h2`/`h3` needs an `id`, `tabindex="-1"` and an entry in the page's "On this page"
+list. The sidebar is repeated in every page: adding, renaming or removing a page edits every page's sidebar, the
+pager of its neighbours and the cards on `index.html` (the `docs-site` skill, where it's installed, says how).
+A link that sends a user to documentation (web UI, an error message, `--help`, a preflight failure, a skill, the
+homepage) points at the page, deep-linking the section `id`, never at a repo path. Every PR body says
+**`Docs site:`**: `same PR`, or `no change` with the reason.
 
 ---
 
@@ -123,7 +161,7 @@ Full rules: [`docs-git-deploy.md`](docs/maintainers/docs-git-deploy.md).
 | [`docs/maintainers/`](docs/maintainers/README.md) | The full rules per area, and the complete "where everything is" table. |
 | [`README.md`](README.md) · [`docs/repo-layout.md`](docs/repo-layout.md) · [`src/README.md`](src/README.md) | Tour, annotated tree, module map. |
 | [`docs/app/`](docs/app/README.md) | Per-feature reference, including the export contract. |
-| [`docs/mcp-server.md`](docs/mcp-server.md) | Every MCP tool, env var and the install line. |
+| [The docs site](https://roundtable.ai-automation-tools.dev/docs/) · [MCP server page](https://roundtable.ai-automation-tools.dev/docs/mcp-server.html) | The user docs: setup, per-CLI registration, the formats and launchers; every MCP tool, env var and the install line. |
 
 **Two skill trees:** [`skills/`](skills/) is read by the participating CLIs at runtime; [`.claude/skills/`](.claude/skills/) by Claude Code working on this repo. All seven maintainer skills there are owned by this repo, including `roundtable-conv-types`, `roundtable-delivery` and `roundtable-run-triage` (copies from `agent-skills` until 2026-11-27) — edit them here.
 

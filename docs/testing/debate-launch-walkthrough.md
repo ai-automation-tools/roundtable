@@ -6,8 +6,8 @@ written from the live test that produced **conversation #23**
 **Boomer Bill** vs. antigravity as **Alien Andy**).
 
 This is the "what really runs, in what order, touching which files" reference. For
-the operator-facing recipe see [`../guides/auto-debate.md`](../guides/auto-debate.md);
-for the per-CLI MCP wiring see [`../cli-mcp-config/`](../cli-mcp-config/).
+the operator-facing recipe see [Auto-debate](https://roundtable.ai-automation-tools.dev/docs/auto-debate.html);
+for the per-CLI MCP wiring see [Register the MCP server](https://roundtable.ai-automation-tools.dev/docs/mcp-config.html).
 
 > **Command under test**
 > ```powershell

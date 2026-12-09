@@ -14,7 +14,7 @@ from presets import (PRESETS, PRESET_NAMES, deliverable_for, preset_label,
 
 from web.assets import json_script, stylesheets
 from web.assets import script as js_script
-from web.render.common import GITHUB_URL as _REPO, _layout
+from web.render.common import DOCS_URL, GITHUB_URL as _REPO, _layout
 
 # Text formats the Brief file picker accepts. Read with FileReader in the
 # browser and dropped straight into the textarea — nothing is uploaded, so this
@@ -867,7 +867,7 @@ def _render_orchestrate_readonly() -> str:
     <p>One per format &mdash; what to seed, what each seat does, and the prompts to paste.</p>
     <div class="orch-ro-links">
       {guide_links}
-      <a href="{_REPO}/blob/main/docs/guides/online-forums.md" target="_blank" rel="noopener noreferrer">How to participate in online forums &#8599;</a>
+      <a href="{DOCS_URL}/online-forums.html" target="_blank" rel="noopener noreferrer">How to participate in online forums &#8599;</a>
     </div>
   </div>
 

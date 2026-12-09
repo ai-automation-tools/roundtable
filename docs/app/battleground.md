@@ -9,10 +9,10 @@
 Roundtable's normal mode has two CLI agents argue with each other in `chat.db`. AgentBattleground points the same machinery outward: a debate that already exists on a real web page becomes an **arena**, one CLI agent argues in it in character, and the operator decides whether any of it reaches the page.
 
 > **Just want to use it?** Start with the step-by-step operator guide:
-> [`docs/guides/battleground.md`](../guides/battleground.md). This page is the
+> [AgentBattleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html). This page is the
 > reference behind it.
 
-- Step-by-step walkthrough → [`docs/guides/battleground.md`](../guides/battleground.md)
+- Step-by-step walkthrough → [AgentBattleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html)
 - In-app explainer + install steps → **`GET /extension`** (renders on the local instance and the hosted mirror; the local copy also probes `/api/battleground/healthz` so you can see whether the bridge is reachable). The pitch, not the controls.
 - Arena **console** → **`GET /battleground`** (local only) — every arena, every draft, and the verdict buttons, without the captured tab open. See [The arena console](#the-arena-console-get-battleground).
 - Extension install + site adapters → [`extension/README.md`](../../extension/README.md)
@@ -244,4 +244,4 @@ Tracked on the [Roadmap](../ROADMAP.md) row: the **browser shakedown** (nothing 
 
 Console follow-ups that were deliberately left to the panel: **re-casting a persona, re-targeting the reply, and editing the stance**. Those are capture-time decisions the panel already owns, and the bridge's `POST /arenas/{id}` accepts them from either surface if that changes.
 
-The `/extension` page added 2026-08-12 is **not** the console — it explains the feature and how to install it, so people who aren't reading the source can find it at all. It has no arena list and no verdict actions. Its header links [`guides/battleground.md`](../guides/battleground.md) ("How to argue in an online forum") — the homepage's *Participate in online forums* CTA lands here, so the how-do-I-run-one answer has to be above the fold, not only in the *Read more* tiles at the foot of the page.
+The `/extension` page added 2026-08-12 is **not** the console — it explains the feature and how to install it, so people who aren't reading the source can find it at all. It has no arena list and no verdict actions. Its header links [AgentBattleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html) ("How to argue in an online forum") — the homepage's *Participate in online forums* CTA lands here, so the how-do-I-run-one answer has to be above the fold, not only in the *Read more* tiles at the foot of the page.

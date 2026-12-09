@@ -309,7 +309,7 @@ def check_claude_code(agent_id: str = "claude-code") -> PreflightResult:
             f"No 'roundtable' MCP entry for Claude Code. Looked in project scope "
             f"({config_path}) and user scope ({claude_user_config()}). Register it "
             f"in either — `claude mcp add --scope user` writes the second. "
-            f"See docs/cli-mcp-config/per-cli/claude-code.md."
+            f"See https://roundtable.ai-automation-tools.dev/docs/cli-claude-code.html"
         )
     else:
         detail = (
@@ -337,7 +337,7 @@ def codex_home(agent_id: str) -> Optional[Path]:
     1 uses the global ``~/.codex`` and a second seat can only get its own
     ``--agent-id`` by relocating Codex's whole user root. That relocation also
     moves credentials, so each extra Codex seat needs its own ``codex login``
-    — see docs/cli-mcp-config/per-cli/codex.md.
+    — see https://roundtable.ai-automation-tools.dev/docs/cli-codex.html
     """
     if seats.seat_index(agent_id) <= 1:
         return None
@@ -399,7 +399,7 @@ def check_antigravity(agent_id: str = "antigravity") -> PreflightResult:
                 code="config_missing",
                 detail=(
                     f"Antigravity MCP config not found at {config_path}. "
-                    f"See docs/cli-mcp-config/per-cli/antigravity.md for the mcpServers.roundtable block."
+                    f"See https://roundtable.ai-automation-tools.dev/docs/cli-antigravity.html for the mcpServers.roundtable block."
                 ),
             )],
         )
@@ -448,7 +448,7 @@ def check_opencode(agent_id: str = "opencode") -> PreflightResult:
                 code="config_missing",
                 detail=(
                     f"OpenCode MCP config not found at {config_path}. "
-                    f"See docs/cli-mcp-config/per-cli/opencode.md for the mcp.roundtable block."
+                    f"See https://roundtable.ai-automation-tools.dev/docs/cli-opencode.html for the mcp.roundtable block."
                 ),
             )],
         )

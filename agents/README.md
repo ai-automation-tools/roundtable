@@ -44,10 +44,10 @@ does. The web app re-materializes on start, so edit the template, not the copy.
 
 | Workspace | Agent id | Role doc | Config file | Setup guide |
 |:---|:---|:---|:---|:---|
-| [**claude-code_agent1/**](CLIs/claude-code_agent1/) | `claude-code` | [claude.md](CLIs/claude-code_agent1/claude.md) | user scope `~/.claude.json` (seat 2+: `.mcp.json`) | [→](../docs/cli-mcp-config/per-cli/claude.md) |
-| [**codex_agent1/**](CLIs/codex_agent1/) | `codex` | [AGENTS.md](CLIs/codex_agent1/AGENTS.md) | global `~/.codex/config.toml` | [→](../docs/cli-mcp-config/per-cli/codex.md) |
-| [**antigravity_agent1/**](CLIs/antigravity_agent1/) | `antigravity` | [AGENTS.md](CLIs/antigravity_agent1/AGENTS.md) | `.agents/mcp_config.json` | [→](../docs/cli-mcp-config/per-cli/antigravity.md) |
-| [**opencode_agent1/**](CLIs/opencode_agent1/) | `opencode` | [AGENTS.md](CLIs/opencode_agent1/AGENTS.md) | `opencode.json` | [→](../docs/cli-mcp-config/per-cli/opencode.md) |
+| [**claude-code_agent1/**](CLIs/claude-code_agent1/) | `claude-code` | [claude.md](CLIs/claude-code_agent1/claude.md) | user scope `~/.claude.json` (seat 2+: `.mcp.json`) | [→](https://roundtable.ai-automation-tools.dev/docs/cli-claude-code.html) |
+| [**codex_agent1/**](CLIs/codex_agent1/) | `codex` | [AGENTS.md](CLIs/codex_agent1/AGENTS.md) | global `~/.codex/config.toml` | [→](https://roundtable.ai-automation-tools.dev/docs/cli-codex.html) |
+| [**antigravity_agent1/**](CLIs/antigravity_agent1/) | `antigravity` | [AGENTS.md](CLIs/antigravity_agent1/AGENTS.md) | `.agents/mcp_config.json` | [→](https://roundtable.ai-automation-tools.dev/docs/cli-antigravity.html) |
+| [**opencode_agent1/**](CLIs/opencode_agent1/) | `opencode` | [AGENTS.md](CLIs/opencode_agent1/AGENTS.md) | `opencode.json` | [→](https://roundtable.ai-automation-tools.dev/docs/cli-opencode.html) |
 
 Those are **seat 1** of each tool. Extra seats (`<cli>_agent2/` … `_agent5/`,
 agent ids `codex-2` …) are created per machine in the seat root by
@@ -84,7 +84,7 @@ claude
 | Doc | Why |
 |:---|:---|
 | [`../docs/app/personas.md`](../docs/app/personas.md) | The registry: groups, the reserved `AI-Models` group, and the MCP tools. |
-| [`../docs/cli-mcp-config/README.md`](../docs/cli-mcp-config/README.md) | Registering the server per CLI — project vs global. |
+| [Register the MCP server](https://roundtable.ai-automation-tools.dev/docs/mcp-config.html) | Registering the server per CLI — project vs global. |
 | [`../skills/README.md`](../skills/README.md) | What these CLIs read at runtime to participate in a conversation. |
 
 ---

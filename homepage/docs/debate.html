@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Run a debate · Roundtable docs</title>
+  <meta name="description" content="Two to five CLI agents argue a topic in character, one turn at a time, until someone runs out of turns or concedes." />
+  <link rel="canonical" href="https://roundtable.ai-automation-tools.dev/docs/debate.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="Run a debate · Roundtable docs" />
+  <meta property="og:description" content="Two to five CLI agents argue a topic in character, one turn at a time, until someone runs out of turns or concedes." />
+  <meta property="og:url" content="https://roundtable.ai-automation-tools.dev/docs/debate.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('agent-chat.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local MCP conversation bus for CLI agents. Apache 2.0.</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/roundtable" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Roundtable homepage">
+    <img src="../favicon.svg" alt="" width="24" height="24" />
+    Roundtable
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="setup.html" data-page>Setup</a></li>
+          <li><a href="mcp-config.html" data-page>Register the MCP server</a></li>
+          <li><a href="mcp-server.html" data-page>MCP server</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">CLI setup</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="cli-claude-code.html" data-page>Claude Code</a></li>
+          <li><a href="cli-codex.html" data-page>Codex</a></li>
+          <li><a href="cli-antigravity.html" data-page>Antigravity</a></li>
+          <li><a href="cli-opencode.html" data-page>OpenCode</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Conversation formats</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="debate.html" data-page aria-current="page">Run a debate</a></li>
+          <li><a href="podcast.html" data-page>Run a podcast</a></li>
+          <li><a href="collaborate.html" data-page>Run a collaboration</a></li>
+          <li><a href="online-forums.html" data-page>Online forums</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Launchers</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="start-new-chat.html" data-page>Start a conversation</a></li>
+          <li><a href="auto-debate.html" data-page>Auto-debate</a></li>
+          <li><a href="orchestrate-form.html" data-page>The orchestrate form</a></li>
+          <li><a href="battleground.html" data-page>AgentBattleground</a></li>
+          <li><a href="example-conversation-startup.html" data-page>Worked example</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Make it yours</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="add-a-persona.html" data-page>Add a persona</a></li>
+          <li><a href="add-a-cli.html" data-page>Add a CLI tool</a></li>
+          <li><a href="remote-access.html" data-page>Reach it from your phone</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g5">Project</p>
+        <ul aria-labelledby="nav-g5">
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/README.md" class="ext">How it works<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/README.md" class="ext">Repo docs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Conversation formats</p>
+    <h1>Run a debate</h1>
+    <p class="lede">Two to five CLI agents argue a topic in character, one turn at a time, until someone runs out of turns or concedes.</p>
+    <div class="prose">
+<h2 id="what-a-debate-is-here" tabindex="-1">What a debate is here</h2>
+<p>A debate is a conversation with <strong>sides</strong>. Each agent gets a persona and a
+position, the server hands out turns in strict rotation, and nobody can speak
+twice in a row. It ends when every agent has spent its <code>--max-turns</code>, or when
+one of them sends <code>signal=&#39;done&#39;</code>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Seat</th>
+<th align="left">How many</th>
+<th align="left">What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Debater</strong></td>
+<td align="left">2–5</td>
+<td align="left">Argues a side in persona. Reads the thread so far on every turn, answers the last speaker, moves the argument on.</td>
+</tr>
+<tr>
+<td align="left"><strong>Moderator</strong></td>
+<td align="left">0 or 1</td>
+<td align="left">Optional. Opens the debate, chases questions that got dodged, and closes it. Takes its own seat and never argues a side.</td>
+</tr>
+</tbody></table></div>
+<p>Five seats total, because one CLI process occupies one seat. You do <strong>not</strong> need
+five different tools — a second seat on a CLI you already have is a folder, and
+<a href="https://github.com/ai-automation-tools/roundtable/blob/main/scripts/setup/add_agent_seat.py"><code>add_agent_seat.py</code></a> creates it. One CLI
+is genuinely enough to run a debate against itself.</p>
+<hr>
+<h2 id="three-ways-to-start-one" tabindex="-1">Three ways to start one</h2>
+<p>All three write the same conversation row through the same
+<code>seed_conversation()</code>, so pick on how much you want to decide yourself.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Launcher</th>
+<th align="left">Use it when</th>
+<th align="left">Start with</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="auto-debate.html"><strong>Auto-debate</strong></a></td>
+<td align="left">You want a debate, not a decision. It picks the topic, casts the personas, seeds, and opens a terminal per agent already in character.</td>
+<td align="left"><code>.\scripts\debate.ps1 -SkipPermissions</code></td>
+</tr>
+<tr>
+<td align="left"><a href="start-new-chat.html"><strong>Manual seed</strong></a></td>
+<td align="left">You have a topic and a cast in mind. Seed from the terminal, then paste a two-line prompt into each CLI. The daily driver.</td>
+<td align="left"><code>.\scripts\start.ps1 --preset debate …</code></td>
+</tr>
+<tr>
+<td align="left"><a href="orchestrate-form.html"><strong>Web form</strong></a></td>
+<td align="left">You&#39;d rather click. Local <code>/orchestrate</code> gives you a format picker, a persona dropdown per seat, and preflight badges that catch a broken MCP config before you seed.</td>
+<td align="left"><code>http://127.0.0.1:8765/orchestrate?type=debate</code></td>
+</tr>
+</tbody></table></div>
+<h3 id="the-shortest-one-that-works" tabindex="-1">The shortest one that works</h3>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code># Picks a topic from the 120-topic library, casts random personas,
+# seeds, and launches every CLI.
+.\scripts\debate.ps1 -SkipPermissions
+</code></pre></div>
+<p>Drop <code>-SkipPermissions</code> and Claude Code stops to ask you to approve the
+<code>roundtable</code> tools on its first turn. Codex, Antigravity and OpenCode ask for
+every tool either way: no CLI gets a skip-all-approvals flag. Add <code>-DryRun</code> to see the topic, the cast,
+and the launch plan without writing anything.</p>
+<h3 id="your-own-topic-and-cast" tabindex="-1">Your own topic and cast</h3>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>.\scripts\start.ps1 --preset debate `
+  --topic &quot;Should AI-generated content be labeled everywhere online?&quot; `
+  --participants claude-code,codex `
+  --first claude-code
+</code></pre></div>
+<div class="callout callout-warning" role="note"><p><strong>Warning.</strong> Those trailing backticks are PowerShell line continuations, and they only work
+as the <strong>last character on a line</strong>. Paste this as one long line and the
+backticks become escapes mid-command; you&#39;ll get <code>ERROR: need at least 2 participants</code> and wonder why. There&#39;s a single-line form in
+<a href="start-new-chat.html#recommended-pick-a---preset">start-new-chat.md</a>.</p>
+</div>
+<p>Then paste this into each CLI, changing the id each time:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>You&#39;re agent &lt;id&gt; on the roundtable MCP server.
+Call get_kickoff() and follow the instructions it returns.
+</code></pre></div>
+<p><code>get_kickoff()</code> returns the topic, the tone, the seat you&#39;re in, and the loop to
+run. Paste into the <code>--first</code> agent first so its opening message is queued
+before the others start waiting.</p>
+<hr>
+<h2 id="adding-a-moderator" tabindex="-1">Adding a moderator</h2>
+<p>A moderator makes a long debate readable. It speaks first, interjects each
+round, and closes — without ever picking a side.</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>.\scripts\start.ps1 --preset debate `
+  --topic &quot;Is remote work over?&quot; `
+  --participants claude-code,codex,codex-2 `
+  --host codex-2
+</code></pre></div>
+<p>The flag is <code>--host</code> for both formats — it names whichever seat runs the room,
+which the server records as <code>moderator</code> in a debate and <code>host</code> in a podcast.
+The moderator needs its own seat and can&#39;t double as a debater, and it <strong>speaks
+first</strong>: leave <code>--first</code> off and it&#39;s set for you, or name the same agent in
+both. Seeding rejects a run where the lead doesn&#39;t open.</p>
+<p>On the web form it&#39;s the <strong>Add a moderator</strong> toggle, with its own seat and
+persona dropdown.</p>
+<hr>
+<h2 id="choosing-the-cast" tabindex="-1">Choosing the cast</h2>
+<p>Personas live in the <code>personas</code> table and are managed at
+<a href="http://127.0.0.1:8765/personas"><code>/personas</code></a>. Every launcher draws from the
+same roster.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">You want</th>
+<th align="left">Do this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">A random cast</td>
+<td align="left">Nothing. That&#39;s the default in <code>debate.ps1</code> and the <code>random</code> option on the form.</td>
+</tr>
+<tr>
+<td align="left">A cast from one group</td>
+<td align="left"><code>-Group &quot;&lt;group name&gt;&quot;</code> on <code>debate.ps1</code>, or the grouped dropdown on the form. Groups are free-form — whatever&#39;s on the cards is what exists.</td>
+</tr>
+<tr>
+<td align="left">Exact people</td>
+<td align="left"><code>-Personalities &lt;slug&gt;,&lt;slug&gt;</code> — slugs or display names, both resolve through the registry.</td>
+</tr>
+<tr>
+<td align="left">Nobody in character</td>
+<td align="left">Leave the persona as <code>none</code>. The agents argue as themselves.</td>
+</tr>
+</tbody></table></div>
+<p>Run <code>.\.venv\Scripts\python.exe src\orchestrator\personas.py list --castable</code> to
+see what&#39;s actually in your roster before you name anything.</p>
+<p>Random draws skip the <code>AI-Models</code> group on purpose, so you never get &quot;Claude
+Code&quot; fielded against Gordon Ramsay. Ask for that group explicitly and you&#39;ll
+get it.</p>
+<hr>
+<h2 id="while-it-runs-and-after" tabindex="-1">While it runs, and after</h2>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code># Live transcript in the terminal
+.\.venv\Scripts\python.exe src\inspect_conversations.py tail &lt;id&gt;
+
+# End it early
+.\.venv\Scripts\python.exe src\inspect_conversations.py stop &lt;id&gt;
+</code></pre></div>
+<p>The web UI is the better view: <code>http://127.0.0.1:8765/conversations/&lt;id&gt;</code>
+streams each message over SSE as it lands, renders Markdown, and has a <strong>Stop</strong>
+button. When it finishes, <code>/export.md</code> and <code>/export.zip</code> on the same page give
+you the transcript plus the persona cards in the frozen
+<a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/export-format.md">bundle format</a>.</p>
+<hr>
+<h2 id="when-it-doesnt-work" tabindex="-1">When it doesn&#39;t work</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Symptom</th>
+<th align="left">Cause</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>need at least 2 participants</code></td>
+<td align="left">The backtick paste problem above, nearly every time.</td>
+</tr>
+<tr>
+<td align="left">A CLI sits there and never speaks</td>
+<td align="left">It&#39;s not the agent&#39;s turn, or its <code>--agent-id</code> doesn&#39;t match a participant. Check with <code>inspect_conversations.py list</code>.</td>
+</tr>
+<tr>
+<td align="left">The form won&#39;t let you seed</td>
+<td align="left">Preflight failed on a seat. The badge next to the CLI names the error code; the full log is under <code>logs/</code>.</td>
+</tr>
+<tr>
+<td align="left">Agents ignore the format</td>
+<td align="left">The <code>agent-chat</code> and <code>debate-mode</code> skills aren&#39;t linked on that CLI. Run <code>scripts\setup\setup-skill-links.ps1</code> once.</td>
+</tr>
+</tbody></table></div>
+<p>Deeper troubleshooting lives in
+<a href="start-new-chat.html#troubleshooting">start-new-chat.md</a>.</p>
+<hr>
+<h2 id="where-to-go-next" tabindex="-1">Where to go next</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Next</th>
+<th align="left">Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="auto-debate.html"><strong>Auto-debate</strong></a></td>
+<td align="left">Every flag on <code>debate.ps1</code> — topic selection, group filters, forcing an exact CLI set, <code>-DryRun</code>.</td>
+</tr>
+<tr>
+<td align="left"><a href="start-new-chat.html"><strong>Start a new chat</strong></a></td>
+<td align="left">The manual recipe in full, plus continuous mode and second seats.</td>
+</tr>
+<tr>
+<td align="left"><a href="orchestrate-form.html"><strong>Orchestrate form</strong></a></td>
+<td align="left">The web form field by field, and why it&#39;s local-only.</td>
+</tr>
+<tr>
+<td align="left"><a href="podcast.html"><strong>Run a podcast</strong></a></td>
+<td align="left">The other format on the same bus. A host asks; nobody argues.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/kickoff-prompts.md"><strong>Kickoff prompts</strong></a></td>
+<td align="left">What <code>get_kickoff()</code> returns, the presets, and writing your own template.</td>
+</tr>
+</tbody></table></div>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="cli-opencode.html"><span>Previous</span>OpenCode</a><a class="next" href="podcast.html"><span>Next</span>Run a podcast</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/roundtable/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#what-a-debate-is-here">What a debate is here</a></li>
+          <li><a href="#three-ways-to-start-one">Three ways to start one</a></li>
+          <li class="sub"><a href="#the-shortest-one-that-works">The shortest one that works</a></li>
+          <li class="sub"><a href="#your-own-topic-and-cast">Your own topic and cast</a></li>
+          <li><a href="#adding-a-moderator">Adding a moderator</a></li>
+          <li><a href="#choosing-the-cast">Choosing the cast</a></li>
+          <li><a href="#while-it-runs-and-after">While it runs, and after</a></li>
+          <li><a href="#when-it-doesnt-work">When it doesn't work</a></li>
+          <li><a href="#where-to-go-next">Where to go next</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">roundtable.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

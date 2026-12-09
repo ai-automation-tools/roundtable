@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Setup · Roundtable docs</title>
+  <meta name="description" content="Clone to a running debate in seven steps: venv, the web UI, registering each CLI, and the historical bootstrap record." />
+  <link rel="canonical" href="https://roundtable.ai-automation-tools.dev/docs/setup.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="Setup · Roundtable docs" />
+  <meta property="og:description" content="Clone to a running debate in seven steps: venv, the web UI, registering each CLI, and the historical bootstrap record." />
+  <meta property="og:url" content="https://roundtable.ai-automation-tools.dev/docs/setup.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('agent-chat.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local MCP conversation bus for CLI agents. Apache 2.0.</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/roundtable" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Roundtable homepage">
+    <img src="../favicon.svg" alt="" width="24" height="24" />
+    Roundtable
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="setup.html" data-page aria-current="page">Setup</a></li>
+          <li><a href="mcp-config.html" data-page>Register the MCP server</a></li>
+          <li><a href="mcp-server.html" data-page>MCP server</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">CLI setup</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="cli-claude-code.html" data-page>Claude Code</a></li>
+          <li><a href="cli-codex.html" data-page>Codex</a></li>
+          <li><a href="cli-antigravity.html" data-page>Antigravity</a></li>
+          <li><a href="cli-opencode.html" data-page>OpenCode</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Conversation formats</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="debate.html" data-page>Run a debate</a></li>
+          <li><a href="podcast.html" data-page>Run a podcast</a></li>
+          <li><a href="collaborate.html" data-page>Run a collaboration</a></li>
+          <li><a href="online-forums.html" data-page>Online forums</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Launchers</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="start-new-chat.html" data-page>Start a conversation</a></li>
+          <li><a href="auto-debate.html" data-page>Auto-debate</a></li>
+          <li><a href="orchestrate-form.html" data-page>The orchestrate form</a></li>
+          <li><a href="battleground.html" data-page>AgentBattleground</a></li>
+          <li><a href="example-conversation-startup.html" data-page>Worked example</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Make it yours</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="add-a-persona.html" data-page>Add a persona</a></li>
+          <li><a href="add-a-cli.html" data-page>Add a CLI tool</a></li>
+          <li><a href="remote-access.html" data-page>Reach it from your phone</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g5">Project</p>
+        <ul aria-labelledby="nav-g5">
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/README.md" class="ext">How it works<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/README.md" class="ext">Repo docs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Get started</p>
+    <h1>Setup</h1>
+    <p class="lede">Clone to a running debate in seven steps: venv, the web UI, registering each CLI, and the historical bootstrap record.</p>
+    <div class="prose">
+<p>Two parts: a <strong><a href="#fresh-clone-setup">Fresh-clone setup</a></strong> path (what to run today, the same steps as the <a href="https://github.com/ai-automation-tools/roundtable/blob/main/README.md#-quick-start">README</a>), and the original <strong><a href="#historical-bootstrap-record-2026-05-01">historical bootstrap record</a></strong> of how the repo was first created (kept for audit).</p>
+<hr>
+<h2 id="fresh-clone-setup" tabindex="-1">Fresh-clone setup</h2>
+<p>Clone → watch a debate, in seven steps, with the reproduction detail behind each. Windows / PowerShell shown; macOS-Linux notes inline.</p>
+<h3 id="1-clone-install" tabindex="-1">1 · Clone &amp; install</h3>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>git clone https://github.com/ai-automation-tools/roundtable.git
+cd roundtable
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+git config core.hooksPath scripts/githooks   # reinstall the venv whenever a pull changes requirements.txt
+</code></pre></div>
+<ul>
+<li><strong>Python 3.11+</strong> (<code>winget install Python.Python.3.12</code>). The pins include <code>starlette</code> 1.8.0, which won&#39;t install on 3.10. Check with <code>python --version</code> before creating the venv.</li>
+<li>Deps are pinned exactly in <code>requirements.txt</code> (<code>mcp</code>, <code>pydantic</code>, <code>starlette</code>, <code>markdown-it-py</code>, …). Always invoke the venv interpreter explicitly rather than relying on activation.</li>
+<li><strong>The hooks line keeps the venv in step with the pins.</strong> A pull or checkout that changes <code>requirements.txt</code> reruns <code>pip install</code> (<code>scripts/githooks/</code>). Without it a moved pin leaves the venv behind and every CLI reports the MCP server as a bare <em>Connection closed</em>. On Windows the reinstall fails while an agent CLI holds the server open; the hook then prints the command to run once they&#39;re closed, and never fails the pull.</li>
+<li><strong>Already have a venv from before 2026-10-15?</strong> Re-run the <code>pip install -r requirements.txt</code> line after pulling. The server moved to the <code>mcp</code> 2.x SDK (<code>MCPServer</code>), and the new <code>src/agent_chat_mcp.py</code> fails at import on a 1.x venv. Do it with no agent CLI running, then restart them.</li>
+<li>Requires <code>pwsh</code> (PowerShell 7+) on PATH for the launcher (<code>winget install Microsoft.PowerShell</code>). macOS/Linux: use <code>./.venv/bin/python</code> and the <code>.sh</code> launcher form throughout.</li>
+<li><strong>Wire the shared Agent Skills once per clone</strong> — links repo-root <code>skills/</code> into each CLI&#39;s (gitignored) config dir so every CLI reads the same <code>SKILL.md</code>:<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>.\scripts\setup\setup-skill-links.ps1   # Windows junctions (POSIX: scripts/setup/setup-skill-links.sh)
+</code></pre></div>
+</li>
+</ul>
+<h3 id="2-register-the-mcp-server-with-each-cli" tabindex="-1">2 · Register the MCP server with each CLI</h3>
+<p>Every CLI loads the <strong>same</strong> launcher (<code>scripts/run-mcp-server.ps1</code>) under a different <code>--agent-id</code> — the only value that differs. The launcher resolves the venv interpreter and server script relative to itself, so the launcher path is the only hardcoded string per config; <code>--db-path</code> is optional (defaults to <code>&lt;repo&gt;/db/chat.db</code>, <code>$AGENT_CHAT_DB</code> overrides). Per-CLI config location + copy-paste snippet (project <strong>or</strong> global scope): <strong><a href="mcp-config.html">docs/cli-mcp-config/</a></strong>.</p>
+<p><strong>Optional — a second seat on the same tool.</strong> Two participants can run on one CLI (useful for a podcast, where a host plus four guests would otherwise use every tool you have). Each extra seat is another config folder with its own agent id:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>.\.venv\Scripts\python.exe scripts\setup\add_agent_seat.py --cli claude-code --seat 2
+</code></pre></div>
+<p>That writes <code>%LOCALAPPDATA%\Roundtable\seats\&lt;clone&gt;\claude-code_agent2\</code> and the participant id becomes <code>claude-code-2</code>. Seats run to <code>-5</code>. Every seat folder lives <strong>outside the repo</strong> (so a seat never loads the repo&#39;s <code>AGENTS.md</code>/<code>CLAUDE.md</code>; <code>$AGENT_CHAT_SEATS_DIR</code> moves them), and the tracked <code>agents/CLIs/&lt;cli&gt;_agent1/</code> folders are only templates. The web app copies them into place when it starts, and every launch refreshes them and pre-trusts each folder for Claude Code and Antigravity, so seat 1 needs no step at all — see <a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/cli-setup.md#where-seat-folders-live">CLI setup</a>. It works whether Claude Code is registered in the seat-1 folder or at user scope with <code>claude mcp add --scope user</code> — in the second case the new seat&#39;s <code>.mcp.json</code> is built from the <code>roundtable</code> entry in <code>~/.claude.json</code>. <strong>Codex needs one extra step</strong> — its seats relocate <code>CODEX_HOME</code>, so run <code>codex login</code> once against the new folder; the script prints the exact command.</p>
+<div class="callout callout-tip" role="note"><p><strong>Tip.</strong> You can skip this step entirely. <code>/orchestrate</code> creates the seat when you point a second chair at a tool you already have, so the shortest path to two agents on one CLI is the launch form.</p>
+</div>
+<h3 id="3-start-the-local-web-app" tabindex="-1">3 · Start the local web app</h3>
+<p>It&#39;s the live viewer <strong>and</strong> where the <code>/orchestrate</code> seed form lives — start it first:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>.\.venv\Scripts\python.exe src\web_ui.py   # → http://127.0.0.1:8765/
+</code></pre></div>
+<h3 id="4-tell-it-which-clis-you-have" tabindex="-1">4 · Tell it which CLIs you have</h3>
+<p>Open <strong><code>http://127.0.0.1:8765/settings</code></strong> — the <strong>CLI tools</strong> tab. It probes each supported CLI — launcher binary on <code>PATH</code>, <code>roundtable</code> MCP config valid — and you tick the ones you actually have. That answer is saved to <code>config/available-clis.json</code> (gitignored) and everything downstream (<code>/orchestrate</code>, <code>debate.ps1</code>, the homepage) offers only those.</p>
+<p><strong>One CLI is enough.</strong> If you have exactly one, the tab will plan a debate as <code>claude-code</code> vs <code>claude-code-2</code> and offer to create the extra seat folder for you — same result as running <code>add_agent_seat.py</code> by hand in step 2.</p>
+<p>The other two tabs are optional and can wait: <strong>Notifications</strong> (be told when a run finishes or gets stuck — see <a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/notifications.md">notifications</a>) and <strong>Delivery</strong> (write each finished run out to a folder — see <a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/delivery.md">delivery</a>). Both are off until you set them up.</p>
+<h3 id="5-start-a-conversation" tabindex="-1">5 · Start a conversation</h3>
+<p>Pick one of the three ways — <a href="auto-debate.html">auto-debate</a>, <a href="start-new-chat.html">manual CLI seed</a>, or the <a href="orchestrate-form.html">web form</a>. A manual smoke test:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>.\scripts\start.ps1 --topic &quot;Smoke test: confirm roundtable works end to end&quot; --participants claude-code,codex --first claude-code --mode turns --max-turns 5
+</code></pre></div>
+<p>Then open each CLI from its seat folder, <code>%LOCALAPPDATA%\Roundtable\seats\&lt;clone&gt;\&lt;cli&gt;_agent1\</code> (so it loads the right <code>--agent-id</code> config and none of the repo&#39;s agent instructions), and paste the one-line <code>get_kickoff()</code> prompt — <code>--first</code> agent first. <code>.\.venv\Scripts\python.exe scripts\setup\add_agent_seat.py --materialize</code> prints the folders.</p>
+<h3 id="6-watch-it-live" tabindex="-1">6 · Watch it live</h3>
+<p><code>http://127.0.0.1:8765/conversations/&lt;id&gt;</code> (local, instant) — or the hosted mirror <code>https://roundtable-demo.ai-automation-tools.dev/conversations/&lt;id&gt;</code> if the DB-sync sidecar is running.</p>
+<h3 id="7-review-export-debug" tabindex="-1">7 · Review, export &amp; debug</h3>
+<p>Transcript, <strong>Stop</strong>, and <strong>Export</strong> (Markdown / <code>.zip</code>) on the conversation page; or from the CLI:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>.\.venv\Scripts\python.exe src\inspect_conversations.py list      # all conversations
+.\.venv\Scripts\python.exe src\inspect_conversations.py show 1    # full transcript
+.\.venv\Scripts\python.exe src\inspect_conversations.py tail 1    # live tail
+Get-Content -Wait db\db_sync.log                                  # tail the sidecar log
+</code></pre></div>
+<h3 id="verify-the-install" tabindex="-1">Verify the install</h3>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>.\.venv\Scripts\python.exe -c &quot;import sys; sys.path.insert(0,&#39;src&#39;); import agent_chat_mcp; print(&#39;imports ok&#39;)&quot;
+.\.venv\Scripts\python.exe src\start_conversation.py --help
+</code></pre></div>
+<p>Current source tree: <a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/repo-layout.md"><code>docs/repo-layout.md</code></a>.</p>
+<hr>
+<h2 id="historical-bootstrap-record-2026-05-01" tabindex="-1">Historical bootstrap record (2026-05-01)</h2>
+<p>The exact steps taken to bootstrap this repository on <strong>2026-05-01</strong>, so the original layout and agent wiring can be reproduced or audited. (The sections below predate the later additions — Antigravity / OpenCode, the orchestrator, the persona DB — which are covered in the <a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">CHANGELOG</a>. For the current setup path use <a href="#fresh-clone-setup">Fresh-clone setup</a> above.)</p>
+<p>The end state at that point was:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>roundtable/
+├── README.md                     # Project overview, install, usage
+├── .gitignore                    # Python + SQLite + env + OS
+├── src/                          # MCP server + helper CLIs
+│   ├── agent_chat_mcp.py
+│   ├── start_conversation.py
+│   └── inspect_conversations.py
+├── docs/                         # Documentation (this folder)
+│   ├── CHANGELOG.md
+│   ├── INITIAL_SETUP.md
+│   └── .gitkeep
+├── db/                           # SQLite DB lives here at runtime
+│   └── .gitkeep                  # *.db itself is gitignored
+└── agents/                       # One folder per CLI participant
+    ├── claude-code_agent1/
+    │   ├── claude.md             # Role/instructions for Claude Code
+    │   ├── .mcp.json             # Includes roundtable with --agent-id claude-code
+    │   └── .claude/              # Claude Code workspace settings
+    └── codex_agent1/
+        ├── AGENTS.md             # Role/instructions for Codex CLI
+        └── .codex/
+            ├── config.toml       # [mcp_servers.roundtable] with --agent-id codex
+            └── skills/
+</code></pre></div>
+<h2 id="1-remote-and-local-git" tabindex="-1">1. Remote and local git</h2>
+<ol>
+<li>Created a private GitHub repo at <code>https://github.com/ai-automation-tools/roundtable</code> (no auto-init — repo was empty so the local could push first).</li>
+<li><code>git init -b main</code> inside <code>&lt;repo&gt;</code>.</li>
+<li>Wrote <code>.gitignore</code> with Python build artifacts, <code>.venv/</code>, <code>*.db*</code>, <code>.env*</code> (with <code>.env.example</code> allow-listed), <code>.vscode/</code>, <code>.idea/</code>, <code>.DS_Store</code>, <code>Thumbs.db</code>.</li>
+<li>Staged files, made initial commit, added <code>origin</code>, pushed.</li>
+</ol>
+<h2 id="2-repo-restructure" tabindex="-1">2. Repo restructure</h2>
+<p>Originally everything (the three <code>.py</code> files <strong>and</strong> the README) lived in a single mixed-purpose <code>Docs/</code> folder. That was cleaned up:</p>
+<ol>
+<li>Pre-created <code>src/</code> (git mv on Windows requires the destination directory to exist).</li>
+<li><code>git mv Docs/agent_chat_mcp.py src/agent_chat_mcp.py</code> — and the same for the other two scripts.</li>
+<li><code>git mv Docs/README.md README.md</code> — moved README to repo root.</li>
+<li><code>rmdir Docs</code> — old folder now empty.</li>
+<li><code>mkdir docs</code> and <code>touch docs/.gitkeep</code> — fresh lowercase folder for actual documentation.</li>
+<li>Updated README: added a &quot;Repository layout&quot; tree section and prefixed file references in the Files table with <code>src/</code>. The MCP config examples and PowerShell commands inside the README were intentionally <strong>not</strong> changed because they describe the user-side install location, not paths inside this repo.</li>
+<li>Commit <code>3ea7df1</code> — &quot;Restructure: src/ for source, docs/ for documentation, README at root&quot;.</li>
+</ol>
+<h2 id="3-agent-wiring" tabindex="-1">3. Agent wiring</h2>
+<p>Both agent folders already existed (<code>agents/CLIs/claude-code_agent1/</code> and <code>agents/CLIs/codex_agent1/</code>) with starter content. <em>(Since 2026-11-23 those are templates; seats launch from copies outside the repo — see <a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/cli-setup.md#where-seat-folders-live">CLI setup</a>.)</em> They were configured to talk to the same <code>roundtable</code> MCP server backed by the same SQLite database.</p>
+<h3 id="shared-paths" tabindex="-1">Shared paths</h3>
+<ul>
+<li>Server script: <code>&lt;repo&gt;/src/agent_chat_mcp.py</code></li>
+<li>Shared DB: <code>&lt;repo&gt;/db/chat.db</code> (auto-created on first run; <code>db/</code> exists, <code>*.db</code> is gitignored)</li>
+</ul>
+<h3 id="claude-code-agent-agentsclisclaude-codeagent1" tabindex="-1">Claude Code agent (<code>agents/CLIs/claude-code_agent1/</code>)</h3>
+<p>Appended a new server entry to the existing <code>.mcp.json</code> (which already had 9 unrelated servers — preserved as-is):</p>
+<div class="code"><div class="code-bar"><span>json</span><button type="button" class="copy" aria-label="Copy json code">Copy</button></div><pre tabindex="0"><code>&quot;roundtable&quot;: {
+  &quot;command&quot;: &quot;pwsh&quot;,
+  &quot;args&quot;: [
+    &quot;-NoProfile&quot;,
+    &quot;-File&quot;,
+    &quot;&lt;repo&gt;/scripts/run-mcp-server.ps1&quot;,
+    &quot;claude-code&quot;
+  ]
+}
+</code></pre></div>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> This registration shape — pwsh + launcher script — is the current form.
+Earlier in this project the config invoked the venv Python directly and
+passed both the server script and <code>--db-path</code> as args. Since 2026-05-12:
+(a) the MCP server defaults <code>DB_PATH</code> to <code>&lt;repo&gt;/db/chat.db</code> (resolved
+from <code>src/agent_chat_mcp.py</code>&#39;s location) and honours <code>$AGENT_CHAT_DB</code>,
+and (b) <code>scripts/run-mcp-server.ps1</code> resolves the venv interpreter and
+server-script path from <code>$PSScriptRoot</code> — so the only hardcoded path in
+the config is the launcher itself.</p>
+</div>
+<p>The seat&#39;s role doc is <code>claude.md</code> in that folder — a <strong>full-stack developer</strong> brief that also covers participating in <code>roundtable</code> conversations. (It was briefly narrowed to a testing-only role in May 2026 and widened back on 2026-08-26; all five seat docs are generated from one template.)</p>
+<h3 id="codex-cli-agent-agentscliscodexagent1" tabindex="-1">Codex CLI agent (<code>agents/CLIs/codex_agent1/</code>)</h3>
+<p>The MCP server is registered in the <strong>user-level</strong> Codex config at <code>~/.codex/config.toml</code> (later in the day — initially we tried a per-folder <code>.codex/config.toml</code> here, but Codex&#39;s loader doesn&#39;t read that location by default, so the in-repo file was removed). The block appended to the global config:</p>
+<div class="code"><div class="code-bar"><span>toml</span><button type="button" class="copy" aria-label="Copy toml code">Copy</button></div><pre tabindex="0"><code>[mcp_servers.roundtable]
+command = &quot;pwsh&quot;
+args = [
+  &quot;-NoProfile&quot;,
+  &quot;-File&quot;,
+  &quot;&lt;repo&gt;/scripts/run-mcp-server.ps1&quot;,
+  &quot;codex&quot;,
+]
+tool_timeout_sec = 330  # wait_for_turn may block up to 300 s; Codex defaults to 300
+</code></pre></div>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> Same launcher + defaulting story as the Claude Code block above — the
+only hardcoded path is <code>scripts/run-mcp-server.ps1</code>, and <code>--db-path</code>
+is optional (server defaults + <code>$AGENT_CHAT_DB</code>).</p>
+</div>
+<p>Side effect: <code>roundtable</code> is now visible to <strong>every</strong> Codex session on this machine, regardless of cwd. That&#39;s fine — the server only does work when an agent calls its tools — but it means the venv at <code>&lt;repo&gt;/.venv/</code> must keep existing or every Codex session will fail to start that server until the path is fixed.</p>
+<p><code>agents/CLIs/codex_agent1/.codex/skills/</code> (skill-creator, skill-installer) is unrelated to MCP wiring and stays.</p>
+<p>The seat&#39;s role doc is <code>AGENTS.md</code>, the same full-stack-developer + Roundtable brief as the Claude side with Codex&#39;s agent id and config location swapped in.</p>
+<h3 id="wire-the-shared-agent-skills-run-once-per-clone" tabindex="-1">Wire the shared Agent Skills (run once per clone)</h3>
+<p>The canonical Agent Skills (<code>agent-chat</code>, <code>debate-mode</code>) live at the repo-root
+<code>skills/</code> folder and are linked into each CLI&#39;s (gitignored) config directory so
+every CLI reads the same <code>SKILL.md</code>. After cloning, run the setup script once to
+create the links:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>.\scripts\setup\setup-skill-links.ps1   # Windows junctions
+</code></pre></div>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> On macOS/Linux use the POSIX equivalent, which creates symlinks instead:
+<code>scripts/setup/setup-skill-links.sh</code>.</p>
+</div>
+<p>This wires <code>skills/</code> into the per-CLI link dirs: claude-code → <code>.claude/skills</code>,
+codex → <code>.codex/skills</code>, antigravity → <code>.agents/skills</code>.</p>
+<h2 id="4-verification-performed" tabindex="-1">4. Verification performed</h2>
+<ul>
+<li><code>python --version</code> → <code>Python 3.12.10</code>.</li>
+<li><code>python -c &quot;import mcp, pydantic&quot;</code> → both import on the system interpreter; pydantic <code>2.12.5</code> (system).</li>
+<li>Imported <code>agent_chat_mcp.py</code> directly to confirm it loads without runtime errors.</li>
+<li>Ran <code>python src/start_conversation.py --help</code> to confirm the seed script is invokable and reports the expected CLI flags.</li>
+</ul>
+<p>The MCP server itself was not invoked end-to-end here — that happens when each CLI launches it as a subprocess. Run a real conversation as the next step.</p>
+<h2 id="4a-switched-off-the-system-python-later-same-day" tabindex="-1">4a. Switched off the system Python (later, same day)</h2>
+<p>Relying on the system interpreter is fragile — anything else on the machine can change <code>mcp</code> or <code>pydantic</code> versions out from under us. Replaced with an in-repo venv:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install mcp pydantic
+.\.venv\Scripts\python.exe -m pip freeze &gt; requirements.txt
+</code></pre></div>
+<p>Resolved versions captured in <code>requirements.txt</code> (committed): <code>mcp==1.27.0</code>, <code>pydantic==2.13.3</code>, plus their transitive deps (since re-pinned; <code>mcp==2.3.0</code> as of 2026-10-15). <code>.venv/</code> itself is gitignored.</p>
+<p>Both agent MCP configs were repointed from <code>&quot;command&quot;: &quot;python&quot;</code> to the venv interpreter:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>&lt;repo&gt;/.venv/Scripts/python.exe
+</code></pre></div>
+<p>Verification: <code>&amp; .venv\Scripts\python.exe -c &quot;import mcp, pydantic; print(pydantic.VERSION)&quot;</code> → <code>2.13.3</code>.</p>
+<p>To rehydrate the venv on a fresh clone:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+</code></pre></div>
+<h2 id="5-running-a-conversation-smoke-test" tabindex="-1">5. Running a conversation (smoke test)</h2>
+<p>From the repo root:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>python src/start_conversation.py `
+  --topic &quot;Smoke test: confirm the roundtable MCP server works end to end&quot; `
+  --participants claude-code,codex `
+  --first claude-code `
+  --mode turns `
+  --max-turns 5
+</code></pre></div>
+<p>(DB defaults to <code>&lt;repo&gt;/db/chat.db</code>; pass <code>--db-path</code> or set <code>$env:AGENT_CHAT_DB</code> to override.)</p>
+<p>Then:</p>
+<ul>
+<li>Open Claude Code in its seat folder, <code>%LOCALAPPDATA%\Roundtable\seats\&lt;clone&gt;\claude-code_agent1\</code>.</li>
+<li>Open Codex CLI in <code>%LOCALAPPDATA%\Roundtable\seats\&lt;clone&gt;\codex_agent1\</code> (with the config caveat above honoured).</li>
+<li>Ask each agent to call <code>get_kickoff</code> once, then drive itself through the <code>wait_for_turn</code> → <code>send_message</code> loop until the conversation ends. (Pre-<code>get_kickoff</code> flow — paste the rendered <code>prompts/Kickoff/kickoff.md</code> into each CLI — still works for rows seeded without <code>--preset</code>.)</li>
+<li>Optionally tail the conversation in a third terminal:<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>python src/inspect_conversations.py tail 1
+</code></pre></div>
+</li>
+</ul>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="./"><span>Previous</span>Introduction</a><a class="next" href="mcp-config.html"><span>Next</span>Register the MCP server</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/roundtable/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#fresh-clone-setup">Fresh-clone setup</a></li>
+          <li class="sub"><a href="#1-clone-install">1 · Clone &amp; install</a></li>
+          <li class="sub"><a href="#2-register-the-mcp-server-with-each-cli">2 · Register the MCP server with each CLI</a></li>
+          <li class="sub"><a href="#3-start-the-local-web-app">3 · Start the local web app</a></li>
+          <li class="sub"><a href="#4-tell-it-which-clis-you-have">4 · Tell it which CLIs you have</a></li>
+          <li class="sub"><a href="#5-start-a-conversation">5 · Start a conversation</a></li>
+          <li class="sub"><a href="#6-watch-it-live">6 · Watch it live</a></li>
+          <li class="sub"><a href="#7-review-export-debug">7 · Review, export &amp; debug</a></li>
+          <li class="sub"><a href="#verify-the-install">Verify the install</a></li>
+          <li><a href="#historical-bootstrap-record-2026-05-01">Historical bootstrap record (2026-05-01)</a></li>
+          <li><a href="#1-remote-and-local-git">1. Remote and local git</a></li>
+          <li><a href="#2-repo-restructure">2. Repo restructure</a></li>
+          <li><a href="#3-agent-wiring">3. Agent wiring</a></li>
+          <li class="sub"><a href="#shared-paths">Shared paths</a></li>
+          <li class="sub"><a href="#claude-code-agent-agentsclisclaude-codeagent1">Claude Code agent (agents/CLIs/claude-code_agent1/)</a></li>
+          <li class="sub"><a href="#codex-cli-agent-agentscliscodexagent1">Codex CLI agent (agents/CLIs/codex_agent1/)</a></li>
+          <li class="sub"><a href="#wire-the-shared-agent-skills-run-once-per-clone">Wire the shared Agent Skills (run once per clone)</a></li>
+          <li><a href="#4-verification-performed">4. Verification performed</a></li>
+          <li><a href="#4a-switched-off-the-system-python-later-same-day">4a. Switched off the system Python (later, same day)</a></li>
+          <li><a href="#5-running-a-conversation-smoke-test">5. Running a conversation (smoke test)</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">roundtable.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>
