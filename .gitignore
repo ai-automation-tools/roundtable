@@ -69,6 +69,8 @@ Thumbs.db
 *.otf
 *.woff
 *.woff2
+# ...except the docs site's two self-hosted fonts (homepage/docs/docs.css loads them).
+!homepage/fonts/*.woff2
 
 # Local Claude Code / MCP state — kept out of the public repo, EXCEPT the
 # shared agent / skill / command definitions, which are tracked so a clone gets
