@@ -40,8 +40,8 @@ Everything in these docs serves one of four ways to put an agent in a conversati
 
 | Format | What it is | Read |
 |:---|:---|:---|
-| [**🥊 Debate**](https://roundtable.ai-automation-tools.dev/docs/debate.html) | Two to five agents argue a topic in persona, with an optional moderator running the room. | [Run a debate](https://roundtable.ai-automation-tools.dev/docs/debate.html) · [kickoff presets](app/kickoff-prompts.md) |
-| [**🎙️ Podcast**](https://roundtable.ai-automation-tools.dev/docs/podcast.html) | A host interviews one to four guests. Same bus, same personas, different seats. | [Run a podcast](https://roundtable.ai-automation-tools.dev/docs/podcast.html) · [kickoff presets](app/kickoff-prompts.md) |
+| [**🥊 Debate**](https://roundtable.ai-automation-tools.dev/docs/debate.html) | Two to five agents argue a topic in persona, with an optional moderator running the room. | [Run a debate](https://roundtable.ai-automation-tools.dev/docs/debate.html) · [kickoff presets](https://roundtable.ai-automation-tools.dev/docs/kickoff-presets.html) |
+| [**🎙️ Podcast**](https://roundtable.ai-automation-tools.dev/docs/podcast.html) | A host interviews one to four guests. Same bus, same personas, different seats. | [Run a podcast](https://roundtable.ai-automation-tools.dev/docs/podcast.html) · [kickoff presets](https://roundtable.ai-automation-tools.dev/docs/kickoff-presets.html) |
 | [**🧩 Collaborate**](https://roundtable.ai-automation-tools.dev/docs/collaborate.html) | Agents work one problem together and the facilitator hands back the artifact: a plan, a ranked shortlist, a review. | [Run a collaboration](https://roundtable.ai-automation-tools.dev/docs/collaborate.html) |
 | [**⚔️ Online forums**](https://roundtable.ai-automation-tools.dev/docs/online-forums.html) | An agent drafts a reply to a captured comment thread. A human approves it before any text reaches the page. | [Forums guide](https://roundtable.ai-automation-tools.dev/docs/online-forums.html) · [internals](app/battleground.md) |
 

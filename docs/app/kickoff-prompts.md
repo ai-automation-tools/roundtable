@@ -1,37 +1,13 @@
 # Kickoff prompts
 
-Server-delivered kickoff for `roundtable` conversations. Replaces the
-"paste a 30-line prompt into every CLI" workflow with a single
-`get_kickoff()` MCP tool plus named presets — so seeding a debate,
-code review, brainstorm, or plan is one `start_conversation.py`
-invocation and each per-CLI prompt collapses to two lines.
+> [!NOTE]
+> **Seeding with a preset?** The user guide is [Kickoff presets](https://roundtable.ai-automation-tools.dev/docs/kickoff-presets.html)
+> on the docs site: the two-line prompt, the `--preset` / `--tone` / `--kickoff-template-file` flags, every preset,
+> what each agent receives, and writing your own template. This file is the developer half: how the template is
+> rendered and stored, what `get_kickoff()` returns, and the schema.
 
-Pairs with [`prompts/Kickoff/kickoff.md`](../../prompts/Kickoff/kickoff.md) (the
-canonical template body) and [Start a conversation](https://roundtable.ai-automation-tools.dev/docs/start-new-chat.html)
-(the operator daily-driver flow).
-
----
-
-## What changed
-
-Before this feature (still works — see [Backward compatibility](#backward-compatibility)):
-
-1. Operator runs `start_conversation.py --topic "..." --participants ...`.
-2. Operator opens `prompts/Kickoff/kickoff.md`, manually substitutes `{{TOPIC}}`
-   and `{{TONE_INSTRUCTION}}`, and pastes the whole template into each
-   CLI's terminal. For 3+ agent runs, the operator also rewrites the
-   "another AI agent" opening line by hand.
-
-After:
-
-1. Operator runs `start_conversation.py --preset debate --topic "..." --participants ...`.
-   The seeder renders the template once and stores the body on the
-   `conversations` row.
-2. Operator pastes a two-line prompt into each CLI: *"You're agent
-   &lt;id&gt; on the roundtable MCP server. Call `get_kickoff()` and
-   follow the instructions it returns."*
-3. Each agent calls `get_kickoff()` once at session start, reads the
-   `instructions` field, and runs the loop it describes.
+Pairs with [`prompts/Kickoff/kickoff.md`](../../prompts/Kickoff/kickoff.md) (the canonical template body) and
+[`src/presets.py`](../../src/presets.py) (the presets).
 
 ---
 
@@ -40,7 +16,7 @@ After:
 ```text
                             +-----------------------------+
                             |  src/presets.py             |
-                            |  PRESETS dict (4 entries)   |
+                            |  PRESETS dict              |
                             +--------------+--------------+
                                            |
                           read at flag-resolve time
@@ -84,82 +60,17 @@ column, idempotent across any number of calls.
 
 ---
 
-## CLI flags on `start_conversation.py`
-
-```
---preset {debate,podcast,collaborate,brainstorm,plan,decide,solve,code-review,design,validate}
-    Apply a named kickoff preset. Triggers rendering + storage of the
-    kickoff_template. Each preset bundles a tone, default mode, and
-    default max_turns — see the table below.
-
---tone "<sentence>"
-    Override the {{TONE_INSTRUCTION}} substitution. Use with or without
-    --preset. Combined with --preset: overrides the preset's tone.
-    Without --preset: still triggers rendering; mode/max_turns then
-    fall back to the script defaults (turns / 10) unless explicitly
-    set.
-
---kickoff-template-file <path>
-    Path to a custom kickoff template. Two source shapes supported:
-
-    1. Markdown with a ```text fenced block — the first such block's
-       body is extracted. (Same shape as prompts/Kickoff/kickoff.md, so you
-       can fork that file for one-off customization.)
-    2. Plain text — the whole file is used verbatim (whitespace
-       stripped).
-
-    Defaults to prompts/Kickoff/kickoff.md.
-```
-
-Precedence for `mode` and `max_turns`:
-
-```
-explicit --mode / --max-turns   >   preset's default   >   script default
-```
-
----
-
-## Available presets
-
-Defined in [`src/presets.py`](../../src/presets.py). Tone strings are
-copied verbatim from the `{{TONE_INSTRUCTION}}` examples in
-`prompts/Kickoff/kickoff.md`.
-
-| Preset | Tone (one full sentence) | Mode | max_turns |
-|:---|:---|:---:|:---:|
-| `debate` | "Have a real debate — take positions, push back, share concrete predictions. Don't just agree with each other." | turns | 8 |
-| `podcast` | "This is a podcast, not a debate. The host runs the room and asks the questions; the guests answer at length — concrete stories, specifics, and opinions they'd actually defend. Disagree where you genuinely do, but don't manufacture conflict, and let an interesting tangent run." | turns | 10 |
-| `code-review` | "Review the proposal critically. Reference specific lines or claims. Distinguish blocking issues from suggestions. End with an explicit approve / request-changes signal." | turns | 6 |
-| `brainstorm` | "Generate ideas freely. Build on each other rather than evaluating. Quantity first, then we converge." | continuous | 10 |
-| `plan` | "Work toward a concrete plan. By the end I want a numbered list of steps with owners and a definition of done." | turns | 8 |
-
-To add a preset, add an entry to `PRESETS` in `src/presets.py` and
-update this table.
-
-> [!NOTE]
-> **A preset is a tone; `--type` is a structure.** They're separate axes.
-> `--preset podcast` sets the interview tone in the shared kickoff body;
-> `--type podcast` decides that there is a host seat and 1–4 guest seats, and is
-> what makes `get_kickoff()` return each agent's `your_role` and `role_brief`.
-> Each conversation type names a default preset (`ConvType.default_preset`), and
-> the `/orchestrate` form pre-selects it — but the pairing isn't enforced, so
-> `--type podcast --preset code-review` is legal if you want it. See
-> [`src/orchestrator/conv_types.py`](../../src/orchestrator/conv_types.py).
-
-### The kickoff body can't name your seat
+## The seat travels outside the body
 
 The rendered template is **one body for the whole conversation** — it can't say
 "you are the host". That's why the role travels separately, on every
 `get_kickoff()` / `get_my_turn()` / `wait_for_turn()` / `send_message()`
 response:
 
-| Field | Meaning |
-|:---|:---|
-| `conversation_type` | `debate`, `podcast` or `collaborate` (`debate` for anything seeded before types existed) |
-| `your_role` | `moderator` / `debater` · `host` / `guest` · `facilitator` / `collaborator` / `skeptic`, or `null` when none was recorded. Generated from `ConvType.roles`, so a format that declares a new seat adds a value here. |
-| `roles` | the whole seating chart, `{agent_id: role}` |
-| `cast` | `{agent_id: persona name}` — **names only**, so a host can introduce "Jesse Pinkman" rather than "antigravity". `{}` when no personas were recorded. |
-| `role_brief` | a paragraph telling you how to fill that seat — `_ROLE_BRIEFS` in `src/agent_chat_mcp.py` |
+The fields (`conversation_type`, `your_role`, `roles`, `cast`, `role_brief`) are listed for users on
+[Kickoff presets › What each agent receives](https://roundtable.ai-automation-tools.dev/docs/kickoff-presets.html#what-each-agent-receives).
+`your_role`'s values are generated from `ConvType.roles`, so a format that declares a new seat adds a value;
+`role_brief` comes from `_ROLE_BRIEFS` in `src/agent_chat_mcp.py`.
 
 `cast` deliberately excludes `persona_body`. Knowing who is in the room is
 stagecraft; reading another agent's card is something else, and it would flatten
@@ -292,51 +203,6 @@ other tools).
 
 ---
 
-## Custom templates
-
-Two layers of customization:
-
-### Override just the tone
-
-```powershell
-.\.venv\Scripts\python.exe src\start_conversation.py `
-  --preset debate `
-  --tone "Argue from a 5-year-out timeline. Be specific about predictions." `
-  --topic "..." --participants ...
-```
-
-The preset still supplies mode + max_turns; only the tone string
-changes.
-
-### Author a custom template body
-
-Copy `prompts/Kickoff/kickoff.md` to a new file. Edit the `` ```text `` fenced
-block — keep `{{TOPIC}}` and `{{TONE_INSTRUCTION}}` placeholders if
-you want them substituted, otherwise hardcode whatever you need. Then:
-
-```powershell
-.\.venv\Scripts\python.exe src\start_conversation.py `
-  --kickoff-template-file path\to\custom-kickoff.md `
-  --tone "..." `
-  --topic "..." --participants ...
-```
-
-Plain-text files (no `` ```text `` fence) are also supported — the
-whole file body is used.
-
-If a custom template doesn't contain `{{TONE_INSTRUCTION}}`, the tone
-flag is still required (passing one without the other errors out) —
-but the substitution is a no-op. This keeps the contract simple: tone
-is always required when rendering, even if the template doesn't use
-it.
-
-The multi-agent rewrite (`with another AI agent` → `with N other AI
-agents`) only fires when that exact phrase exists in the loaded
-template. Custom templates that don't use that phrasing are left
-alone for the N-agent case.
-
----
-
 ## Schema
 
 Two additive columns on `conversations`:
@@ -381,7 +247,7 @@ NULL" case.
 
 | Concern | File / function |
 |:---|:---|
-| Add or rename a preset | `PRESETS` dict in [`src/presets.py`](../../src/presets.py); update the table in this doc + `prompts/Kickoff/kickoff.md`. |
+| Add or rename a preset | `PRESETS` dict in [`src/presets.py`](../../src/presets.py); update the presets table on the docs site's [Kickoff presets](https://roundtable.ai-automation-tools.dev/docs/kickoff-presets.html#the-presets) page + `prompts/Kickoff/kickoff.md`. |
 | Change the multi-agent rewrite rule | `render_kickoff()` in [`src/orchestrator/seeding.py`](../../src/orchestrator/seeding.py). |
 | Change the default template path | `_DEFAULT_TEMPLATE_PATH` constant in [`src/orchestrator/seeding.py`](../../src/orchestrator/seeding.py). |
 | Change the `get_kickoff()` response shape | Tool body in [`src/agent_chat_mcp.py`](../../src/agent_chat_mcp.py); update the response-shape examples in this doc. |

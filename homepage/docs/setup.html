@@ -120,8 +120,17 @@
         </ul>
       </div>
       <div class="nav-group">
-        <p class="nav-label" id="nav-g5">Project</p>
+        <p class="nav-label" id="nav-g5">Reference</p>
         <ul aria-labelledby="nav-g5">
+          <li><a href="settings.html" data-page>Settings</a></li>
+          <li><a href="notifications.html" data-page>Notifications</a></li>
+          <li><a href="delivery.html" data-page>Delivery</a></li>
+          <li><a href="kickoff-presets.html" data-page>Kickoff presets</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g6">Project</p>
+        <ul aria-labelledby="nav-g6">
           <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/README.md" class="ext">How it works<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
@@ -171,7 +180,7 @@ git config core.hooksPath scripts/githooks   # reinstall the venv whenever a pul
 <h3 id="4-tell-it-which-clis-you-have" tabindex="-1">4 · Tell it which CLIs you have</h3>
 <p>Open <strong><code>http://127.0.0.1:8765/settings</code></strong> — the <strong>CLI tools</strong> tab. It probes each supported CLI — launcher binary on <code>PATH</code>, <code>roundtable</code> MCP config valid — and you tick the ones you actually have. That answer is saved to <code>config/available-clis.json</code> (gitignored) and everything downstream (<code>/orchestrate</code>, <code>debate.ps1</code>, the homepage) offers only those.</p>
 <p><strong>One CLI is enough.</strong> If you have exactly one, the tab will plan a debate as <code>claude-code</code> vs <code>claude-code-2</code> and offer to create the extra seat folder for you — same result as running <code>add_agent_seat.py</code> by hand in step 2.</p>
-<p>The other two tabs are optional and can wait: <strong>Notifications</strong> (be told when a run finishes or gets stuck — see <a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/notifications.md">notifications</a>) and <strong>Delivery</strong> (write each finished run out to a folder — see <a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/delivery.md">delivery</a>). Both are off until you set them up.</p>
+<p>The other two tabs are optional and can wait: <strong>Notifications</strong> (be told when a run finishes or gets stuck — see <a href="notifications.html">notifications</a>) and <strong>Delivery</strong> (write each finished run out to a folder — see <a href="delivery.html">delivery</a>). Both are off until you set them up.</p>
 <h3 id="5-start-a-conversation" tabindex="-1">5 · Start a conversation</h3>
 <p>Pick one of the three ways — <a href="auto-debate.html">auto-debate</a>, <a href="start-new-chat.html">manual CLI seed</a>, or the <a href="orchestrate-form.html">web form</a>. A manual smoke test:</p>
 <div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>.\scripts\start.ps1 --topic &quot;Smoke test: confirm roundtable works end to end&quot; --participants claude-code,codex --first claude-code --mode turns --max-turns 5

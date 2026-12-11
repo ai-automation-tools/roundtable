@@ -22,10 +22,7 @@ import html
 from web.api.notifications import DEFAULT_SERVICE, SERVICES
 from web.assets import json_script, stylesheets
 from web.assets import script as js_script
-from web.render.common import _layout
-
-_DOCS = ("https://github.com/ai-automation-tools/roundtable/blob/main/"
-         "docs/app/notifications.md")
+from web.render.common import DOCS_URL, _layout
 
 #: The four delivery events, in the order an operator cares about them, with
 #: the wording they'd use. ``complete`` and ``stalled`` are ticked by default:
@@ -185,7 +182,7 @@ def notifications_body(state: dict) -> str:
     <p class="hint su-foot">Stored in
        <code>{html.escape(str(state.get('config_path') or ''))}</code> (gitignored,
        this machine only) as one sink of the existing
-       <a href="{_DOCS}" target="_blank" rel="noopener noreferrer">delivery system &#8599;</a>
+       <a href="{DOCS_URL}/delivery.html" target="_blank" rel="noopener noreferrer">delivery system &#8599;</a>
        &mdash; which can also write the finished bundle to a folder or run a
        command, both hand-configured in the same file.{others_note}</p>
   </form>
@@ -252,10 +249,10 @@ def _render_notifications_readonly() -> str:
        never leaves that machine.</p>
   </div>
 
-  <p class="orch-ro-foot">The full reference, including the folder and command sinks
-    this page doesn't manage, is in
-    <a href="{_DOCS}" target="_blank" rel="noopener noreferrer">the notifications
-    doc &#8599;</a>.</p>
+  <p class="orch-ro-foot">The full guide is
+    <a href="{DOCS_URL}/notifications.html" target="_blank" rel="noopener noreferrer">Notifications
+    &#8599;</a>; the folder and command sinks this page doesn't manage are in
+    <a href="{DOCS_URL}/delivery.html" target="_blank" rel="noopener noreferrer">Delivery &#8599;</a>.</p>
 </div>
 """
     return _layout(

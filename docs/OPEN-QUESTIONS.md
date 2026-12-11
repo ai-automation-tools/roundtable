@@ -6,12 +6,13 @@ Decisions the scheduled roadmap runs can't make on their own. Fill in an
 
 ## Open
 
+## Answered
+
 ### Should the user-facing pages under `docs/app/` move to the docs site too?
 - Asked: 2026-12-08 by agent-chat-roadmap
 - Context: The docs-site move (2026-12-08) took `docs/guides/`, `docs/setup/`, `docs/cli-mcp-config/` and `docs/mcp-server.md` to `homepage/docs/` and kept `docs/app/` in the repo, because `docs/README.md` files it under "Change the code" and `AGENTS.md` and the maintainer docs cite it as the rationale for the invariants. But the org playbook counts features, settings and troubleshooting as user docs, and some `docs/app/` pages are mostly that: `settings.md`, `notifications.md`, `running-the-local-app.md` (start/stop/health/backup tasks), `delivery.md` (setting up `config/delivery.json`) and `kickoff-prompts.md` (presets). Options: (1) leave `docs/app/` as developer docs, as now; (2) move those five as docs-site pages (a sixth sidebar group, *Reference*), leaving `how-it-works`, `web-ui`, `personas`, `battleground`, `cli-setup` and the `export-format` contract in the repo; (3) move all of `docs/app/`. Recommendation: (2). It puts what an operator configures on the site and leaves the internals and the frozen contract beside the code.
 - Answer: Partly (Mike, 2026-12-08). The line is setup vs. use: docs that get someone from a clone to a running app (installing, configuring the install, running and restarting it) may stay in the repo; docs about using the app once it runs go on the docs site. So move the user-facing parts of `settings.md`, `notifications.md`, `delivery.md` and `kickoff-prompts.md` to `homepage/docs/` (developer-only reference in them stays in `docs/app/`, one copy of each fact), keep `running-the-local-app.md` in the repo, and repoint every link, in-app ones included. The docs-site playbook's *Setup docs* row says the same.
-
-## Answered
+- Applied: 2026-12-10 by agent-chat-roadmap — four pages in a new *Reference* group on the docs site (`homepage/docs/settings.html`, `notifications.html`, `delivery.html`, `kickoff-presets.html`); the four `docs/app/` files keep only the developer half and open with a link to their page; `running-the-local-app.md` untouched; every user-facing link repointed, in-app ones included.
 
 ### `debate.ps1 -Format collaborate`: a task library, or a required `-Topic`? And cast personas or not?
 - Asked: 2026-10-29 by agent-chat-roadmap

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Delivery · Roundtable docs</title>
+  <meta name="description" content="Push a finished conversation out on its own: unpacked into a folder, posted to a webhook, or handed to a command." />
+  <link rel="canonical" href="https://roundtable.ai-automation-tools.dev/docs/delivery.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="Delivery · Roundtable docs" />
+  <meta property="og:description" content="Push a finished conversation out on its own: unpacked into a folder, posted to a webhook, or handed to a command." />
+  <meta property="og:url" content="https://roundtable.ai-automation-tools.dev/docs/delivery.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('agent-chat.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local MCP conversation bus for CLI agents. Apache 2.0.</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/roundtable" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Roundtable homepage">
+    <img src="../favicon.svg" alt="" width="24" height="24" />
+    Roundtable
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="setup.html" data-page>Setup</a></li>
+          <li><a href="mcp-config.html" data-page>Register the MCP server</a></li>
+          <li><a href="mcp-server.html" data-page>MCP server</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">CLI setup</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="cli-claude-code.html" data-page>Claude Code</a></li>
+          <li><a href="cli-codex.html" data-page>Codex</a></li>
+          <li><a href="cli-antigravity.html" data-page>Antigravity</a></li>
+          <li><a href="cli-opencode.html" data-page>OpenCode</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Conversation formats</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="debate.html" data-page>Run a debate</a></li>
+          <li><a href="podcast.html" data-page>Run a podcast</a></li>
+          <li><a href="collaborate.html" data-page>Run a collaboration</a></li>
+          <li><a href="online-forums.html" data-page>Online forums</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Launchers</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="start-new-chat.html" data-page>Start a conversation</a></li>
+          <li><a href="auto-debate.html" data-page>Auto-debate</a></li>
+          <li><a href="orchestrate-form.html" data-page>The orchestrate form</a></li>
+          <li><a href="battleground.html" data-page>AgentBattleground</a></li>
+          <li><a href="example-conversation-startup.html" data-page>Worked example</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Make it yours</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="add-a-persona.html" data-page>Add a persona</a></li>
+          <li><a href="add-a-cli.html" data-page>Add a CLI tool</a></li>
+          <li><a href="remote-access.html" data-page>Reach it from your phone</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g5">Reference</p>
+        <ul aria-labelledby="nav-g5">
+          <li><a href="settings.html" data-page>Settings</a></li>
+          <li><a href="notifications.html" data-page>Notifications</a></li>
+          <li><a href="delivery.html" data-page aria-current="page">Delivery</a></li>
+          <li><a href="kickoff-presets.html" data-page>Kickoff presets</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g6">Project</p>
+        <ul aria-labelledby="nav-g6">
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/README.md" class="ext">How it works<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/README.md" class="ext">Repo docs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Reference</p>
+    <h1>Delivery</h1>
+    <p class="lede">Push a finished conversation out on its own: unpacked into a folder, posted to a webhook, or handed to a command.</p>
+    <div class="prose">
+<div class="callout callout-tip" role="note"><p><strong>Tip.</strong> <strong>Just want a notification on your phone?</strong> See <a href="notifications.html">Notifications</a>. <strong>Settings → Notifications</strong> writes one webhook sink of this system for you, and <strong>Settings → Delivery</strong> writes the folder and command sinks. You only edit the file by hand for a second sink of a kind, or a key no form exposes.</p>
+</div>
+<h2 id="the-idea" tabindex="-1">The idea</h2>
+<p>Everything else that reads a finished conversation is a <strong>pull</strong>: open <code>/conversations/42</code>, click Export, run <code>inspect_conversations show</code>. Delivery is the <strong>push</strong>: when a conversation ends, or posts its deliverable, the export bundle is written somewhere you didn&#39;t have to go looking.</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>conversation ends
+        │
+        ├─ folder   → deliveries/&lt;slug&gt;-&lt;cid&gt;/   (the .zip, unzipped)
+        ├─ webhook  → POST {json}                 (n8n · Home Assistant · Slack · Discord)
+        └─ command  → your argv, against that folder</code></pre></div>
+<p><strong>Nothing is on until you turn it on.</strong> A fresh clone has no <code>config/delivery.json</code>, and with no config nothing runs.</p>
+<h2 id="turn-it-on" tabindex="-1">Turn it on</h2>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code># Write a starter config (every sink present, everything disabled)
+.\.venv\Scripts\python.exe src\inspect_conversations.py deliver --init
+
+# ...then set &quot;enabled&quot;: true in config\delivery.json
+
+# Check what&#x27;s configured
+.\.venv\Scripts\python.exe src\inspect_conversations.py deliver --show
+
+# Deliver a past conversation by hand (re-runnable, overwrites in place)
+.\.venv\Scripts\python.exe src\inspect_conversations.py deliver 42
+.\.venv\Scripts\python.exe src\inspect_conversations.py deliver 42 --event result</code></pre></div>
+<p>Deliver by hand for a conversation that finished <em>before</em> you switched delivery on, or to re-deliver after editing a sink. <code>config/</code> is gitignored, so turning delivery on never shows up in a diff and never follows a clone to another machine.</p>
+<h2 id="the-config-file" tabindex="-1">The config file</h2>
+<div class="code"><div class="code-bar"><span>jsonc</span><button type="button" class="copy" aria-label="Copy jsonc code">Copy</button></div><pre tabindex="0"><code>{
+  &quot;enabled&quot;: false,              // master switch: false means nothing runs
+  &quot;events&quot;: [&quot;complete&quot;],        // default trigger list for every sink
+  &quot;sinks&quot;: [
+    {
+      &quot;type&quot;: &quot;folder&quot;,
+      &quot;enabled&quot;: true,
+      &quot;path&quot;: &quot;deliveries&quot;,      // relative paths resolve against the repo root
+      &quot;include_result&quot;: false,
+      &quot;scope&quot;: &quot;opt-in&quot;          // only runs launched with &quot;Deliver a copy&quot; ticked
+    },
+    {
+      &quot;type&quot;: &quot;webhook&quot;,
+      &quot;enabled&quot;: false,
+      &quot;url&quot;: &quot;http://127.0.0.1:5678/webhook/agent-chat&quot;,
+      &quot;headers&quot;: {},
+      &quot;timeout&quot;: 5,
+      &quot;include_transcript&quot;: false,
+      &quot;events&quot;: [&quot;complete&quot;, &quot;stalled&quot;]
+      // add &quot;text_key&quot;: &quot;text&quot; for Slack, &quot;content&quot; for Discord
+    },
+    {
+      &quot;type&quot;: &quot;webhook&quot;,         // ntfy: the shape the Notifications tab writes
+      &quot;enabled&quot;: false,
+      &quot;url&quot;: &quot;https://ntfy.sh/CHANGE-ME-to-your-topic&quot;,
+      &quot;body&quot;: &quot;text&quot;,
+      &quot;template&quot;: &quot;{topic}\n{status} — {participants_text}\n{url}&quot;,
+      &quot;headers&quot;: { &quot;X-Title&quot;: &quot;Roundtable: {event}&quot;, &quot;X-Tags&quot;: &quot;robot&quot; },
+      &quot;events&quot;: [&quot;complete&quot;, &quot;stalled&quot;],
+      &quot;timeout&quot;: 8
+    },
+    {
+      &quot;type&quot;: &quot;command&quot;,
+      &quot;enabled&quot;: false,
+      &quot;argv&quot;: [&quot;pwsh&quot;, &quot;-NoProfile&quot;, &quot;-File&quot;, &quot;scripts/my-hook.ps1&quot;, &quot;{dir}&quot;],
+      &quot;timeout&quot;: 120
+    }
+  ]
+}</code></pre></div>
+<p>Any sink may carry its own <code>&quot;events&quot;</code> list, which overrides the top-level one. That&#39;s how the folder is rewritten on every draft while the webhook fires once:</p>
+<div class="code"><div class="code-bar"><span>jsonc</span><button type="button" class="copy" aria-label="Copy jsonc code">Copy</button></div><pre tabindex="0"><code>{ &quot;type&quot;: &quot;folder&quot;,  &quot;enabled&quot;: true, &quot;events&quot;: [&quot;result&quot;, &quot;complete&quot;] },
+{ &quot;type&quot;: &quot;webhook&quot;, &quot;enabled&quot;: true, &quot;events&quot;: [&quot;complete&quot;], &quot;url&quot;: &quot;…&quot; }</code></pre></div>
+<h2 id="which-conversations" tabindex="-1">Which conversations: scope and the checkbox</h2>
+<p>Every sink takes a <code>&quot;scope&quot;</code>:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left"><code>scope</code></th>
+<th align="left">Delivers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>&quot;all&quot;</code> (default when absent)</td>
+<td align="left">Every conversation that ends.</td>
+</tr>
+<tr>
+<td align="left"><code>&quot;opt-in&quot;</code></td>
+<td align="left">Only conversations launched with <strong>Deliver a copy</strong> ticked.</td>
+</tr>
+</tbody></table></div>
+<p>The <a href="orchestrate-form.html">orchestrate form</a>&#39;s Launch section shows that checkbox in one of three states:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Config</th>
+<th align="left">The control</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Delivery off</td>
+<td align="left"><strong>No checkbox</strong>, just a hint pointing at <code>deliver --init</code>.</td>
+</tr>
+<tr>
+<td align="left">A sink scoped <code>all</code></td>
+<td align="left"><strong>Ticked and disabled</strong>, labelled <code>scope: all</code>: every conversation is delivered whatever you click.</td>
+</tr>
+<tr>
+<td align="left">A sink scoped <code>opt-in</code></td>
+<td align="left"><strong>A live checkbox</strong>, unchecked.</td>
+</tr>
+</tbody></table></div>
+<p>The starter config scopes its folder sink <code>opt-in</code>, so you get the live checkbox. Ticking it records the conversation in <code>config/delivery-optin.json</code> on this machine. It is not stored with the conversation, so it never reaches the hosted demo. To deliver a past conversation, run <code>inspect_conversations deliver &lt;id&gt;</code>: it ignores <code>scope</code>, because asking for it is the opt-in.</p>
+<h2 id="the-events" tabindex="-1">The events</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Event</th>
+<th align="left">Fires</th>
+<th align="left">How often</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>complete</code></td>
+<td align="left">The conversation ends: cap reached, <code>signal=&#39;done&#39;</code>, <code>signal=&#39;blocked&#39;</code>, or an operator stop.</td>
+<td align="left">Once.</td>
+</tr>
+<tr>
+<td align="left"><code>result</code></td>
+<td align="left">A message lands with <code>signal=&#39;result&#39;</code>: the deliverable a collaboration was convened to produce.</td>
+<td align="left"><strong>Once per revision.</strong></td>
+</tr>
+<tr>
+<td align="left"><code>stalled</code></td>
+<td align="left">A run goes quiet for longer than its own rhythm allows. The only event that fires while a conversation is still active.</td>
+<td align="left">Once per stall, see below.</td>
+</tr>
+<tr>
+<td align="left"><code>started</code></td>
+<td align="left">A run is seeded. Its bundle is empty, so give it only to a notification sink.</td>
+<td align="left">Once.</td>
+</tr>
+</tbody></table></div>
+<p>A lead that drafts then revises posts a <code>result</code> each time; one facilitator posted six in a single conversation. That&#39;s why the default <code>events</code> list is <code>complete</code> alone, and why the folder sink overwrites: subscribe to <code>result</code> and the folder always holds the newest draft, while every earlier one is still in <code>transcript.md</code>.</p>
+<h2 id="stall-alerts" tabindex="-1">Stall alerts</h2>
+<p>The <em>quiet for N</em> badge on a conversation page only helps while someone is looking at it. The stall watchdog reaches you wherever you are: point a webhook (n8n, Slack, Home Assistant, or the <a href="notifications.html">Notifications</a> tab) at the <code>stalled</code> event.</p>
+<div class="code"><div class="code-bar"><span>jsonc</span><button type="button" class="copy" aria-label="Copy jsonc code">Copy</button></div><pre tabindex="0"><code>{ &quot;type&quot;: &quot;webhook&quot;, &quot;enabled&quot;: true, &quot;events&quot;: [&quot;complete&quot;, &quot;stalled&quot;],
+  &quot;url&quot;: &quot;http://127.0.0.1:5678/webhook/agent-chat&quot;, &quot;text_key&quot;: &quot;text&quot; }</code></pre></div>
+<div class="code"><div class="code-bar"><span>json</span><button type="button" class="copy" aria-label="Copy json code">Copy</button></div><pre tabindex="0"><code>{
+  &quot;event&quot;: &quot;stalled&quot;,
+  &quot;conversation_id&quot;: 61,
+  &quot;status&quot;: &quot;active&quot;,
+  &quot;current_turn&quot;: &quot;claude-code&quot;,
+  &quot;quiet_seconds&quot;: 1500,
+  &quot;bar_seconds&quot;: 600,
+  &quot;last_sender&quot;: &quot;claude-code&quot;,
+  &quot;text&quot;: &quot;[stalled] Conversation #61: … — quiet 25 min, waiting on &#x27;claude-code&#x27;&quot;
+}</code></pre></div>
+<p><code>current_turn</code> is the useful field: it names <strong>whose CLI window to go look at</strong>, which is almost always where the answer is.</p>
+<h3 id="arming-it" tabindex="-1">Arming it</h3>
+<p>The watchdog runs as soon as the health-check task does, but it only <strong>reaches</strong> you once a sink asks for the event:</p>
+<ol>
+<li>Set the webhook sink&#39;s <code>&quot;enabled&quot;: true</code> and give it your real URL.</li>
+<li>Check that sink&#39;s <code>&quot;events&quot;</code> lists <code>&quot;stalled&quot;</code>. The starter config&#39;s webhooks do; a sink you wrote yourself may not, and a sink with no <code>events</code> key inherits the top-level list, which is <code>[&quot;complete&quot;]</code> by default and never fires on a stall.</li>
+</ol>
+<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>.\.venv\Scripts\python.exe src\inspect_conversations.py deliver --show   # what is configured
+.\.venv\Scripts\python.exe src\inspect_conversations.py watch           # what it would send
+.\.venv\Scripts\python.exe src\inspect_conversations.py watch --quiet   # report only, send nothing</code></pre></div>
+<p><code>watch</code> prints <strong><code>NO SINK ARMED for &#39;stalled&#39;</code></strong> against any stalled run when nothing is listening. A stall that reached nowhere isn&#39;t remembered, so arming a sink later still catches a run that is already stuck, and a sink that failed is retried on the next check.</p>
+<h3 id="what-counts-as-stalled" tabindex="-1">What counts as stalled</h3>
+<p><code>max(10 minutes, 3 × this conversation&#39;s median gap between messages)</code>. A fixed number is wrong both ways: a facilitator once spent 16.8 minutes writing a deliverable in a room whose other turns took under 1.5. The 10-minute floor stops a fast room paging you over one slow turn. A conversation with no messages at all is not a stall: it&#39;s a launch failure the orchestrator already reports.</p>
+<h3 id="it-notifies-once" tabindex="-1">It notifies once</h3>
+<p>A run that stays stuck notifies once however long it sits. A new message re-arms it, so a run that stalls, recovers and stalls again notifies twice.</p>
+<h3 id="it-never-touches-an-agent" tabindex="-1">It never touches an agent</h3>
+<p>No restart, no stop, no message. A stalled run usually needs you to click something in a CLI window, and a watchdog that ended the conversation would destroy the run it was meant to rescue.</p>
+<h3 id="running-the-check" tabindex="-1">Running the check</h3>
+<p>The exit code of <code>watch</code> is the number of stalled conversations. It also runs inside the hourly health-check task (<code>\AI-Automation-Tools-Org-LocalApps\Roundtable\Healthcheck-Roundtable-App</code>; see <a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/running-the-local-app.md">running the local app</a>), which reports a quiet conversation without counting it as an app problem. <code>-Repair:$false</code> makes that check report without firing a webhook.</p>
+<h2 id="the-folder-sink" tabindex="-1">The folder sink</h2>
+<p>Writes <code>deliveries/&lt;topic-slug&gt;-&lt;cid&gt;/</code>:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>deliveries/should-ai-agents-debate-48/
+├── topic.md
+├── personas/
+│   ├── claude-code-gordon-ramsay.md
+│   └── codex-carl-sagan.md
+└── transcript.md</code></pre></div>
+<p>That is exactly the <em>Export .zip</em> download, unpacked, byte for byte. The folder name carries the conversation id (the zip&#39;s doesn&#39;t) because <code>deliveries/</code> accumulates and two conversations on one subject would otherwise overwrite each other.</p>
+<p><code>include_result</code> adds a fourth file, <code>result.md</code>, holding the latest <code>signal=&#39;result&#39;</code> body on its own. It&#39;s off by default because it isn&#39;t in the zip; turn it on for collaborations, where fishing the deliverable out of a long transcript is the whole chore.</p>
+<h2 id="the-webhook-sink" tabindex="-1">The webhook sink</h2>
+<p>One HTTP POST:</p>
+<div class="code"><div class="code-bar"><span>json</span><button type="button" class="copy" aria-label="Copy json code">Copy</button></div><pre tabindex="0"><code>{
+  &quot;event&quot;: &quot;complete&quot;,
+  &quot;conversation_id&quot;: 48,
+  &quot;topic&quot;: &quot;Should AI agents debate?&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;end_reason&quot;: &quot;agent signaled done&quot;,
+  &quot;conv_type&quot;: &quot;collaborate&quot;,
+  &quot;preset&quot;: &quot;plan&quot;,
+  &quot;participants&quot;: [&quot;claude-code&quot;, &quot;codex&quot;],
+  &quot;message_count&quot;: 14,
+  &quot;result&quot;: &quot;# The plan\n\n…&quot;,
+  &quot;url&quot;: &quot;http://127.0.0.1:8765/conversations/48&quot;,
+  &quot;delivered_dir&quot;: &quot;&lt;repo&gt;\\deliveries\\should-ai-agents-debate-48&quot;
+}</code></pre></div>
+<p><code>transcript</code> is added only with <code>include_transcript</code>. It runs to tens of thousands of characters and most endpoints, Slack among them, reject a payload that size, so it&#39;s meant for your own automation.</p>
+<p>For Slack set <code>&quot;text_key&quot;: &quot;text&quot;</code>, for Discord <code>&quot;content&quot;</code>: a one-line summary lands under that key alongside everything else. For anything richer, point the webhook at n8n and format there. <code>headers</code> is merged over <code>Content-Type: application/json</code>; that&#39;s where a bearer token or an n8n auth header goes.</p>
+<h2 id="the-command-sink" tabindex="-1">The command sink</h2>
+<p>Runs an argv against the folder the folder sink just wrote. <code>{dir}</code>, <code>{cid}</code> and <code>{event}</code> are substituted into each token, and the working directory is the repo root. The topic never reaches the command line: read <code>ROUNDTABLE_TOPIC</code> (and <code>ROUNDTABLE_CID</code>, <code>ROUNDTABLE_STATUS</code>, <code>ROUNDTABLE_EVENT</code>, <code>ROUNDTABLE_DIR</code>) from the environment. An argv still containing <code>{topic}</code> is refused.</p>
+<div class="code"><div class="code-bar"><span>jsonc</span><button type="button" class="copy" aria-label="Copy jsonc code">Copy</button></div><pre tabindex="0"><code>{ &quot;type&quot;: &quot;command&quot;, &quot;enabled&quot;: true,
+  &quot;argv&quot;: [&quot;pwsh&quot;, &quot;-NoProfile&quot;, &quot;-File&quot;, &quot;scripts/copy-to-vault.ps1&quot;, &quot;{dir}&quot;] }</code></pre></div>
+<p><strong>A shell evaluating a string is refused</strong> (<code>pwsh</code>/<code>powershell</code>/<code>cmd</code>/<code>bash</code>/<code>sh</code> with <code>-Command</code>, <code>-c</code>, <code>/c</code>, <code>-EncodedCommand</code>): call a script file instead. If you really want one, add <code>&quot;allow_shell&quot;: true</code> to the sink by hand; the Settings form never sets it and keeps it when it&#39;s there.</p>
+<p>The command sink <strong>needs the folder sink enabled for the same event</strong>: it acts on files, so with nothing on disk it reports that rather than guessing. It runs whatever the config says, which is the point: <code>config/delivery.json</code> is local, gitignored and written by you, exactly as trusted as a shell alias.</p>
+<h2 id="when-a-sink-fails" tabindex="-1">When a sink fails</h2>
+<p>A failure never reaches a conversation. No config, malformed JSON, a dead webhook, a command exiting 1: each is caught and logged to <code>logs/delivery.log</code>, and one bad sink doesn&#39;t stop the sinks after it.</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>2026-08-26T14:02:11+00:00 #48 complete folder: 3 files -&gt; &lt;repo&gt;\deliveries\…-48
+2026-08-26T14:02:11+00:00 #48 complete webhook: ERROR URLError: &lt;urlopen error …&gt;</code></pre></div>
+<h2 id="ideas-that-need-no-new-code" tabindex="-1">Ideas that need no new code</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Want</th>
+<th align="left">Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Notes vault / Dropbox / OneDrive</td>
+<td align="left"><code>folder</code> with <code>&quot;path&quot;</code> set there.</td>
+</tr>
+<tr>
+<td align="left">Auto-commit to a git repo</td>
+<td align="left"><code>command</code> running <code>git add</code> and <code>git commit</code>.</td>
+</tr>
+<tr>
+<td align="left">A public gist per conversation</td>
+<td align="left"><code>command</code> running <code>gh gist create {dir}/transcript.md</code>.</td>
+</tr>
+<tr>
+<td align="left">Slack / Discord</td>
+<td align="left"><code>webhook</code> with <code>text_key</code>.</td>
+</tr>
+<tr>
+<td align="left">Anything conditional</td>
+<td align="left"><code>webhook</code> → n8n, and branch there.</td>
+</tr>
+</tbody></table></div>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> <strong>None of this runs on the hosted demo.</strong> It runs the web UI only: no <code>config/delivery.json</code>, no <code>deliveries/</code> folder, no scheduled task. Delivery belongs to the machine the agents run on.</p>
+</div>
+<h2 id="related" tabindex="-1">Related</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Page</th>
+<th align="left">Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="notifications.html">Notifications</a></td>
+<td align="left">The form that writes a webhook sink for ntfy, Gotify, Discord or Slack.</td>
+</tr>
+<tr>
+<td align="left"><a href="settings.html">Settings</a></td>
+<td align="left">The page the Notifications and Delivery tabs live on.</td>
+</tr>
+<tr>
+<td align="left"><a href="collaborate.html#the-deliverable">Run a collaboration › The deliverable</a></td>
+<td align="left">Where <code>signal=&#39;result&#39;</code> comes from.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/export-format.md">Export format</a></td>
+<td align="left">The bundle the folder sink writes, and who parses it.</td>
+</tr>
+</tbody></table></div>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="notifications.html"><span>Previous</span>Notifications</a><a class="next" href="kickoff-presets.html"><span>Next</span>Kickoff presets</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/roundtable/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#the-idea">The idea</a></li>
+          <li><a href="#turn-it-on">Turn it on</a></li>
+          <li><a href="#the-config-file">The config file</a></li>
+          <li><a href="#which-conversations">Which conversations: scope and the checkbox</a></li>
+          <li><a href="#the-events">The events</a></li>
+          <li><a href="#stall-alerts">Stall alerts</a></li>
+          <li><a href="#the-folder-sink">The folder sink</a></li>
+          <li><a href="#the-webhook-sink">The webhook sink</a></li>
+          <li><a href="#the-command-sink">The command sink</a></li>
+          <li><a href="#when-a-sink-fails">When a sink fails</a></li>
+          <li><a href="#ideas-that-need-no-new-code">Ideas that need no new code</a></li>
+          <li><a href="#related">Related</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">roundtable.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>
