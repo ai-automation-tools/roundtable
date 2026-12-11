@@ -22,9 +22,7 @@ import html
 
 from web.assets import script as js_script
 from web.assets import stylesheets
-from web.render.common import _layout
-
-_DOCS = "https://github.com/ai-automation-tools/roundtable/blob/main/docs/app"
+from web.render.common import DOCS_URL, _layout
 
 #: (slug, label, one-line description). Order is the tab order, and the first
 #: is the default — CLI tools first because it is the one a fresh clone has to
@@ -202,7 +200,7 @@ def _delivery_body(state: dict) -> str:
        this machine only). Failures are logged to
        <code>{html.escape(str(state.get('log_path') or ''))}</code> and never
        reach a conversation &mdash; a sink costs an artifact, never a turn. Full
-       reference: <a href="{_DOCS}/delivery.md" target="_blank"
+       guide: <a href="{DOCS_URL}/delivery.html" target="_blank"
        rel="noopener noreferrer">delivery &#8599;</a>.{extras_note}</p>
   </form>
 </div>
@@ -247,22 +245,22 @@ def _render_settings_readonly(tab: str) -> str:
             "<code>roundtable</code> MCP entry pass preflight &mdash; plus a button to "
             "create the extra seat folders a small CLI set needs. This hosted site has "
             "no <code>PATH</code> worth probing.</p>",
-            "cli-setup.md"),
+            ("add-a-cli.html#1-declare-which-clis-you-have", "Add a CLI tool")),
         "notifications": (
             "Being told when something happens",
             "<p>Point ntfy, Gotify, Discord, Slack or any webhook at four events: a run "
             "<strong>finishes</strong>, <strong>goes quiet</strong>, <strong>starts</strong>, "
             "or <strong>posts a deliverable</strong>. Those fire in whichever process is "
             "driving your CLI windows, which is never this one.</p>",
-            "notifications.md"),
+            ("notifications.html", "Notifications")),
         "delivery": (
             "Writing finished conversations out",
             "<p>Unpack the export bundle into a folder as each run ends, and optionally run "
             "a command against it. The mirror has no filesystem you'd want either written "
             "to, and nothing here ends a conversation.</p>",
-            "delivery.md"),
+            ("delivery.html", "Delivery")),
     }
-    title, detail, doc = blurbs.get(tab, blurbs["clis"])
+    title, detail, (doc, doc_label) = blurbs.get(tab, blurbs["clis"])
     body = f"""
 <div class="orch-shell">
   <header class="orch-head">
@@ -284,8 +282,8 @@ def _render_settings_readonly(tab: str) -> str:
     <p>Nothing you set there leaves that machine, and nothing is committed.</p>
   </div>
 
-  <p class="orch-ro-foot">Full reference:
-    <a href="{_DOCS}/{doc}" target="_blank" rel="noopener noreferrer">{html.escape(doc)} &#8599;</a>.</p>
+  <p class="orch-ro-foot">Full guide:
+    <a href="{DOCS_URL}/{doc}" target="_blank" rel="noopener noreferrer">{html.escape(doc_label)} &#8599;</a>.</p>
 </div>
 """
     return _layout(

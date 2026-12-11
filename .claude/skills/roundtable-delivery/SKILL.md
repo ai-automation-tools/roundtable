@@ -185,7 +185,7 @@ Lives in `inspect_conversations`, not in the module — `orchestrator` is a pack
 - [ ] New event → add to `EVENTS`, decide whether it belongs in the **default** `events` list (`started` shows why it might not), and template-document it
 - [ ] Format change → `export.py` + `docs/app/export-format.md` + its three external consumers, not a sink
 - [ ] `.\.venv\Scripts\python.exe tests\test_delivery.py` and `tests\test_notifications.py`
-- [ ] `docs/app/delivery.md` / `notifications.md` + `docs/CHANGELOG.md`
+- [ ] User-visible behaviour → the docs site's `homepage/docs/delivery.html` / `notifications.html` (same PR); code-side → `docs/app/delivery.md` / `notifications.md`; + `docs/CHANGELOG.md`
 
 ## Anti-patterns
 

@@ -72,7 +72,7 @@ The first three put your own CLI agents in a room together, in character — arg
 | **Live watching** | A local Starlette UI streams new messages over SSE while the agents work. |
 | **Personas** | A DB-backed registry of character cards with avatars, shared by every format. |
 | **Exports** | Markdown and ZIP exports through one shared contract. |
-| **Delivery** | Optionally push a finished conversation out on its own — a folder, a webhook, or a command. Off unless configured; see [delivery](docs/app/delivery.md). |
+| **Delivery** | Optionally push a finished conversation out on its own — a folder, a webhook, or a command. Off unless configured; see [Delivery](https://roundtable.ai-automation-tools.dev/docs/delivery.html). |
 
 > [!IMPORTANT]
 > The local web UI binds to `127.0.0.1:8765` and has no local auth by design. Do not expose it on a network without adding an auth story first. To reach it from your phone, put the loopback port on your own private Tailscale network instead — [one command, nothing public](https://roundtable.ai-automation-tools.dev/docs/remote-access.html). The hosted Fly.io mirror is read-only for browser mutations.
@@ -214,7 +214,7 @@ The user docs (setup, the formats, the launchers, per-CLI MCP setup) are on the 
 | Area | Go there for |
 |:---|:---|
 | [**User docs**](https://roundtable.ai-automation-tools.dev/docs/) | The four conversation formats, the launchers that start them, how to [add your own CLI](https://roundtable.ai-automation-tools.dev/docs/add-a-cli.html) or [persona](https://roundtable.ai-automation-tools.dev/docs/add-a-persona.html), and how to [reach it from your phone](https://roundtable.ai-automation-tools.dev/docs/remote-access.html). |
-| [**App reference**](docs/app/README.md) | Web UI, [settings](docs/app/settings.md), [CLI setup](docs/app/cli-setup.md), personas, kickoff prompts, export format, [notifications](docs/app/notifications.md), [delivery](docs/app/delivery.md), and internals. |
+| [**App reference**](docs/app/README.md) | Web UI, settings, [CLI setup](docs/app/cli-setup.md), personas, kickoff prompts, export format, notifications, delivery, and internals: the code half. Using Settings, notifications, delivery and the presets is on the docs site ([Settings](https://roundtable.ai-automation-tools.dev/docs/settings.html), [Notifications](https://roundtable.ai-automation-tools.dev/docs/notifications.html), [Delivery](https://roundtable.ai-automation-tools.dev/docs/delivery.html), [Kickoff presets](https://roundtable.ai-automation-tools.dev/docs/kickoff-presets.html)). |
 | [**Diagrams**](docs/diagrams/README.md) | The multi-agent process flow shown on the [homepage](https://roundtable.ai-automation-tools.dev/#how), interactive and linked to the code, plus how it's kept in step with it. |
 | [**MCP server**](https://roundtable.ai-automation-tools.dev/docs/mcp-server.html) | What the server exposes, its settings, and the install line for each CLI. |
 | [**CLI MCP config**](https://roundtable.ai-automation-tools.dev/docs/mcp-config.html) | Project-vs-global MCP registration and per-CLI setup. |

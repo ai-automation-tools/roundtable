@@ -118,6 +118,25 @@ def test_no_link_to_a_moved_guide():
     assert not stale, stale[:5]
 
 
+def test_reference_pages_link_the_site_not_docs_app():
+    """Settings, notifications, delivery and the kickoff presets moved to the
+    docs site on 2026-12-10 (open question answered 2026-12-08); docs/app/ kept
+    only the developer half. A user-facing link still sending people to the
+    repo copy lands them on the code notes, not the guide."""
+    import subprocess
+    pages = r"docs/app/(settings|notifications|delivery|kickoff-prompts)\.md"
+    hits = []
+    for pattern, paths in ((r"blob/main/" + pages, ["."]),
+                           (pages, ["homepage", "src/web", "skills"])):
+        hits += subprocess.run(["git", "grep", "--untracked", "-n", "-E", pattern, "--", *paths,
+                                ":!docs/changelog", ":!docs/roadmap", ":!docs/CHANGELOG.md"],
+                               cwd=SITE.parent, capture_output=True, text=True,
+                               encoding="utf-8").stdout.splitlines()
+    assert not hits, hits[:5]
+    for name in ("settings", "notifications", "delivery", "kickoff-presets"):
+        assert (SITE / "docs" / f"{name}.html").is_file(), name
+
+
 def test_every_suite_is_in_the_tests_readme():
     readme = (SITE.parent / "tests" / "README.md").read_text(encoding="utf-8")
     missing = [f.name for f in (SITE.parent / "tests").glob("test_*.py")

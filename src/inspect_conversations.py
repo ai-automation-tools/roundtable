@@ -25,7 +25,8 @@ Examples:
     # Report conversations that have gone quiet (the scheduler runs this)
     python src/inspect_conversations.py watch
 
-    # Re-run delivery for a conversation (see docs/app/delivery.md)
+    # Re-run delivery for a conversation
+    # (see https://roundtable.ai-automation-tools.dev/docs/delivery.html)
     python src/inspect_conversations.py deliver 1
     python src/inspect_conversations.py deliver --show
 """
@@ -295,7 +296,8 @@ def cmd_watch(db_path: str, notify: bool = True) -> int:
         elif s.get("delivered") == []:
             # Reached nothing, so nothing was recorded either — arming a sink
             # later will still catch this run.
-            mark = "NO SINK ARMED for 'stalled' — see docs/app/delivery.md"
+            mark = ("NO SINK ARMED for 'stalled' — see "
+                    "https://roundtable.ai-automation-tools.dev/docs/delivery.html#arming-it")
         else:
             mark = "already reported"
         print(f"  {watchdog.describe(s)}  [{mark}]")

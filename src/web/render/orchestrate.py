@@ -346,7 +346,8 @@ def _delivery_toggle_html() -> str:
             '<p class="hint" id="orch-deliver-off">Local delivery is off — finished '
             'conversations stay in the database. Turn it on with '
             '<code>inspect_conversations deliver --init</code> '
-            '(see <code>docs/app/delivery.md</code>).</p>'
+            f'(see <a href="{DOCS_URL}/delivery.html#turn-it-on" target="_blank" '
+            'rel="noopener noreferrer">Delivery &#8599;</a>).</p>'
         )
     label = html.escape(state["label"])
     if state["forced"]:
