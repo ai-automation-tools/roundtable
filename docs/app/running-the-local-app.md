@@ -148,7 +148,7 @@ synthetic push would write real rows to the hosted mirror.
 
 **It also reports stalled conversations** — active runs that have gone quiet
 for longer than their own rhythm allows (see
-[`delivery.md`](delivery.md#-stalled--the-half-that-works-when-you-have-walked-away)).
+[Delivery › Stall alerts](https://roundtable.ai-automation-tools.dev/docs/delivery.html#stall-alerts)).
 That rides this schedule because the schedule already exists and already runs
 as the interactive user; a sixth task to run one read-only query would be
 worse. It is **not** counted as an app problem and never affects the exit
@@ -166,7 +166,7 @@ paging on every run; it clears once the app is healthy again.
 > **Reporting is not notifying.** With no delivery sink armed for `stalled`,
 > a quiet run reaches `db/healthcheck.log` and nowhere else — which is no use
 > when you are away from the machine, the case the watchdog exists for. Two
-> edits arm it: see *Arming it* in [`delivery.md`](delivery.md). The unarmed
+> edits arm it: see [Delivery › Arming it](https://roundtable.ai-automation-tools.dev/docs/delivery.html#arming-it). The unarmed
 > state is visible rather than silent — `inspect_conversations watch` prints
 > `NO SINK ARMED for 'stalled'`.
 

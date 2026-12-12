@@ -134,6 +134,10 @@ change no user can notice needs none.
 | Personas, `/personas/manage`, card import | `add-a-persona.html` |
 | Settings → CLI tools, extra seats, a new CLI | `add-a-cli.html` (and a `cli-<id>.html` page for a new CLI) |
 | `tailscale serve`, the host allowlist, basic auth | `remote-access.html` |
+| The `/settings` shell, what is and isn't a setting | `settings.html` |
+| Settings → Notifications, the four events, webhook body modes | `notifications.html` |
+| Delivery sinks, `config/delivery.json`, `scope` / opt-in, stall alerts, `inspect_conversations deliver` / `watch` | `delivery.html` |
+| A preset, `--tone` / `--kickoff-template-file`, the kickoff template, `get_kickoff`'s seat fields | `kickoff-presets.html` |
 | A new format or launcher | A page of its own (below), a card on `index.html` |
 
 **How:** the pages change in the same PR as the code (same repo, no site pair). Edit the HTML by hand; never re-run

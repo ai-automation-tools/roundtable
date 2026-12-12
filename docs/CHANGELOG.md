@@ -6,6 +6,13 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 
 ## Unreleased
 
+### Changed — Settings, notifications, delivery and the presets moved to the docs site (2026-12-10)
+
+- Four new docs-site pages in a *Reference* sidebar group: **[Settings](https://roundtable.ai-automation-tools.dev/docs/settings.html)**, **[Notifications](https://roundtable.ai-automation-tools.dev/docs/notifications.html)**, **[Delivery](https://roundtable.ai-automation-tools.dev/docs/delivery.html)** and **[Kickoff presets](https://roundtable.ai-automation-tools.dev/docs/kickoff-presets.html)**, each with a card on the docs intro. They carry what you need to use each feature: the tabs, the events and services, the sinks and stall alerts, every preset and the template flags.
+- `docs/app/settings.md`, `notifications.md`, `delivery.md` and `kickoff-prompts.md` stay in the repo as the developer half only (call sites, opt-in storage, the watchdog's bookkeeping, the rendering pipeline, `get_kickoff`'s response shapes). `running-the-local-app.md` stays whole: it is setup, not use.
+- The pages are also more current than the files they came from: the presets table lists all eleven presets (it had five), Delivery shows the real starter config from `deliver --init` (folder sink scoped `opt-in`, webhooks listening for `stalled`) and lists the `started` event.
+- Links that sent a user to the repo copies now open the pages: the hosted Settings and Notifications explainers, the Notifications and Delivery tab footers, the `/orchestrate` "local delivery is off" hint, `inspect_conversations watch`'s `NO SINK ARMED` line, and the docs-site pages that linked GitHub. The hosted Settings → CLI tools explainer now links [Add a CLI tool](https://roundtable.ai-automation-tools.dev/docs/add-a-cli.html) instead of `docs/app/cli-setup.md`. A new case in `tests/test_site_homepage.py` fails if a user-facing link points back at the repo copies.
+
 ### Changed — the user docs moved to the docs site (2026-12-08)
 
 - The user guides are now pages at **[roundtable.ai-automation-tools.dev/docs/](https://roundtable.ai-automation-tools.dev/docs/)**, published with the homepage from `homepage/docs/`: setup, registering the MCP server (plus one page per CLI), the MCP server reference, the four formats, the four launchers, the worked example, adding a persona or a CLI, and remote access. A sidebar, search, an outline per page and copy buttons on every code block; the Light / Dark choice is shared with the homepage.

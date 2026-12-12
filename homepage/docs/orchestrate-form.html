@@ -120,8 +120,17 @@
         </ul>
       </div>
       <div class="nav-group">
-        <p class="nav-label" id="nav-g5">Project</p>
+        <p class="nav-label" id="nav-g5">Reference</p>
         <ul aria-labelledby="nav-g5">
+          <li><a href="settings.html" data-page>Settings</a></li>
+          <li><a href="notifications.html" data-page>Notifications</a></li>
+          <li><a href="delivery.html" data-page>Delivery</a></li>
+          <li><a href="kickoff-presets.html" data-page>Kickoff presets</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g6">Project</p>
+        <ul aria-labelledby="nav-g6">
           <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/README.md" class="ext">How it works<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
@@ -254,7 +263,7 @@ badge tells you per-CLI whether this is true. Registration steps:
 </tr>
 <tr>
 <td align="left"><strong>Launch</strong></td>
-<td align="left"><strong>Spawn one CLI window per agent</strong> (auto-open a terminal per participant — local Windows only) (on by default) and <strong>Let Claude Code seats use the roundtable tools without asking</strong> (off by default). Ticked, Claude Code seats get an allowlist of the <code>roundtable</code> tools only (<code>--allowedTools mcp__roundtable</code>), and anything else they try still asks. Codex, Antigravity and OpenCode have no per-tool allowlist flag, so they ask for every tool either way: answer the prompts in their windows. No CLI is launched with a blanket skip-all-approvals flag, because a persona card&#39;s text reaches the agent as instructions. Tick it with a custom card seated and the form warns you to read the card first. Turn spawn off to seed only and launch manually. A third toggle, <strong>Deliver a copy when this finishes</strong>, appears only once you&#39;ve configured <a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/delivery.md">delivery</a> — it writes the export bundle to <code>deliveries/</code> (or fires a webhook or a command) when the run ends, so you don&#39;t have to come back and click Export.</td>
+<td align="left"><strong>Spawn one CLI window per agent</strong> (auto-open a terminal per participant — local Windows only) (on by default) and <strong>Let Claude Code seats use the roundtable tools without asking</strong> (off by default). Ticked, Claude Code seats get an allowlist of the <code>roundtable</code> tools only (<code>--allowedTools mcp__roundtable</code>), and anything else they try still asks. Codex, Antigravity and OpenCode have no per-tool allowlist flag, so they ask for every tool either way: answer the prompts in their windows. No CLI is launched with a blanket skip-all-approvals flag, because a persona card&#39;s text reaches the agent as instructions. Tick it with a custom card seated and the form warns you to read the card first. Turn spawn off to seed only and launch manually. A third toggle, <strong>Deliver a copy when this finishes</strong>, appears only once you&#39;ve configured <a href="delivery.html">delivery</a> — it writes the export bundle to <code>deliveries/</code> (or fires a webhook or a command) when the run ends, so you don&#39;t have to come back and click Export.</td>
 </tr>
 <tr>
 <td align="left"><strong>Kickoff (optional)</strong></td>

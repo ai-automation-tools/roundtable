@@ -137,10 +137,10 @@ roundtable/
 │   │   ├── how-it-works.md       #   Technical guide — WAL bus, turn enforcement, long-poll, no-auth
 │   │   ├── web-ui.md             #   Routes, homepage design system, SSE, topic logos, export, auth
 │   │   ├── personas.md           #   Persona registry + AI-Models group + MCP tools
-│   │   ├── kickoff-prompts.md    #   Server-delivered kickoff + presets (get_kickoff)
+│   │   ├── kickoff-prompts.md    #   Kickoff rendering + get_kickoff (user guide: docs site)
 │   │   ├── cli-setup.md          #   Which CLIs a machine has; the detect-then-declare model
 │   │   ├── battleground.md       #   Arenas, the bridge API, the draft-review gate
-│   │   ├── delivery.md           #   Folder / webhook / command sinks; off unless configured
+│   │   ├── delivery.md           #   Delivery internals: call sites, opt-in, watchdog (user guide: docs site)
 │   │   ├── running-the-local-app.md  # Scheduled tasks: start/stop/restart/health/backup
 │   │   └── export-format.md      #   Export-bundle format CONTRACT (downloads · delivery)
 │   ├── diagrams/ ★               # Process-flow diagram: JSON source (edit) + generated HTML/PNG

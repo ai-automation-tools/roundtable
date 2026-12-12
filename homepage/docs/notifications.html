@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Notifications · Roundtable docs</title>
+  <meta name="description" content="Be told when a run finishes, gets stuck, starts, or ships something, on ntfy, Gotify, Discord, Slack or any webhook." />
+  <link rel="canonical" href="https://roundtable.ai-automation-tools.dev/docs/notifications.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="Notifications · Roundtable docs" />
+  <meta property="og:description" content="Be told when a run finishes, gets stuck, starts, or ships something, on ntfy, Gotify, Discord, Slack or any webhook." />
+  <meta property="og:url" content="https://roundtable.ai-automation-tools.dev/docs/notifications.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('agent-chat.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local MCP conversation bus for CLI agents. Apache 2.0.</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/roundtable" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Roundtable homepage">
+    <img src="../favicon.svg" alt="" width="24" height="24" />
+    Roundtable
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="setup.html" data-page>Setup</a></li>
+          <li><a href="mcp-config.html" data-page>Register the MCP server</a></li>
+          <li><a href="mcp-server.html" data-page>MCP server</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">CLI setup</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="cli-claude-code.html" data-page>Claude Code</a></li>
+          <li><a href="cli-codex.html" data-page>Codex</a></li>
+          <li><a href="cli-antigravity.html" data-page>Antigravity</a></li>
+          <li><a href="cli-opencode.html" data-page>OpenCode</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Conversation formats</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="debate.html" data-page>Run a debate</a></li>
+          <li><a href="podcast.html" data-page>Run a podcast</a></li>
+          <li><a href="collaborate.html" data-page>Run a collaboration</a></li>
+          <li><a href="online-forums.html" data-page>Online forums</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Launchers</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="start-new-chat.html" data-page>Start a conversation</a></li>
+          <li><a href="auto-debate.html" data-page>Auto-debate</a></li>
+          <li><a href="orchestrate-form.html" data-page>The orchestrate form</a></li>
+          <li><a href="battleground.html" data-page>AgentBattleground</a></li>
+          <li><a href="example-conversation-startup.html" data-page>Worked example</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Make it yours</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="add-a-persona.html" data-page>Add a persona</a></li>
+          <li><a href="add-a-cli.html" data-page>Add a CLI tool</a></li>
+          <li><a href="remote-access.html" data-page>Reach it from your phone</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g5">Reference</p>
+        <ul aria-labelledby="nav-g5">
+          <li><a href="settings.html" data-page>Settings</a></li>
+          <li><a href="notifications.html" data-page aria-current="page">Notifications</a></li>
+          <li><a href="delivery.html" data-page>Delivery</a></li>
+          <li><a href="kickoff-presets.html" data-page>Kickoff presets</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g6">Project</p>
+        <ul aria-labelledby="nav-g6">
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/README.md" class="ext">How it works<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/README.md" class="ext">Repo docs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Reference</p>
+    <h1>Notifications</h1>
+    <p class="lede">Be told when a run finishes, gets stuck, starts, or ships something, on ntfy, Gotify, Discord, Slack or any webhook.</p>
+    <div class="prose">
+<p>A conversation runs in CLI windows you have probably walked away from. One run stalled for 30 minutes on an unanswered Claude Code permission prompt while nobody was at the machine. Notifications fix that: pick a service, paste a topic or a URL, tick what you want to hear about, and send yourself a test.</p>
+<div class="callout callout-important" role="note"><p><strong>Important.</strong> <strong>Notifications are one sink of <a href="delivery.html">delivery</a>.</strong> The Notifications tab is <code>config/delivery.json</code> rendered as a form, so everything on this page can also be written by hand.</p>
+</div>
+<h2 id="the-notifications-tab" tabindex="-1">The Notifications tab</h2>
+<p>Open <code>http://127.0.0.1:8765/settings?tab=notifications</code> (<code>/notifications</code> redirects there). It works on your local install only: the config file is per-machine, and the events fire in whichever process drives your CLI windows. The hosted demo shows an explainer instead.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Control</th>
+<th align="left">What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Service</strong></td>
+<td align="left">ntfy · Gotify · Discord · Slack · raw webhook. One at a time.</td>
+</tr>
+<tr>
+<td align="left"><strong>Topic / URL</strong></td>
+<td align="left">The one thing that differs per service; the label and hint change with it. Once saved it comes back <strong>masked</strong> (<code>https://hooks.slack.com/…/****abcd</code>, <code>****chat</code>), because the topic or URL is the credential. Leave the mask as it is and <em>Save</em> and <em>Send test</em> use the stored value; type over it to change it.</td>
+</tr>
+<tr>
+<td align="left"><strong>Server</strong></td>
+<td align="left">Shown only for the two you can self-host, ntfy and Gotify.</td>
+</tr>
+<tr>
+<td align="left"><strong>Tell me when…</strong></td>
+<td align="left">The four events below, ticked independently. <code>complete</code> and <code>stalled</code> are the default pair.</td>
+</tr>
+<tr>
+<td align="left"><strong>Send me these notifications</strong></td>
+<td align="left">Keeps the settings, stops the sending.</td>
+</tr>
+<tr>
+<td align="left"><strong>Send test notification</strong></td>
+<td align="left">Sends stand-in facts through the real service, using what&#39;s in the form, so you know it works <em>before</em> you save.</td>
+</tr>
+</tbody></table></div>
+<p>Saving replaces only the notifications sink and leaves every other sink in <code>config/delivery.json</code> alone, so a folder or command sink you wrote by hand survives a save from the browser.</p>
+<h2 id="the-four-events" tabindex="-1">The four events</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Event</th>
+<th align="left">Fires</th>
+<th align="left">Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong><code>complete</code></strong></td>
+<td align="left">Once, when the run ends</td>
+<td align="left">Whatever ended it: a <code>done</code> or <code>blocked</code> signal, the turn cap, or you stopping it from the web UI or the CLI.</td>
+</tr>
+<tr>
+<td align="left"><strong><code>stalled</code></strong></td>
+<td align="left">While the run is <strong>still open</strong>, once per stall</td>
+<td align="left">The <a href="delivery.html#stall-alerts">stall watchdog</a>&#39;s event. The bar follows the conversation&#39;s own rhythm, never less than 10 minutes. A new message re-arms it.</td>
+</tr>
+<tr>
+<td align="left"><strong><code>started</code></strong></td>
+<td align="left">The moment a run is seeded</td>
+<td align="left">From <code>/orchestrate</code> or <code>start_conversation.py</code>. The only event with no messages yet, which is why it isn&#39;t in the default list.</td>
+</tr>
+<tr>
+<td align="left"><strong><code>result</code></strong></td>
+<td align="left">Each time a message lands with <code>signal=&#39;result&#39;</code></td>
+<td align="left">Collaborations only. A lead that drafts then revises posts one per revision, so it can fire several times in one run.</td>
+</tr>
+</tbody></table></div>
+<div class="callout callout-note" role="note"><p><strong>Note.</strong> <strong>Nothing here can fail a conversation.</strong> A dead endpoint, a wrong token or a full disk costs you the message, never the turn: every failure is caught and written to <code>logs/delivery.log</code>.</p>
+</div>
+<h2 id="what-the-tab-writes" tabindex="-1">What the tab writes</h2>
+<p>One ordinary delivery sink. This is the ntfy shape; the others differ by a handful of keys:</p>
+<div class="code"><div class="code-bar"><span>json</span><button type="button" class="copy" aria-label="Copy json code">Copy</button></div><pre tabindex="0"><code>{
+  &quot;type&quot;: &quot;webhook&quot;,
+  &quot;id&quot;: &quot;notifications&quot;,
+  &quot;enabled&quot;: true,
+  &quot;service&quot;: &quot;ntfy&quot;,
+  &quot;url&quot;: &quot;https://ntfy.sh/my-agent-chat&quot;,
+  &quot;body&quot;: &quot;text&quot;,
+  &quot;template&quot;: &quot;{topic}\n{status} — {participants_text}\n{url}&quot;,
+  &quot;headers&quot;: { &quot;X-Title&quot;: &quot;Roundtable: {event}&quot;, &quot;X-Tags&quot;: &quot;robot&quot; },
+  &quot;events&quot;: [&quot;complete&quot;, &quot;stalled&quot;],
+  &quot;scope&quot;: &quot;all&quot;,
+  &quot;timeout&quot;: 8
+}</code></pre></div>
+<p><code>scope</code> is always <code>&quot;all&quot;</code>: notifications are about every run. They don&#39;t affect the <em>Deliver a copy</em> checkbox on <code>/orchestrate</code>, which belongs to the folder sink.</p>
+<h2 id="two-body-modes" tabindex="-1">Two body modes</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Mode</th>
+<th align="left">Sends</th>
+<th align="left">For</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong><code>json</code></strong> (default)</td>
+<td align="left">The full payload. <code>text_key</code> adds a one-line summary under a key the receiver reads.</td>
+<td align="left">Discord (<code>content</code>), Slack (<code>text</code>), Gotify (<code>message</code>), n8n, Home Assistant, your own script.</td>
+</tr>
+<tr>
+<td align="left"><strong><code>text</code></strong></td>
+<td align="left"><code>template</code>, rendered as a plain-text body. Title, priority and tags ride in <strong>headers</strong>, so header values are templated too.</td>
+<td align="left">ntfy&#39;s topic-URL mode, and anything that wants a string.</td>
+</tr>
+</tbody></table></div>
+<p>That&#39;s all there is per service: a key name or a template in the config. A service that isn&#39;t listed needs no code, just one of the two modes.</p>
+<h3 id="template-fields" tabindex="-1">Template fields</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Field</th>
+<th align="left"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>{summary}</code></td>
+<td align="left">The one-line summary, e.g. <code>[complete] Conversation #7: AI jobs — complete</code>. The default text body.</td>
+</tr>
+<tr>
+<td align="left"><code>{participants_text}</code></td>
+<td align="left"><code>claude-code, codex</code>. Use it rather than <code>{participants}</code>, which is the JSON array.</td>
+</tr>
+<tr>
+<td align="left"><code>{event}</code> <code>{conversation_id}</code> <code>{topic}</code> <code>{status}</code> <code>{end_reason}</code> <code>{conv_type}</code> <code>{preset}</code> <code>{message_count}</code> <code>{result}</code> <code>{current_turn}</code> <code>{url}</code></td>
+<td align="left">The payload proper.</td>
+</tr>
+<tr>
+<td align="left"><code>{quiet_seconds}</code> <code>{bar_seconds}</code> <code>{last_sender}</code></td>
+<td align="left">Watchdog facts, present on <code>stalled</code> only.</td>
+</tr>
+</tbody></table></div>
+<p>A placeholder the event doesn&#39;t carry renders empty rather than failing, so one template works for all four events.</p>
+<h2 id="setting-it-up-by-hand" tabindex="-1">Setting it up by hand</h2>
+<p>The tab is a convenience, not a gate. For a second notification sink you write <code>config/delivery.json</code> yourself; <code>.\.venv\Scripts\python.exe src\inspect_conversations.py deliver --init</code> writes a starter file with one example of each sink, including the ntfy block above. Recipes, each an entry in <code>sinks</code>:</p>
+<ul>
+<li><strong>ntfy</strong>: no account, self-hostable. The JSON above.</li>
+<li><strong>Gotify</strong>: <code>&quot;url&quot;: &quot;https://your-server/message?token=APPTOKEN&quot;</code>, <code>&quot;text_key&quot;: &quot;message&quot;</code>.</li>
+<li><strong>Discord</strong>: <code>&quot;url&quot;</code> is the channel webhook, <code>&quot;text_key&quot;: &quot;content&quot;</code>.</li>
+<li><strong>Slack</strong>: <code>&quot;url&quot;</code> is the incoming webhook, <code>&quot;text_key&quot;: &quot;text&quot;</code>.</li>
+<li><strong>Anything else</strong>: leave <code>body</code> and <code>text_key</code> off and it gets the full JSON payload. That&#39;s the n8n and Home Assistant path.</li>
+</ul>
+<h2 id="when-nothing-arrives" tabindex="-1">When nothing arrives</h2>
+<ol>
+<li><strong><code>logs/delivery.log</code></strong> has every attempt and every failure, with the error text.</li>
+<li><strong>Both switches.</strong> Delivery has a master <code>enabled</code> and each sink has its own. The tab reports them separately so it can say which is off.</li>
+<li><strong>The event.</strong> <code>stalled</code> needs the scheduled health-check task running; the watchdog rides it (see <a href="delivery.html#running-the-check">Delivery › Running the check</a>).</li>
+<li><strong>Send test notification.</strong> It goes through the same code a real event uses. If the test lands and the event doesn&#39;t, the problem is the event, not the service. A refusal reports the HTTP status only.</li>
+</ol>
+<p>Every URL the form takes must be <code>http://</code> or <code>https://</code> with a host, and Discord and Slack must be <code>https://</code>. A hand-edited webhook pointing anywhere else (<code>file://</code>, say) is refused when it fires.</p>
+<h2 id="related" tabindex="-1">Related</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Page</th>
+<th align="left">Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="delivery.html">Delivery</a></td>
+<td align="left">The system this is one sink of: the folder and command sinks, scope, and the stall watchdog.</td>
+</tr>
+<tr>
+<td align="left"><a href="settings.html">Settings</a></td>
+<td align="left">The page this tab lives on.</td>
+</tr>
+</tbody></table></div>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="settings.html"><span>Previous</span>Settings</a><a class="next" href="delivery.html"><span>Next</span>Delivery</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/roundtable/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#the-notifications-tab">The Notifications tab</a></li>
+          <li><a href="#the-four-events">The four events</a></li>
+          <li><a href="#what-the-tab-writes">What the tab writes</a></li>
+          <li><a href="#two-body-modes">Two body modes</a></li>
+          <li><a href="#setting-it-up-by-hand">Setting it up by hand</a></li>
+          <li><a href="#when-nothing-arrives">When nothing arrives</a></li>
+          <li><a href="#related">Related</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">roundtable.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

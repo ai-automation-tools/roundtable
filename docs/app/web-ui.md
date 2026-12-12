@@ -931,7 +931,7 @@ and a fixed alarm is wrong in both directions: run #54's facilitator spent 16.8
 minutes writing a deliverable in a room whose other turns took under 1.5. It
 reports elapsed time; it does not diagnose, and nothing acts on it. The half
 that works when nobody is looking at the page is
-[`orchestrator/watchdog.py`](delivery.md#-stalled--the-half-that-works-when-you-have-walked-away),
+[`orchestrator/watchdog.py`](delivery.md#-the-watchdogs-bookkeeping),
 which fires a delivery `stalled` event instead.
 
 **Topic.** The `h1` and, under it, one facts line: format pill, `N messages ·
