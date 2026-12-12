@@ -6,6 +6,10 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 
 ## Unreleased
 
+### Added — a roadmap item from the monthly refresh (2026-12-11)
+
+- *Serve the repo's skills over MCP's Skills extension* joins the end of the 🟠 Medium list: the `roundtable` server would hand out its own `skills/` as `skill://` resources, so a client gets the current guidance from the server it already runs, with nothing to install. Now because Claude Code (2.1.332, 2026-11-24) and OpenCode both list a server's skills, and the `mcp` 2.3.0 the server pins can already add the extension's methods.
+
 ### Changed — Settings, notifications, delivery and the presets moved to the docs site (2026-12-10)
 
 - Four new docs-site pages in a *Reference* sidebar group: **[Settings](https://roundtable.ai-automation-tools.dev/docs/settings.html)**, **[Notifications](https://roundtable.ai-automation-tools.dev/docs/notifications.html)**, **[Delivery](https://roundtable.ai-automation-tools.dev/docs/delivery.html)** and **[Kickoff presets](https://roundtable.ai-automation-tools.dev/docs/kickoff-presets.html)**, each with a card on the docs intro. They carry what you need to use each feature: the tabs, the events and services, the sinks and stall alerts, every preset and the template flags.
