@@ -117,7 +117,7 @@ def build(pin_head: bool, script: Path) -> None:
                 "Commit the cited files first; evidence is pinned to committed bytes:\n" + dirty
             )
         spec["meta"]["repository"]["revision"] = git("rev-parse", "HEAD")
-        SOURCE.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n", "utf-8")
+        SOURCE.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n", "utf-8", newline="\n")
     revision = spec["meta"]["repository"]["revision"]
 
     shutil.rmtree(BUILD_DIR, ignore_errors=True)
@@ -141,10 +141,7 @@ def build(pin_head: bool, script: Path) -> None:
             f"Archify finalize failed; see {rel(BUILD_DIR)}/{STEM}.finalize-summary.json\n"
             + result.stdout[-2000:]
         )
-    # Archify records absolute paths, which would publish the builder's local folder layout.
-    receipt = json.loads(RECEIPT.read_text(encoding="utf-8"))
-    receipt["input"], receipt["output"] = SOURCE.relative_to(ROOT).as_posix(), HTML.relative_to(ROOT).as_posix()
-    RECEIPT.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    # visual-check rejects a receipt whose input/output aren't absolute, so it runs first.
     visual = archify(
         script, "visual-check", rel(HTML), "--summary", "--out-dir", rel(BUILD_DIR / "visual")
     )
@@ -152,9 +149,14 @@ def build(pin_head: bool, script: Path) -> None:
     if visual.returncode != 0 or not shot.exists():
         sys.exit(f"Archify visual-check failed:\n{visual.stdout[-2000:]}")
     shutil.copyfile(shot, PNG)
+    # Archify records absolute paths, which would publish the builder's local folder layout.
+    # newline="\n": these files are -text in .gitattributes, so a Windows build must not write CRLF.
+    receipt = json.loads(RECEIPT.read_text(encoding="utf-8"))
+    receipt["input"], receipt["output"] = SOURCE.relative_to(ROOT).as_posix(), HTML.relative_to(ROOT).as_posix()
+    RECEIPT.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
     lock = {"revision": revision, "files": {p: blob(revision, p) for p in cited}}
-    LOCK.write_text(json.dumps(lock, indent=2) + "\n", encoding="utf-8")
+    LOCK.write_text(json.dumps(lock, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"Built {rel(HTML)} and {rel(PNG)} at {revision[:8]}")
 
 
