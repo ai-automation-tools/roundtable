@@ -6,6 +6,10 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 
 ## Unreleased
 
+### Fixed — the process-flow diagram builds again (2026-12-14)
+
+- `scripts/build_diagram.py` runs Archify's `visual-check` before it rewrites the delivery receipt's paths to relative ones. Archify now rejects a receipt whose `input`/`output` aren't absolute, so every rebuild failed with "Delivery provenance does not conform to the supported receipt schema". The receipt, the sources lock and a `--pin-head` spec are now written with LF on Windows too, since `.gitattributes` keeps those files byte-for-byte.
+
 ### Added — a roadmap item from the monthly refresh (2026-12-11)
 
 - *Serve the repo's skills over MCP's Skills extension* joins the end of the 🟠 Medium list: the `roundtable` server would hand out its own `skills/` as `skill://` resources, so a client gets the current guidance from the server it already runs, with nothing to install. Now because Claude Code (2.1.332, 2026-11-24) and OpenCode both list a server's skills, and the `mcp` 2.3.0 the server pins can already add the extension's methods.
