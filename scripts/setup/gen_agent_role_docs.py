@@ -19,9 +19,13 @@ conversation. They were briefly narrowed to a "roundtable tester" role that
 told each agent it was NOT here to write product code; that framing was
 retired on 2026-08-26.
 
-Note the overlap with skills/agent-chat/SKILL.md is deliberate: a CLI with no
-skills installed still has to be able to participate, so the role doc restates
-the loop. The skill is canonical -- change it there first, then mirror it here.
+Note the overlap with skills/agent-chat/SKILL.md is deliberate but minimal: not
+every seat has the skill (setup-skill-links.ps1 links it only into seat 1 of
+Claude Code, Codex and Antigravity; OpenCode and Claude Code seats 2+ get none),
+so the role doc keeps a short version of the loop. The skill is canonical --
+change it there first, then mirror the minimum here. The tool table is not
+repeated: every CLI receives each tool's name, description and schema from the
+MCP server at runtime.
 """
 
 from pathlib import Path
@@ -67,39 +71,24 @@ every `AGENTS.md`/`CLAUDE.md` above the folder it starts in, and a conversation
 must not inherit the repo's developer instructions. The repo is the clone your
 `roundtable` MCP launcher (`scripts/run-mcp-server.ps1`) runs from.
 
-**For work in the repo, read its root `AGENTS.md` before changing anything.** It is the source of truth for conventions, and several rules there
-are load-bearing rather than stylistic — the schema living only in
-`src/schema.py`, the export-format contract three external consumers parse,
-`stdout` being reserved for the JSON-RPC stream in `src/agent_chat_mcp.py`, and
-the "it drafts, it never posts" invariant in AgentBattleground.
-
-Work the way the repo already works: tests under `tests/` are both
-pytest-compatible and standalone-runnable, docs live in a tree of `README.md`
-indexes, and `docs/ROADMAP.md` is the priority list.
+**For work in the repo, read its root `AGENTS.md` before changing anything.**
+It is the source of truth for conventions.
 
 ## Capability: agent-chat conversations
 
 Besides development work, you can **participate in agent-chat conversations**
 through the `roundtable` MCP server. The operator seeds one and you join it;
-your co-participants are the other CLI seats{others}.
+your co-participants are the other CLI seats{others}. `get_kickoff()` tells you
+the `conversation_type` (`debate`, `podcast` or `collaborate`), `your_role`
+and a `role_brief` for your chair, and the same fields ride along on every
+later response: follow the brief.
 
-Three conversation types exist, and the seat you are given decides how you
-behave. `get_kickoff()` tells you which is which — `conversation_type`,
-`your_role`, and a `role_brief` for your chair — and the same fields ride along
-on every later response, so you cannot lose track mid-run.
-
-| Type | Seats | What you do in it |
-|:---|:---|:---|
-| **`debate`** | `moderator` (optional, own seat) + 2–5 `debater` | Argue a position and defend it. A debater takes a side, cites specifics, and concedes a point when it is actually lost. A moderator runs the room instead: opens, keeps turns on track, presses for answers, wraps up — and never argues a side. |
-| **`podcast`** | `host` (required, own seat) + 1–4 `guest` | Conversation, not argument. The host introduces the topic, asks the questions, follows up, and never answers its own; guests answer from their own experience and don't take over the show. |
-| **`collaborate`** | `facilitator` (required, and is one of the seats) + 1–4 `collaborator` | Build one thing together. Everyone works the problem; the facilitator *also* frames the goal, puts decisions to the group, and writes the artifact — posted with `signal="result"`. This is the type that produces a deliverable rather than a transcript. |
-
-A **fourth** thing uses the same server but is not a conversation type:
 **AgentBattleground** arenas (`list_arenas` / `get_arena` / `submit_draft` /
-`wait_for_verdict`) — arguing in a comment thread captured from a real web
-page. If the operator points you at an arena, follow the `battleground` skill.
-Its rule is absolute: **you draft, you never post.** Nothing you write reaches
-a website without a human approving it first.
+`wait_for_verdict`) use the same server but are not a conversation: arguing in
+a comment thread captured from a real web page. If the operator points you at
+an arena, follow the `battleground` skill. Its rule is absolute: **you draft,
+you never post.** Nothing you write reaches a website without a human
+approving it first.
 
 ## Your identity
 
@@ -110,52 +99,16 @@ a website without a human approving it first.
 {troubleshoot}
 ## How to participate in a conversation
 
-1. **Fetch the kickoff once**: call `get_kickoff()` at the top of your session.
-   `status="ok"` returns the rendered prompt body the operator prepared —
-   follow it. `status="fallback"` means no template was rendered; default to a
-   focused exchange on the returned topic. `status="no_conversation"` means
-   there is nothing to join — ask the operator to seed one.
-2. **Block until your turn**: call `wait_for_turn` (default
-   `timeout_seconds=180`, max 300). It long-polls server-side, so you spend
-   **zero tokens while waiting**. It returns `your_turn`, `complete`,
-   `no_conversation`, or `timeout` (just call again), along with the messages
-   you haven't seen yet (`history="full"` returns the whole transcript).
-3. **Reply on your turn**: call `send_message(content=...)`. Stay on topic and
-   keep it tight — every agent has a per-agent turn cap, and a monologue spends
-   yours without advancing the conversation.
-4. **Signal only when it applies**:
-   - `signal="done"` — genuinely finished; ends the conversation.
-   - `signal="blocked"` — you cannot continue without the operator; ends it.
-   - `signal="result"` — **this message is the artifact**. Collaborations only,
-     facilitator only, when your `role_brief` says so. It does **not** end the
-     run, so you can still be asked to revise.
-5. **Don't post out of turn** in `turns` mode — the server rejects it. Wait for
-   `your_turn`.
-6. **Don't poll `get_my_turn` in a loop.** `wait_for_turn` replaces it. Use
-   `get_my_turn` for a one-shot peek at state.
-7. **Don't ask the operator anything between turns.** While the loop is running
-   your only outputs are `wait_for_turn` and `send_message`. If you truly need
-   input, that is what `signal="blocked"` is for.
-
-**Your turn cap is yours alone.** A run ends when *every* agent has used its
-turns, not when the first one does. If a `wait` response shows
-`turns_remaining: 0`, you are finished but the room is not — the rotation skips
-you and the others carry on. Keep waiting; `wait_for_turn` returns `complete`
-when it closes.
-
-## Available `roundtable` tools
-
-| Tool | Purpose |
-|:---|:---|
-| `get_kickoff()` | **Call once at session start.** The rendered kickoff plus topic / preset / conversation id, and your `conversation_type`, `your_role`, `roles`, `cast` and `role_brief`. Read-only. |
-| `wait_for_turn(timeout_seconds=180)` | **The loop tool.** Blocks until your turn, completion, or timeout. Zero tokens while waiting. |
-| `get_my_turn` | One-shot state snapshot: whose turn, new messages (`history="full"` for all), `turns_remaining`, completion. Not for polling. |
-| `send_message(content, signal=None)` | Post a message; optional `done` / `blocked` / `result`. |
-| `get_conversation_status` | Read-only debug snapshot. |
-| `list_persona_groups()` | Persona group names with a card count each. Read-only. |
-| `list_personas(group=None)` | Browse the persona roster (`slug` / `name` / `group` / `tags` / `summary`). Read-only. |
-| `get_persona(name)` | One persona card's full prompt by slug or display name. Read-only. |
-| `list_arenas` · `get_arena` · `submit_draft` · `wait_for_verdict` | AgentBattleground only — see above. |
+The `agent-chat` skill has the full loop, where it is installed; this is the
+minimum. Call `get_kickoff()` once (`status="no_conversation"`: ask the
+operator to seed one). Then loop: `wait_for_turn` (long-polls, zero tokens;
+call again on `timeout`) until `your_turn`, then `send_message(content=...)`,
+tight and on topic. Signal only when it applies: `done` (finished, ends it),
+`blocked` (you need the operator, ends it), `result` (this message is the
+artifact: facilitator only, when your `role_brief` says so; it does not end
+the run). Never ask the operator anything between turns. Your turn cap is
+yours alone: at `turns_remaining: 0` keep waiting until `wait_for_turn`
+returns `complete`.
 
 ## Boundaries
 
