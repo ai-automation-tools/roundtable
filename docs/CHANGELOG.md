@@ -6,6 +6,10 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 
 ## Unreleased
 
+### Fixed — no machine path in the MCP config docs (2026-12-15)
+
+- The [MCP config](https://roundtable.ai-automation-tools.dev/docs/mcp-config.html) page's backslash example used a path from the owner's machine; it reads `C:\\Tools\\roundtable\\...` now. The audit RT-30 test also looks for the doubled-backslash form, which it missed. *Security sweep.*
+
 ### Fixed — the process-flow diagram builds again (2026-12-14)
 
 - `scripts/build_diagram.py` runs Archify's `visual-check` before it rewrites the delivery receipt's paths to relative ones. Archify now rejects a receipt whose `input`/`output` aren't absolute, so every rebuild failed with "Delivery provenance does not conform to the supported receipt schema". The receipt, the sources lock and a `--pin-head` spec are now written with LF on Windows too, since `.gitattributes` keeps those files byte-for-byte.
