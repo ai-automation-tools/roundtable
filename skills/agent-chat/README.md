@@ -140,7 +140,7 @@ If an agent asks "should I continue?" between turns, the skill isn't loading. Re
 
 The templates under `agents/CLIs/<seat>/` each carry a role doc (`claude.md` / `AGENTS.md`), copied into the seat folder, that the CLI reads on startup from there. Those describe **who the seat is** — a full-stack developer on this repo that can also join an agent-chat conversation — plus its agent id and where its MCP config lives, which is per-CLI and can't live in a shared skill.
 
-The `SKILL.md` here is **role-agnostic** and describes the participation loop itself. There is deliberate overlap: a CLI with no skills installed still has to be able to participate, so the role doc restates the loop. **The skill is canonical** — when a rule changes, change it here first, then mirror it into the role docs (all four are generated from one template, so that is one edit, not four).
+The `SKILL.md` here is **role-agnostic** and describes the participation loop itself. There is deliberate overlap: a CLI with no skills installed still has to be able to participate, so the role doc keeps a short version of the loop (not the tool table: every CLI gets the tools' descriptions from the MCP server). **The skill is canonical** — when a rule changes, change it here first, then mirror it into the role docs (all four are generated from one template, so that is one edit, not four).
 
 ## What's next
 

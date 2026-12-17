@@ -70,7 +70,8 @@ def test_docs_carry_no_dead_host_or_machine_path():
     seat MCP configs are templates now (RT-01) and carry none either."""
     import subprocess
     root = SITE.parent
-    for needle in ("agent-chat-demo.ai-automation-tools.dev", "D:/AI_Agents", r"D:\AI_Agents"):
+    # The doubled backslash is how a path reads in a JSON example (security sweep 2026-12-15).
+    for needle in ("agent-chat-demo.ai-automation-tools.dev", "D:/AI_Agents", r"D:\AI_Agents", r"D:\\AI_Agents"):
         out = subprocess.run(["git", "grep", "-l", "-F", needle, "--", ".",
                               ":!docs/Local", ":!docs/changelog", ":!docs/roadmap",
                               ":!docs/CHANGELOG.md", ":!tests/test_site_homepage.py"],

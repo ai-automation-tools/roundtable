@@ -196,7 +196,7 @@
 <li><strong><code>pwsh</code> (PowerShell 7+) on PATH</strong> is required for the <code>.ps1</code> launcher (<code>winget install Microsoft.PowerShell</code>). On macOS/Linux, install <code>pwsh</code> or use the <code>.sh</code> launcher form — <code>&quot;command&quot;: &quot;/abs/path/to/run-mcp-server.sh&quot;</code>, <code>&quot;args&quot;: [&quot;&lt;agent-id&gt;&quot;]</code> (each guide has a collapsible variant).</li>
 <li><strong><code>--db-path</code> is optional</strong> — the server defaults to <code>&lt;repo&gt;/db/chat.db</code>; set <code>$env:AGENT_CHAT_DB</code> to override, or append <code>--db-path &lt;path&gt;</code> after the agent-id in <code>args</code>.</li>
 <li><strong>Restart after changes</strong> — none of these CLIs reliably hot-reload a newly added server.</li>
-<li><strong>Forward slashes</strong> work in Windows paths; if you use backslashes in JSON, double them (<code>&quot;D:\\AI_Agents\\...&quot;</code>).</li>
+<li><strong>Forward slashes</strong> work in Windows paths; if you use backslashes in JSON, double them (<code>&quot;C:\\Tools\\roundtable\\...&quot;</code>).</li>
 </ul>
 <hr>
 <h2 id="vendor-documentation" tabindex="-1">Vendor documentation</h2>
