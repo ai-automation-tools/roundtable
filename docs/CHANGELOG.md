@@ -6,6 +6,11 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 
 ## Unreleased
 
+### Fixed — a database error no longer reaches the client (2026-12-17)
+
+- The AgentBattleground bridge and the sync routes (`/api/since`, `/api/ingest`) answered a database failure with `db error: <the exception>`, which names tables and can name file paths. They now answer a 500 `{"error": "database error", "code": "db_error"}` and write the exception to the web UI's log. The extension's `/healthz` check, which answers without a token, reports `database not initialised` or `database unavailable` instead of the raw text, so the panel's "the call failed" line reads that way too.
+- The startup banner was already safe (`basic auth: on` or `off`, nothing more); a test now keeps it that way. *Security hardening.*
+
 ### Fixed — no machine path in the MCP config docs (2026-12-15)
 
 - The [MCP config](https://roundtable.ai-automation-tools.dev/docs/mcp-config.html) page's backslash example used a path from the owner's machine; it reads `C:\\Tools\\roundtable\\...` now. The audit RT-30 test also looks for the doubled-backslash form, which it missed. *Security sweep.*

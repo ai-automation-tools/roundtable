@@ -358,6 +358,35 @@ def test_healthz_answers_without_a_token():
         assert body["token_required"] is True and body["token_configured"] is False
 
 
+def test_a_db_failure_answers_without_the_exception_text():
+    """A database error used to come back as ``db error: <exception>``, which
+    names tables and can name paths. It is a fixed ``{error, code}`` now, on
+    the bridge, on the open /healthz and on the sync realm."""
+    ingest = os.environ.get("AGENT_CHAT_INGEST_TOKEN")
+    with _Env() as env:
+        os.environ["AGENT_CHAT_INGEST_TOKEN"] = "sync-token"
+        with sqlite3.connect(env.db_path) as conn:
+            conn.execute("DROP TABLE battleground_drafts")
+            conn.execute("DROP TABLE battleground_arenas")
+            conn.execute("DROP TABLE messages")
+            conn.execute("DROP TABLE conversations")
+        try:
+            r = env.client.get("/api/battleground/arenas")
+            assert r.status_code == 500
+            assert r.json() == {"error": "database error", "code": "db_error"}
+            health = env.client.get("/api/battleground/healthz").json()
+            assert health["ok"] is False and health["error"] == "database not initialised"
+            r = env.client.get("/api/since?conversations_updated_after=2000-01-01",
+                               headers={"Authorization": "Bearer sync-token"})
+            assert r.status_code == 500
+            assert r.json() == {"error": "database error", "code": "db_error"}
+        finally:
+            if ingest is None:
+                os.environ.pop("AGENT_CHAT_INGEST_TOKEN", None)
+            else:
+                os.environ["AGENT_CHAT_INGEST_TOKEN"] = ingest
+
+
 def test_token_is_required_even_when_none_is_configured():
     """An unset token used to mean an open bridge, so any extension on the
     machine could drive it. Now it means a closed one, with the fix named."""
