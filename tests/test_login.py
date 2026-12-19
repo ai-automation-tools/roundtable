@@ -148,6 +148,34 @@ def test_without_a_password_login_goes_home():
         assert 'href="/logout"' not in c.get("/conversations").text
 
 
+def test_startup_output_names_no_credential():
+    """main()'s banner says whether basic auth is on, and nothing about what
+    it is: no password, no fragment of one, no user name."""
+    import contextlib
+    import io
+
+    out, started = io.StringIO(), {}
+    real_run, argv, db_env = web_ui.uvicorn.run, sys.argv, os.environ.get("AGENT_CHAT_DB")
+    web_ui.uvicorn.run = lambda app, **kw: started.update(kw)
+    try:
+        with _Env(AGENT_CHAT_BASIC_AUTH_PASSWORD="hunter2-sesame",
+                  AGENT_CHAT_BASIC_AUTH_USER="opname"):
+            sys.argv = ["web_ui.py", "--db-path",
+                        str(Path(tempfile.mkdtemp(prefix="rt-banner-")) / "chat.db")]
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+                web_ui.main()
+    finally:
+        web_ui.uvicorn.run, sys.argv = real_run, argv
+        if db_env is None:
+            os.environ.pop("AGENT_CHAT_DB", None)
+        else:
+            os.environ["AGENT_CHAT_DB"] = db_env
+    text = out.getvalue()
+    assert started and "basic auth: on" in text, text
+    for secret in ("hunter2", "sesame", "opname"):
+        assert secret not in text, secret
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     for fn in fns:

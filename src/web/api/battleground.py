@@ -55,7 +55,7 @@ from web.db import (
     bg_update_arena,
 )
 from web.security import _env_file_value, _is_public_readonly, has_write_secret, is_same_origin
-from web.api import request_json
+from web.api import db_error, log, request_json
 
 # Guardrails on what a page capture may push into the DB. A thread is a
 # snapshot for the agent to argue against, not an archive of the site.
@@ -312,7 +312,7 @@ def api_bg_arenas(request: Request) -> Response:
     try:
         arenas = bg_list_arenas(status=status, agent_id=agent)
     except sqlite3.Error as e:
-        return JSONResponse({"error": f"db error: {e}"}, status_code=500)
+        return db_error(e)
     return JSONResponse({"count": len(arenas), "arenas": arenas})
 
 
@@ -401,7 +401,7 @@ def api_bg_create_arena(request: Request) -> Response:
             disclosure=_clip(body.get("disclosure"), 500) or "",
         )
     except sqlite3.Error as e:
-        return JSONResponse({"error": f"db error: {e}"}, status_code=500)
+        return db_error(e)
     return JSONResponse({"arena": arena}, status_code=201)
 
 
@@ -417,7 +417,7 @@ def api_bg_arena(request: Request) -> Response:
     try:
         data = bg_get_arena(aid)
     except sqlite3.Error as e:
-        return JSONResponse({"error": f"db error: {e}"}, status_code=500)
+        return db_error(e)
     if data is None:
         return JSONResponse({"error": f"no arena {aid}"}, status_code=404)
     return JSONResponse(data)
@@ -462,7 +462,7 @@ def api_bg_update_arena(request: Request) -> Response:
         try:
             existing = bg_get_arena(aid)
         except sqlite3.Error as e:
-            return JSONResponse({"error": f"db error: {e}"}, status_code=500)
+            return db_error(e)
         if existing is None:
             return JSONResponse({"error": f"no arena {aid}"}, status_code=404)
         if reply_to not in {p.get("id") for p in existing["arena"]["thread"]}:
@@ -495,7 +495,7 @@ def api_bg_update_arena(request: Request) -> Response:
             if "disclosure" in body else None,
         )
     except sqlite3.Error as e:
-        return JSONResponse({"error": f"db error: {e}"}, status_code=500)
+        return db_error(e)
     if arena is None:
         return JSONResponse({"error": f"no arena {aid}"}, status_code=404)
     return JSONResponse({"arena": arena})
@@ -520,7 +520,7 @@ def api_bg_capture(request: Request) -> Response:
     try:
         arena = bg_merge_thread(aid, posts)
     except sqlite3.Error as e:
-        return JSONResponse({"error": f"db error: {e}"}, status_code=500)
+        return db_error(e)
     if arena is None:
         return JSONResponse({"error": f"no arena {aid}"}, status_code=404)
     return JSONResponse({"arena": arena, "posts_added": arena["posts_added"]})
@@ -534,7 +534,7 @@ def api_bg_delete_arena(request: Request) -> Response:
     try:
         result = bg_delete_arena(aid)
     except sqlite3.Error as e:
-        return JSONResponse({"error": f"db error: {e}"}, status_code=500)
+        return db_error(e)
     if result is None:
         return JSONResponse({"error": f"no arena {aid}"}, status_code=404)
     return JSONResponse(result)
@@ -575,7 +575,7 @@ def api_bg_verdict(request: Request) -> Response:
             posted_text=_clip(body.get("posted_text"), 50_000),
         )
     except sqlite3.Error as e:
-        return JSONResponse({"error": f"db error: {e}"}, status_code=500)
+        return db_error(e)
     if draft is None:
         return JSONResponse({"error": f"no draft {did}"}, status_code=404)
     return JSONResponse({"draft": draft})
@@ -600,7 +600,7 @@ def api_bg_roster(request: Request) -> Response:
             for p in orch_personas.list_debater_personas()
         ]
     except sqlite3.Error as e:
-        return JSONResponse({"error": f"db error: {e}"}, status_code=500)
+        return db_error(e)
     return JSONResponse({
         "personas": personas,
         "agents": list(orch_preflight.SUPPORTED_CLIS),
@@ -638,13 +638,13 @@ def api_bg_healthz(request: Request) -> Response:
     try:
         bg_list_arenas(status=ARENA_OPEN)
         db_ok = schema_ok = True
-    except sqlite3.OperationalError as e:
-        # "no such table" means the file is reachable but never initialised;
-        # anything else means we couldn't read it at all.
-        error = str(e)
-        db_ok = "no such table" in error
     except sqlite3.Error as e:
-        error = str(e)
+        # "no such table" means the file is reachable but never initialised;
+        # anything else means we couldn't read it at all. The raw text names
+        # tables and paths, so it goes to the server log, not this open route.
+        log.error("battleground healthz: %s", e)
+        db_ok = "no such table" in str(e)
+        error = "database not initialised" if db_ok else "database unavailable"
 
     payload: dict[str, Any] = {
         "ok": db_ok and schema_ok,

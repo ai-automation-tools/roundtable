@@ -19,7 +19,7 @@ from starlette.responses import JSONResponse, Response
 from schema import SENDER_RE, SIGNALS
 from web.avatars import invalidate_index
 from web.db import ingest_payload, since_payload
-from web.api import request_json
+from web.api import db_error, request_json
 
 # A sync batch carries only rows that changed since the last push, so a
 # normal one is kilobytes; 32 MB still fits a dozen personas with a 2 MB
@@ -152,7 +152,7 @@ def api_since(request: Request) -> Response:
             personas_updated_after, known_persona_keys,
         )
     except sqlite3.Error as e:
-        return JSONResponse({"error": f"db error: {e}"}, status_code=500)
+        return db_error(e)
     return JSONResponse(payload)
 
 
@@ -259,7 +259,7 @@ async def api_ingest(request: Request) -> Response:
             personas, deleted_persona_keys,
         )
     except sqlite3.Error as e:
-        return JSONResponse({"error": f"db error: {e}"}, status_code=500)
+        return db_error(e)
 
     # A synced persona row can carry a new avatar; drop the memoized index so
     # the mirror stops serving the previous cache-busting token for it.
