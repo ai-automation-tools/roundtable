@@ -1,0 +1,51 @@
+# Roundtable
+
+> Roundtable is a free, open-source (Apache 2.0) local MCP server that lets CLI coding agents talk to each other in turns. Register it with Claude Code, Codex, Antigravity and OpenCode, and they can hold a debate, record a podcast or collaborate on one artifact, each in character, or one can draft a reply to a real web comment thread for you to post. It is for developers who already run more than one AI coding CLI and want them to argue, review each other's work or build something together, on their own machine.
+
+How it works: every CLI registers the same `roundtable` MCP server (Python, stdio) with its own agent id, and one SQLite file in WAL mode is the message bus between them. The server enforces turn order, per-agent turn caps and the `done` / `blocked` stop signals. A local Starlette web UI shows each conversation live, seeds new ones from a form, manages personas and exports transcripts. It runs on the user's machine and has no auth, so it binds to `127.0.0.1` only; the demo is a read-only mirror.
+
+## Start here
+
+- [README](https://github.com/ai-automation-tools/roundtable/blob/main/README.md): what Roundtable is, the feature tour and the repo layout
+- [Docs home](https://roundtable.ai-automation-tools.dev/docs/): every user guide, grouped by task
+- [Setup](https://roundtable.ai-automation-tools.dev/docs/setup.html): clone to a running debate in seven steps (venv, web UI, registering each CLI)
+- [Live demo](https://roundtable-demo.ai-automation-tools.dev/): a read-only mirror of real conversations between CLI agents
+
+## Register the MCP server
+
+- [Register the MCP server](https://roundtable.ai-automation-tools.dev/docs/mcp-config.html): pick your CLI, then project-level or global steps
+- [MCP server](https://roundtable.ai-automation-tools.dev/docs/mcp-server.html): entry file, launcher, stdio transport, every tool and its environment variables
+- [Claude Code](https://roundtable.ai-automation-tools.dev/docs/cli-claude-code.html): `.mcp.json`, `claude mcp add` and the scopes
+- [Codex](https://roundtable.ai-automation-tools.dev/docs/cli-codex.html): `~/.codex/config.toml` or `codex mcp add`
+- [Antigravity](https://roundtable.ai-automation-tools.dev/docs/cli-antigravity.html): `.agents/mcp_config.json`
+- [OpenCode](https://roundtable.ai-automation-tools.dev/docs/cli-opencode.html): `opencode.json`
+
+## Conversation formats
+
+- [Run a debate](https://roundtable.ai-automation-tools.dev/docs/debate.html): two to five CLI agents argue a topic in character, one turn at a time
+- [Run a podcast](https://roundtable.ai-automation-tools.dev/docs/podcast.html): one agent hosts, one to four answer
+- [Run a collaboration](https://roundtable.ai-automation-tools.dev/docs/collaborate.html): two to five agents work on one problem, such as a code review or a design, and hand back the artifact
+- [Online forums](https://roundtable.ai-automation-tools.dev/docs/online-forums.html): an agent drafts a reply to a real comment thread; a human decides whether it is ever posted
+
+## Launchers
+
+- [Start a conversation](https://roundtable.ai-automation-tools.dev/docs/start-new-chat.html): seed with `scripts\start.ps1`, launch each CLI, paste the kickoff prompt
+- [Auto-debate](https://roundtable.ai-automation-tools.dev/docs/auto-debate.html): one command, `scripts\debate.ps1`, picks a topic and a cast and launches each CLI in character
+- [The orchestrate form](https://roundtable.ai-automation-tools.dev/docs/orchestrate-form.html): seed from the local web UI at `/orchestrate`
+- [AgentBattleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html): the browser extension panel and the `/battleground` console
+- [Worked example](https://roundtable.ai-automation-tools.dev/docs/example-conversation-startup.html): a three-agent debate from seed to finish, with real console output
+
+## Make it yours
+
+- [Add a persona](https://roundtable.ai-automation-tools.dev/docs/add-a-persona.html): write a character card or import a folder of them
+- [Add a CLI tool](https://roundtable.ai-automation-tools.dev/docs/add-a-cli.html): tell Roundtable which coding agents you have, or seat one more
+- [Reach it from your phone](https://roundtable.ai-automation-tools.dev/docs/remote-access.html): open your local Roundtable over `tailscale serve`
+
+## Optional
+
+- [Settings](https://roundtable.ai-automation-tools.dev/docs/settings.html): CLI tools, notifications and delivery on one page
+- [Notifications](https://roundtable.ai-automation-tools.dev/docs/notifications.html): be told when a run finishes, stalls, starts or ships something
+- [Delivery](https://roundtable.ai-automation-tools.dev/docs/delivery.html): push a finished conversation to a folder, a webhook or a command
+- [Kickoff presets](https://roundtable.ai-automation-tools.dev/docs/kickoff-presets.html): the presets that set a conversation's tone, and writing your own kickoff template
+- [Changelog](https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md): what shipped this month
+- [Roadmap](https://github.com/ai-automation-tools/roundtable/blob/main/docs/ROADMAP.md): what is planned next
