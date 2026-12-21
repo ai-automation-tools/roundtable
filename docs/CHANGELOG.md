@@ -6,6 +6,10 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 
 ## Unreleased
 
+### Added — `llms.txt` on the homepage (2026-12-20)
+
+- **[roundtable.ai-automation-tools.dev/llms.txt](https://roundtable.ai-automation-tools.dev/llms.txt)** is a plain-text summary in the [llmstxt.org](https://llmstxt.org/) shape for AI assistants, which already send people here: what Roundtable is and who it's for, how it works in one paragraph, then links to the README, the demo and every docs-site page, grouped like the sidebar. A new case in `tests/test_site_homepage.py` fails if a docs page is missing from it or a link in it points at a page or repo file that isn't there. *Findability.*
+
 ### Fixed — a database error no longer reaches the client (2026-12-17)
 
 - The AgentBattleground bridge and the sync routes (`/api/since`, `/api/ingest`) answered a database failure with `db error: <the exception>`, which names tables and can name file paths. They now answer a 500 `{"error": "database error", "code": "db_error"}` and write the exception to the web UI's log. The extension's `/healthz` check, which answers without a token, reports `database not initialised` or `database unavailable` instead of the raw text, so the panel's "the call failed" line reads that way too.

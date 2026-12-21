@@ -138,6 +138,29 @@ def test_reference_pages_link_the_site_not_docs_app():
         assert (SITE / "docs" / f"{name}.html").is_file(), name
 
 
+def test_llms_txt_links_every_docs_page_and_resolves():
+    """homepage/llms.txt (llmstxt.org) is what AI assistants cite: an H1, a
+    summary blockquote, then link lists. Every docs page is in it, and every
+    link points at a page, repo file or host that exists."""
+    import re
+    text = (SITE / "llms.txt").read_text(encoding="utf-8")
+    assert text.startswith("# Roundtable\n\n> "), text[:40]
+    links = re.findall(r"^- \[[^\]]+\]\(([^)\s]+)\)", text, re.M)
+    site_docs = "https://roundtable.ai-automation-tools.dev/docs/"
+    listed = set()
+    for url in links:
+        if url.startswith(site_docs):
+            page = url[len(site_docs):] or "index.html"
+            assert (SITE / "docs" / page).is_file(), url
+            listed.add(page)
+        elif url.startswith(BLOB):
+            assert (SITE.parent / url[len(BLOB):]).is_file(), url
+        else:
+            assert url == DEMO + "/", url
+    assert DEMO + "/" in links and BLOB + "README.md" in links
+    assert listed == {p.name for p in (SITE / "docs").glob("*.html")}
+
+
 def test_every_suite_is_in_the_tests_readme():
     readme = (SITE.parent / "tests" / "README.md").read_text(encoding="utf-8")
     missing = [f.name for f in (SITE.parent / "tests").glob("test_*.py")
