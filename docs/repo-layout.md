@@ -52,6 +52,7 @@ roundtable/
 │   │                             #   the launchers, a worked example, personas, CLIs, remote access. Hand-edited.
 │   └── fonts/                    #   Self-hosted Inter + JetBrains Mono for the docs pages
 │   ├── index.html · 404.html     #   the page · deep-link redirect to the -demo host (the hosted app)
+│   ├── llms.txt                  #   llmstxt.org summary + links to every docs page, for AI assistants
 │   └── favicon.svg · CNAME       #   shared app icon · roundtable.ai-automation-tools.dev
 ├── extension/                    # AgentBattleground — MV3 extension (the browser front)
 │   ├── README.md ★               #   Install + operator walkthrough + adapter table
