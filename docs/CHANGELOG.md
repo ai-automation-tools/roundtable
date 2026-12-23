@@ -6,6 +6,10 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 
 ## Unreleased
 
+### Fixed — Starlette and python-multipart security updates (2026-12-22)
+
+- `starlette` 1.10.0 → 1.11.2 and `python-multipart` 0.0.34 → 0.0.37, for published denial-of-service and path-handling advisories ([Starlette](https://github.com/Kludex/starlette/security/advisories), [python-multipart](https://github.com/Kludex/python-multipart/security/advisories)). *Upstream check.*
+
 ### Added — `llms.txt` on the homepage (2026-12-20)
 
 - **[roundtable.ai-automation-tools.dev/llms.txt](https://roundtable.ai-automation-tools.dev/llms.txt)** is a plain-text summary in the [llmstxt.org](https://llmstxt.org/) shape for AI assistants, which already send people here: what Roundtable is and who it's for, how it works in one paragraph, then links to the README, the demo and every docs-site page, grouped like the sidebar. A new case in `tests/test_site_homepage.py` fails if a docs page is missing from it or a link in it points at a page or repo file that isn't there. *Findability.*
