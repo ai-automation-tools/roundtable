@@ -6,6 +6,11 @@ Decisions the scheduled roadmap runs can't make on their own. Fill in an
 
 ## Open
 
+### Ten merged weekly personas are not in the live DB: re-import them, or were they deleted on purpose?
+- Asked: 2026-12-22 by agent-chat-content
+- Context: The cards for marie-curie, niccolo-machiavelli, abraham-lincoln, ludwig-van-beethoven, marcus-aurelius, coach-dutch-halloran, frederick-douglass, richard-feynman, groucho-marx and jesse-owens are under `agents/Debate-Agents/Weekly-Additions/`, but the local `personas` table has no row for them in any group (checked 2026-12-22; cause unknown). Options: (1) the weekly content run imports them from their cards, without avatars unless you want new ones made; (2) they were removed on purpose, so delete the cards and lower the seed count. Recommendation: (1) if you did not delete them.
+- Answer:
+
 ## Answered
 
 ### Should the user-facing pages under `docs/app/` move to the docs site too?
