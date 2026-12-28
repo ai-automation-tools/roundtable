@@ -161,6 +161,22 @@ def test_llms_txt_links_every_docs_page_and_resolves():
     assert listed == {p.name for p in (SITE / "docs").glob("*.html")}
 
 
+def test_readme_first_screen_answers_what_who_and_how():
+    """The README's first 25 lines say what Roundtable is, who it's for and how
+    to try it (Roadmap, Findability), and the flags in the one command exist."""
+    import re
+    root = SITE.parent
+    top = "\n".join((root / "README.md").read_text(encoding="utf-8").splitlines()[:25])
+    for needle in ("Claude Code and Codex debate over MCP", "local MCP server",
+                   "**Who it's for:**", f"]({DEMO})", "/docs/setup.html)"):
+        assert needle in top, needle
+    command = re.search(r"`\.\\scripts\\debate\.ps1 ([^`]+)`", top)
+    assert command, "no debate.ps1 command"
+    params = (root / "scripts" / "debate.ps1").read_text(encoding="utf-8").split("param(", 1)[1]
+    for flag in re.findall(r"-([A-Z]\w+)", command.group(1)):
+        assert re.search(rf"\]\s+\${flag}\b", params), flag
+
+
 def test_every_suite_is_in_the_tests_readme():
     readme = (SITE.parent / "tests" / "README.md").read_text(encoding="utf-8")
     missing = [f.name for f in (SITE.parent / "tests").glob("test_*.py")
