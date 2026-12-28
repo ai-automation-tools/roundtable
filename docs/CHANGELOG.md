@@ -6,6 +6,10 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 
 ## Unreleased
 
+### Changed — process-flow diagram re-pinned (2026-12-28)
+
+- The diagram is pinned to `aac18942`. The only cited change was a docstring link in `src/orchestrator/availability.py`, so no node, edge or card changed.
+
 ### Fixed — Starlette and python-multipart security updates (2026-12-22)
 
 - `starlette` 1.10.0 → 1.11.2 and `python-multipart` 0.0.34 → 0.0.37, for published denial-of-service and path-handling advisories ([Starlette](https://github.com/Kludex/starlette/security/advisories), [python-multipart](https://github.com/Kludex/python-multipart/security/advisories)). *Upstream check.*

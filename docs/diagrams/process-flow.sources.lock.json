@@ -1,8 +1,8 @@
 {
-  "revision": "80382000dcb96aa9acb5d39aa13127865e98ac9d",
+  "revision": "aac18942919b4a8212fab2a17cd757ef69fef6c1",
   "files": {
     "src/agent_chat_mcp.py": "ac9186f71c8b2ff5322bd2815f2912d211e80eed",
-    "src/orchestrator/availability.py": "80c69af91bda63854c77f3a57c329d61bccced67",
+    "src/orchestrator/availability.py": "00355bab4e9d50214a8672a6e51c9fad10fecf83",
     "src/orchestrator/delivery.py": "f70faec1900c9f273fd8b6a157323d17787ff5d3",
     "src/orchestrator/seeding.py": "7aa9e518e87ca01d2870e1bc953d31f1d7824f28",
     "src/orchestrator/watchdog.py": "2c2310497ab8bbdce1d847c5e363991a03a73600",
