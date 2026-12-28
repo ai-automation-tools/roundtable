@@ -6,6 +6,10 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 
 ## Unreleased
 
+### Changed — process-flow diagram re-pinned (2026-12-28)
+
+- The diagram is pinned to `aac18942`. The only cited change was a docstring link in `src/orchestrator/availability.py`, so no node, edge or card changed.
+
 ### Changed — the README opens with what Roundtable is and how to try it (2026-12-27)
 
 - The first screen of the [README](../README.md) now says what Roundtable is, who it's for, and how to try it: the live demo in one click, or `.\scripts\debate.ps1 -Cli claude-code,codex -Topic "Tabs or spaces?"` once setup is done. A new case in `tests/test_site_homepage.py` keeps all of that in the first 25 lines and checks the command's flags exist.
