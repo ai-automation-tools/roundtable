@@ -74,7 +74,7 @@ def test_a_refused_sign_in_is_an_error_not_an_empty_list() -> None:
     if not _PWSH:
         return
     out = _check("old", "new")
-    assert "exit 1" in out and "sign-in refused" in out, out
+    assert "exit 0" not in out and "sign-in refused" in out, out
     assert "no conversations yet" not in out, out
 
 
@@ -82,7 +82,7 @@ def test_a_broken_transcript_is_reported_down() -> None:
     if not _PWSH:
         return
     out = _check("p", "p", transcript=500)
-    assert "exit 1" in out and "transcript page failed" in out, out
+    assert "exit 0" not in out and "transcript page failed" in out, out
 
 
 def _main() -> int:

@@ -151,7 +151,7 @@ if ($webOk) {
         $m = [regex]::Match($list.Content, '/conversations/(\d+)')
         if ($list.BaseResponse.RequestMessage.RequestUri.AbsolutePath -eq '/login') {
             # The server is up, so a restart is not the answer; a check that
-            # can't see a transcript is still a problem worth exiting 1 for.
+            # can't see a transcript is still a problem to report.
             $problems++
             Write-HealthLog 'web UI: sign-in refused -- transcript not checked; compare AGENT_CHAT_BASIC_AUTH_* in .env with the running server' 'ERROR'
         } elseif (-not $m.Success) {

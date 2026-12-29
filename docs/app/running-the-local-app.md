@@ -130,7 +130,7 @@ dependency.)
 With a password set (`AGENT_CHAT_BASIC_AUTH_PASSWORD`), both requests sign in
 with HTTP Basic, using the same environment-then-`.env` lookup as the server.
 Without that, every page redirects to the sign-in form, which answers 200. If
-the sign-in is refused, the check logs an error and exits 1, but doesn't restart
+the sign-in is refused, the check logs an error and exits non-zero, but doesn't restart
 a server that is answering.
 
 If the process is alive but not answering, the check **stops it first**:

@@ -8,7 +8,7 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 
 ### Fixed — the health check signs in, and a power cut can't corrupt the sync state (2026-12-29)
 
-- `scripts/healthcheck-app.ps1` signs in when the web UI has a password. Since the sign-in form arrived on 2026-12-02 it had been reading the form instead of the conversation list, logging "no conversations yet" and reporting OK without checking a transcript. A refused sign-in now logs an error and exits 1. New `-WebUrl` and `-LogDir` let `tests/test_healthcheck_app.py` run the real script.
+- `scripts/healthcheck-app.ps1` signs in when the web UI has a password. Since the sign-in form arrived on 2026-12-02 it had been reading the form instead of the conversation list, logging "no conversations yet" and reporting OK without checking a transcript. A refused sign-in now logs an error and exits non-zero. New `-WebUrl` and `-LogDir` let `tests/test_healthcheck_app.py` run the real script.
 - `scripts/db_sync.py` flushes `db/.sync-state.json` to disk before replacing the old file. A power cut on 2026-12-13 left it full of NUL bytes, and the sidecar refused to start for two weeks.
 
 ### Changed — process-flow diagram re-pinned (2026-12-28)
