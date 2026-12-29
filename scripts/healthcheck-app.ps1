@@ -42,6 +42,13 @@
 .PARAMETER TimeoutSeconds
   HTTP probe timeout (default 10).
 
+.PARAMETER WebUrl
+  Where the web UI answers. Only for tests, with -Repair:$false: a repair
+  always acts on port 8765.
+
+.PARAMETER LogDir
+  Where healthcheck.log and the alert marker live (default: db/).
+
 .EXAMPLE
   .\scripts\healthcheck-app.ps1 -Repair:$false
   # Report only.
@@ -51,7 +58,9 @@
 param(
     [switch] $Repair = $true,
     [int]    $TimeoutSeconds = 10,
-    [switch] $SkipConversations
+    [switch] $SkipConversations,
+    [string] $WebUrl = 'http://127.0.0.1:8765/',
+    [string] $LogDir
 )
 
 $ErrorActionPreference = 'Stop'
@@ -60,9 +69,8 @@ $ProjectRoot = (Resolve-Path "$PSScriptRoot\..").Path
 $Python      = Join-Path $ProjectRoot '.venv\Scripts\python.exe'
 $StartScript = Join-Path $ProjectRoot 'scripts\startup-app.ps1'
 $StopScript  = Join-Path $ProjectRoot 'scripts\stop-app.ps1'
-$LogDir      = Join-Path $ProjectRoot 'db'
+if (-not $LogDir) { $LogDir = Join-Path $ProjectRoot 'db' }
 $HealthLog   = Join-Path $LogDir 'healthcheck.log'
-$WebUrl      = 'http://127.0.0.1:8765/'
 $Pwsh        = (Get-Process -Id $PID).Path
 
 if (-not (Test-Path $LogDir)) { New-Item -ItemType Directory -Path $LogDir | Out-Null }
@@ -73,6 +81,31 @@ function Write-HealthLog {
     $line = "$ts [$Level] $Message"
     Add-Content -Path $HealthLog -Value $line
     Write-Host $line
+}
+
+# With a password set, every page redirects to /login without credentials, and
+# the form answers 200. So sign in the way a script does, with HTTP Basic. Same
+# lookup as src/web/security.py: the environment, then the repo-root .env.
+function Get-Setting {
+    param([string] $Name)
+    $value = [Environment]::GetEnvironmentVariable($Name)
+    if ($value) { return $value }
+    $envFile = Join-Path $ProjectRoot '.env'
+    if (-not (Test-Path $envFile)) { return '' }
+    foreach ($line in Get-Content $envFile -Encoding utf8) {
+        $key, $rest = ($line.Trim() -creplace '^export ', '') -split '=', 2
+        if ($null -ne $rest -and $key.Trim() -ceq $Name) { return $rest.Trim().Trim([char[]]"`"'") }
+    }
+    return ''
+}
+
+$WebRequest = @{ UseBasicParsing = $true; TimeoutSec = $TimeoutSeconds; Headers = @{} }
+$password = Get-Setting 'AGENT_CHAT_BASIC_AUTH_PASSWORD'
+if ($password) {
+    $user = Get-Setting 'AGENT_CHAT_BASIC_AUTH_USER'
+    if (-not $user) { $user = 'admin' }
+    $WebRequest.Headers.Authorization = 'Basic ' + [Convert]::ToBase64String(
+        [Text.Encoding]::UTF8.GetBytes("${user}:$password"))
 }
 
 # Identify OUR processes by the command line, not by ExecutablePath.
@@ -103,7 +136,7 @@ $problems = 0
 # the only thing this app exists to show.
 $webOk = $false
 try {
-    $r = Invoke-WebRequest -Uri $WebUrl -UseBasicParsing -TimeoutSec $TimeoutSeconds
+    $r = Invoke-WebRequest -Uri $WebUrl @WebRequest
     $webOk = ($r.StatusCode -eq 200)
     if (-not $webOk) { Write-HealthLog "web UI: HTTP $($r.StatusCode) from $WebUrl" 'WARN' }
 } catch {
@@ -114,13 +147,18 @@ if ($webOk) {
     # Newest conversation, found from the list page rather than the DB: this is
     # a probe of what a browser gets, and it must not need the venv to run.
     try {
-        $list = Invoke-WebRequest -Uri "$WebUrl`conversations" -UseBasicParsing -TimeoutSec $TimeoutSeconds
+        $list = Invoke-WebRequest -Uri "${WebUrl}conversations" @WebRequest
         $m = [regex]::Match($list.Content, '/conversations/(\d+)')
-        if (-not $m.Success) {
+        if ($list.BaseResponse.RequestMessage.RequestUri.AbsolutePath -eq '/login') {
+            # The server is up, so a restart is not the answer; a check that
+            # can't see a transcript is still a problem worth exiting 1 for.
+            $problems++
+            Write-HealthLog 'web UI: sign-in refused -- transcript not checked; compare AGENT_CHAT_BASIC_AUTH_* in .env with the running server' 'ERROR'
+        } elseif (-not $m.Success) {
             Write-HealthLog 'web UI: no conversations yet -- transcript probe skipped'
         } else {
             $cid = $m.Groups[1].Value
-            $t = Invoke-WebRequest -Uri "$WebUrl`conversations/$cid" -UseBasicParsing -TimeoutSec $TimeoutSeconds
+            $t = Invoke-WebRequest -Uri "${WebUrl}conversations/$cid" @WebRequest
             if ($t.StatusCode -eq 200) {
                 Write-HealthLog "web UI: transcript #$cid renders (HTTP 200)"
             } else {
@@ -162,7 +200,7 @@ if ($webOk) {
         & $Pwsh -NoProfile -ExecutionPolicy Bypass -File $StartScript -SkipSidecar | Out-Null
         Start-Sleep -Seconds 3
         try {
-            $r2 = Invoke-WebRequest -Uri $WebUrl -UseBasicParsing -TimeoutSec $TimeoutSeconds
+            $r2 = Invoke-WebRequest -Uri $WebUrl @WebRequest
             if ($r2.StatusCode -eq 200) { Write-HealthLog 'web UI: recovered (HTTP 200)'; $problems-- }
             else { Write-HealthLog "web UI: still unhealthy (HTTP $($r2.StatusCode))" 'ERROR' }
         } catch {

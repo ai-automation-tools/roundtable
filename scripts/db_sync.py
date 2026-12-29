@@ -268,26 +268,27 @@ def load_state(path: Path) -> State:
 def save_state(path: Path, state: State) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(
-        json.dumps(
-            {
-                "last_message_id": state.last_message_id,
-                "conversations_updated_after": state.conversations_updated_after,
-                "pulled_updated_at": state.pulled_updated_at,
-                "known_conversation_ids": sorted(state.known_conversation_ids),
-                "personas_updated_after": state.personas_updated_after,
-                "pulled_personas_updated_at": state.pulled_personas_updated_at,
-                "known_persona_keys": sorted(state.known_persona_keys),
-                "excluded_conversation_ids": sorted(
-                    state.excluded_conversation_ids
-                ),
-                "recent_pushed": state.recent_pushed,
-            },
-            indent=2,
-            sort_keys=True,
-        ),
-        encoding="utf-8",
+    text = json.dumps(
+        {
+            "last_message_id": state.last_message_id,
+            "conversations_updated_after": state.conversations_updated_after,
+            "pulled_updated_at": state.pulled_updated_at,
+            "known_conversation_ids": sorted(state.known_conversation_ids),
+            "personas_updated_after": state.personas_updated_after,
+            "pulled_personas_updated_at": state.pulled_personas_updated_at,
+            "known_persona_keys": sorted(state.known_persona_keys),
+            "excluded_conversation_ids": sorted(state.excluded_conversation_ids),
+            "recent_pushed": state.recent_pushed,
+        },
+        indent=2,
+        sort_keys=True,
     )
+    # Flush before the rename: a power cut can keep the rename and lose the
+    # data, leaving a file of NUL bytes that stops every later start.
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(text)
+        f.flush()
+        os.fsync(f.fileno())
     os.replace(tmp, path)
 
 

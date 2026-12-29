@@ -66,6 +66,7 @@ installs it, and the suite prints `SKIP` without it. To run it locally:
 | [**`test_login.py`**](test_login.py) | The `/login` form: a page redirects to it, a wrong password is refused, a right one sets a signed `rt_session` cookie and lands where you were going, `/logout` clears it, scripts still get HTTP Basic, `next` never leaves the site, sessions expire and die with a password change. |
 | [**`test_persona_explorer.py`**](test_persona_explorer.py) | The public persona explorer (`/personas`, `/personas/{slug}`, card and zip downloads): the AI-Models group stays out of the grid, filters are GET params, a cover never renders broken. |
 | [**`test_spawn_allowlist.py`**](test_spawn_allowlist.py) | The launch command a spawned seat gets: an allowlist, never a bypass flag; each seat's deny flags (Antigravity's `--sandbox --settings` rules) and OpenCode permission block; every seat starting in its folder outside the repo; the PID record line, `config/NO_SPAWN`, *close windows*, and a launch path with an apostrophe. Needs `pwsh`. |
+| [**`test_healthcheck_app.py`**](test_healthcheck_app.py) | `scripts/healthcheck-app.ps1` signs in and checks a transcript, run for real against a stub server. Windows with `pwsh` only. |
 | [**`test_maintain_app.py`**](test_maintain_app.py) | `scripts/maintain-app.ps1` fails loudly and prunes only its own backups, run for real against temp paths. Needs `pwsh` and the venv. |
 
 ## 📐 Conventions
