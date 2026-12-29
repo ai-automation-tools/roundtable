@@ -829,6 +829,23 @@ def test_an_upgraded_file_keeps_every_old_row_public_and_new_ones_private():
         assert db_sync.read_unpublished_ids(db_path) == {new}
 
 
+def test_the_state_file_is_flushed_to_disk_before_it_replaces_the_old_one():
+    """A power cut on 2026-12-13 left the renamed file full of NUL bytes."""
+    real_fsync, real_replace = db_sync.os.fsync, db_sync.os.replace
+    calls: list[str] = []
+    with tempfile.TemporaryDirectory(**_TMP) as td:
+        path = Path(td) / ".sync-state.json"
+        state = db_sync.State(last_message_id=7, known_conversation_ids=[1, 2])
+        try:
+            db_sync.os.fsync = lambda fd: (calls.append("fsync"), real_fsync(fd))[1]
+            db_sync.os.replace = lambda a, b: (calls.append("replace"), real_replace(a, b))[1]
+            db_sync.save_state(path, state)
+        finally:
+            db_sync.os.fsync, db_sync.os.replace = real_fsync, real_replace
+        assert calls == ["fsync", "replace"], calls
+        assert db_sync.load_state(path) == state
+
+
 def _main() -> int:
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failures = 0
