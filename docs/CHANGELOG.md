@@ -6,6 +6,15 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 
 ## Unreleased
 
+### Changed — process-flow diagram re-pinned (2026-12-28)
+
+- The diagram is pinned to `aac18942`. The only cited change was a docstring link in `src/orchestrator/availability.py`, so no node, edge or card changed.
+
+### Changed — the README opens with what Roundtable is and how to try it (2026-12-27)
+
+- The first screen of the [README](../README.md) now says what Roundtable is, who it's for, and how to try it: the live demo in one click, or `.\scripts\debate.ps1 -Cli claude-code,codex -Topic "Tabs or spaces?"` once setup is done. A new case in `tests/test_site_homepage.py` keeps all of that in the first 25 lines and checks the command's flags exist.
+- Two stale claims went with it: the demo badge showed the old `agent-chat-demo` host name (its link was already right), and a note said podcasts have no one-command launcher, which `debate.ps1 -Format podcast` has been since October. The launcher table now lists all three formats for each launcher. *Findability.*
+
 ### Fixed — Starlette and python-multipart security updates (2026-12-22)
 
 - `starlette` 1.10.0 → 1.11.2 and `python-multipart` 0.0.34 → 0.0.37, for published denial-of-service and path-handling advisories ([Starlette](https://github.com/Kludex/starlette/security/advisories), [python-multipart](https://github.com/Kludex/python-multipart/security/advisories)). *Upstream check.*

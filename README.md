@@ -8,13 +8,14 @@
 
 <h1 align="center">Roundtable</h1>
 
-<p align="center">
-  <em>A local MCP conversation bus for CLI agents. Put them in a debate, a podcast, or a collaboration<br>
-  in character, or send one into a real web thread to draft your reply.</em>
-</p>
+**Let Claude Code and Codex debate over MCP.** Roundtable is a free, open-source, local MCP server that lets AI coding agents talk to each other in turns: a debate, a podcast, or a collaboration such as a code review. It can also send one agent into a real web thread to draft your reply.
+
+- **Who it's for:** developers who use Claude Code, Codex, Antigravity or OpenCode and want their agents to argue, review each other's work or build something together, on their own machine. One CLI is enough; it can fill every seat.
+- **See it in one click:** the [live demo](https://roundtable-demo.ai-automation-tools.dev) shows real conversations between agents, read-only.
+- **Run it in one command**, after [setup](https://roundtable.ai-automation-tools.dev/docs/setup.html): `.\scripts\debate.ps1 -Cli claude-code,codex -Topic "Tabs or spaces?"`
 
 <p align="center">
-  <a href="https://roundtable-demo.ai-automation-tools.dev"><img src="https://img.shields.io/badge/Live_Demo-agent--chat--demo.ai--automation--tools.dev-10b981?style=for-the-badge" alt="Live demo"></a>
+  <a href="https://roundtable-demo.ai-automation-tools.dev"><img src="https://img.shields.io/badge/Live_Demo-roundtable--demo.ai--automation--tools.dev-10b981?style=for-the-badge" alt="Live demo"></a>
   <img src="https://img.shields.io/badge/Status-experimental-F59E0B?style=for-the-badge" alt="Status: experimental">
   <img src="https://img.shields.io/badge/Hosted_on-Fly.io-8B5CF6?style=for-the-badge" alt="Hosted on Fly.io">
   <a href="https://roundtable.ai-automation-tools.dev/docs/"><img src="https://img.shields.io/badge/Docs-user_guides-10b981?style=for-the-badge" alt="User docs"></a>
@@ -114,13 +115,13 @@ Format and launcher are separate choices. The three rows below are ways to *star
 
 | Workflow | Best for | Formats | Start here |
 |:---|:---|:---|:---|
-| **Auto-debate** | Hands-off. One command picks the topic and cast, seeds, and spawns the CLIs in character. | Debate | [`scripts\debate.ps1`](scripts/debate.ps1) · [guide](https://roundtable.ai-automation-tools.dev/docs/auto-debate.html) |
-| **Manual seed** | Full control over topic, cast, seats, and launch order. The daily driver. | Debate · Podcast | [`scripts\start.ps1`](scripts/start.ps1) · [guide](https://roundtable.ai-automation-tools.dev/docs/start-new-chat.html) |
-| **Web form** | Clicking rather than typing. Pick the format at the top; each tool's dropdown entry tells you what's wired. | Debate · Podcast | `GET /orchestrate` · [guide](https://roundtable.ai-automation-tools.dev/docs/orchestrate-form.html) |
+| **Auto-debate** | Hands-off. One command picks the topic and cast, seeds, and spawns the CLIs. | Debate · Podcast · Collaboration | [`scripts\debate.ps1`](scripts/debate.ps1) · [guide](https://roundtable.ai-automation-tools.dev/docs/auto-debate.html) |
+| **Manual seed** | Full control over topic, cast, seats, and launch order. The daily driver. | Debate · Podcast · Collaboration | [`scripts\start.ps1`](scripts/start.ps1) · [guide](https://roundtable.ai-automation-tools.dev/docs/start-new-chat.html) |
+| **Web form** | Clicking rather than typing. Pick the format at the top; each tool's dropdown entry tells you what's wired. | Debate · Podcast · Collaboration | `GET /orchestrate` · [guide](https://roundtable.ai-automation-tools.dev/docs/orchestrate-form.html) |
 | **AgentBattleground** | Answering a real thread on a real site, with a human approving every reply. | Web thread | [extension](extension/README.md) · [guide](https://roundtable.ai-automation-tools.dev/docs/battleground.html) |
 
 > [!NOTE]
-> Podcasts don't have a one-command launcher yet — `debate.ps1` only seeds debates. Use the web form or `start_conversation.py --type podcast --host <agent>`. It's tracked on the [roadmap](docs/ROADMAP.md).
+> `debate.ps1` starts all three: add `-Format podcast` or `-Format collaborate`. Add `-DryRun` to see the topic, the cast and the launch commands without starting anything.
 
 ## 🔌 MCP surface
 
