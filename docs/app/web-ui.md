@@ -804,7 +804,7 @@ a cli that's already a debater, or an unresolvable host persona)**.
     {
       "cli": "codex",
       "ok": false,
-      "config_path": "C:\\Users\\mikes\\.codex\\config.toml",
+      "config_path": "C:\\Users\\you\\.codex\\config.toml",
       "command": null,
       "launcher_path": null,
       "failures": [{ "code": "config_missing", "detail": "Codex MCP config not found at …" }]
