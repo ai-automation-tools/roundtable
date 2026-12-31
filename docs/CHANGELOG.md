@@ -6,6 +6,10 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 
 ## Unreleased
 
+### Fixed — no account name in the web UI's example response (2026-12-29)
+
+- The preflight-failure example in [web-ui.md](app/web-ui.md) showed a path under the owner's Windows account; it reads `C:\\Users\\you\\...` now.
+
 ### Fixed — the health check signs in, and a power cut can't corrupt the sync state (2026-12-29)
 
 - `scripts/healthcheck-app.ps1` signs in when the web UI has a password. Since the sign-in form arrived on 2026-12-02 it had been reading the form instead of the conversation list, logging "no conversations yet" and reporting OK without checking a transcript. A refused sign-in now logs an error and exits non-zero. New `-WebUrl` and `-LogDir` let `tests/test_healthcheck_app.py` run the real script.
