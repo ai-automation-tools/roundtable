@@ -292,6 +292,8 @@ def test_quick_access_panel() -> None:
             expect(topic).to_have_value(f"{title} — {site.url}")
             assert len(db.list_conversations()) == 1 and not spawned
 
+            panel.bring_to_front()
+
             # A podcast with everyone on one tool: the host takes the first
             # seat, the guest the second. A look at another tab keeps the form.
             app.get_by_label("Format").select_option("podcast")

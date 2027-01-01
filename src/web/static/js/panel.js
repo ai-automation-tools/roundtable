@@ -288,7 +288,8 @@
     const hostCheck = h('label', { class: 'check' }, hostOn, hostLabel);
     const hostTool = toolSelect('Host tool');
     const hostPersona = h('select', { 'aria-label': 'Host persona' }, PERSONA_OPTIONS());
-    const hostSeat = h('div', { class: 'seat' }, hostTool, hostPersona);
+    const hostLegend = h('legend');
+    const hostSeat = h('fieldset', null, hostLegend, h('div', { class: 'seat' }, hostTool, hostPersona));
     const seats = h('div');
     const seatsLegend = h('legend');
     const add = h('button', { type: 'button', onclick: () => { addSeat(); relabel(); } }, '+ Add a seat');
@@ -360,7 +361,7 @@
       preset.replaceChildren(...options([...t.presets.map((p) => [p, DATA.presets[p].label]), ['', 'None (paste the prompt yourself)']]));
       preset.value = t.defaultPreset || '';
       for (const r of seats.children) fillRoles(r);
-      hostLabel.textContent = t.leadLabel;
+      hostLegend.textContent = t.leadLabel;
       hostTool.setAttribute('aria-label', t.leadLabel + ' tool');
       hostPersona.setAttribute('aria-label', t.leadLabel + ' persona');
       fillTurns();
