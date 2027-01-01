@@ -41,7 +41,7 @@ export const DEFAULTS = {
   personaName: '',
   personaInstructions: '',
   /** The view the panel reopens on: 'page' or 'app'. */
-  view: 'page',
+  view: 'app',
   autoRecapture: false,
   autoSeconds: 90,
 };

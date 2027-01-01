@@ -139,7 +139,11 @@ def _authorized(request: Request) -> bool:
     passes: an unset token used to mean "open", which let any extension on
     the machine drive the bridge.
     """
-    if is_same_origin(request) and (_is_public_readonly() or has_write_secret(request)):
+    # A page's own GET carries no Origin, but the browser says where it came
+    # from in Sec-Fetch-Site (the quick-access panel reads arenas this way).
+    own_page = is_same_origin(request) or (
+        request.method == "GET" and request.headers.get("sec-fetch-site") == "same-origin")
+    if own_page and (_is_public_readonly() or has_write_secret(request)):
         return True
     expected = _bridge_token()
     if not expected:

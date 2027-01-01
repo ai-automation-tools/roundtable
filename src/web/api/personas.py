@@ -69,6 +69,15 @@ def api_persona_list(request: Request) -> Response:
     )
 
 
+def api_persona_get(request: Request) -> Response:
+    """GET /api/personas/{slug} — one persona with its card body."""
+    p = personas_registry.get_persona(request.path_params["slug"])
+    if p is None:
+        return JSONResponse({"error": "persona not found", "code": "not_found"}, status_code=404)
+    return JSONResponse({"slug": p.slug, "name": p.name, "group": p.group,
+                         "tags": p.tags, "body": p.body})
+
+
 def api_persona_create(request: Request) -> Response:
     """POST /api/personas — create a new persona."""
     if not personas_registry.root_exists():

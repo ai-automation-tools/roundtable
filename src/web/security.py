@@ -98,7 +98,7 @@ _UUID_RE = re.compile(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")
 
 def extension_frame_ancestors() -> list[str]:
     """The configured extension(s) as origins that may frame the app's pages:
-    the panel's App view is the web UI in a frame. Read per page, like the
+    the panel's Quick access view is a page of this app in a frame. Read per page, like the
     bridge's own check, so an ``.env`` edit needs no restart. An id that isn't
     Chrome's or Firefox's shape is dropped, so nothing else reaches the header."""
     out = []

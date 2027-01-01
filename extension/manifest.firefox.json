@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Roundtable",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Run Roundtable from the browser: start and watch AI agent conversations, manage personas, and draft replies to the thread you're reading.",
   "browser_specific_settings": {
     "gecko": {

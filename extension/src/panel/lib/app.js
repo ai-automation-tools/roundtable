@@ -1,10 +1,10 @@
 /**
- * Roundtable extension — the whole app, inside the panel.
+ * Roundtable extension — the Quick access view.
  *
- * The App view is a frame on the local web UI, not a second copy of it: the
- * transcripts, the launch form, personas, arenas and settings are the server's
- * own pages, and the app's own nav rail (icons only at this width) moves
- * between them. A page added to the web UI is in the extension the same day.
+ * It shows `/panel`, a small page the local web UI serves for exactly this:
+ * five tabs (Chats, New, Personas, Arenas, Settings) built for a sidebar, not
+ * the app's full pages squeezed into one. Add a feature there
+ * (`src/web/static/js/panel.js`) and the extension needs no update.
  *
  * The server allows the frame only for an extension id in
  * `AGENT_CHAT_EXTENSION_IDS`. The pages' requests are the app's own,
@@ -15,7 +15,7 @@ import { ext, $, say, state } from './state.js';
 import { extensionId } from './bridge.js';
 import { persistSettings } from './settings.js';
 
-/** The last address sent to the frame, for "Open in a tab". */
+/** The address the frame was last sent to; empty until it has loaded once. */
 let current = '';
 
 export function showView(view) {
@@ -36,11 +36,14 @@ async function frameProblem() {
   const { bridgeUrl } = state.settings;
   let res;
   try {
-    res = await fetch(`${bridgeUrl}/extension`, {
+    res = await fetch(`${bridgeUrl}/panel`, {
       method: 'HEAD', credentials: 'omit', cache: 'no-store',
     });
   } catch {
     return `No answer from ${bridgeUrl}. Start the Roundtable web UI, then try again.`;
+  }
+  if (res.status === 404) {
+    return 'This Roundtable is older than the extension. Update the repo and restart the web UI.';
   }
   if ((res.headers.get('content-security-policy') || '').includes(location.origin)) return '';
   return 'Roundtable is running but doesn’t allow this extension to show it. Add ' +
@@ -49,12 +52,12 @@ async function frameProblem() {
 }
 
 /**
- * Show the app. With a `path`, go to that page; without one, keep whatever
- * the frame already has open.
+ * Show Quick access. With a `topic`, open its launch form filled in; without
+ * one, keep whatever the frame already has open.
  */
-export async function openApp(path) {
+export async function openApp(topic) {
   await showView('app');
-  if (!path && current) return;
+  if (!topic && current) return;
   const problem = await frameProblem();
   $('app-problem').classList.toggle('hidden', !problem);
   $('app-frame').classList.toggle('hidden', Boolean(problem));
@@ -63,20 +66,24 @@ export async function openApp(path) {
     current = '';
     return;
   }
-  const url = new URL(path || '/conversations', state.settings.bridgeUrl);
-  current = url.href;
-  // The app hides its source bar and theme switch when it is embedded.
+  const url = new URL('/panel', state.settings.bridgeUrl);
+  // The sign-in page hides its outer chrome when it is embedded.
   url.searchParams.set('embed', '1');
-  $('app-frame').src = url.href;
+  if (topic) {
+    url.searchParams.set('topic', topic);
+    url.searchParams.set('t', Date.now());  // the same page twice still reloads the frame
+  }
+  current = url.href;
+  $('app-frame').src = current;
 }
 
 export function openAppInTab() {
-  return ext.tabs.create({ url: current || state.settings.bridgeUrl });
+  return ext.tabs.create({ url: new URL('/conversations', state.settings.bridgeUrl).href });
 }
 
-/** /orchestrate with the page you're on as the topic. Fills the form only. */
+/** The launch form with the page you're on as the topic. Fills it only. */
 export function discussPage() {
   const { title, url } = state.tab;
   const topic = [title, url].filter(Boolean).join(' — ');
-  return openApp(`/orchestrate?topic=${encodeURIComponent(topic)}`);
+  return openApp(topic);
 }

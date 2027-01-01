@@ -6,6 +6,14 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 
 ## Unreleased
 
+### Changed — the extension is a quick-access sidebar, not the app in a frame (2027-01-01)
+
+- **Quick access** replaces the App view. It has the app's features in five compact tabs made for a narrow panel: **Chats** (search, live transcript, stop, export, delete), **New** (launch), **Personas** (create, edit, delete), **Arenas** (review drafts) and **Settings** (CLI tools, notifications, delivery folder). Long-form pages open in a browser tab. The panel opens on it by default.
+- It is a new page, `/panel`, served by the app. Features added there reach the extension without an update. The hosted mirror redirects it to `/extension`.
+- New `GET /api/personas/{slug}` returns one persona with its card. The app's own pages can now read `/api/battleground/*` with their sign-in; the token rule for everything else is unchanged.
+- `/logout?next=` returns to where you were after signing in again.
+- Extension version 0.4.0. Restart the web UI after updating.
+
 ### Changed — the browser extension is now Roundtable, with the whole app in it (2027-01-01)
 
 - **Renamed** from AgentBattleground to **Roundtable**, with the app's icon and colours (dark only, like the app it shows). "Battleground" is still the web-thread feature: its bridge API, `.env` names, tables, `/battleground` page and skill are unchanged. The Firefox add-on id is now `roundtable@ai-automation-tools.dev`, so a Firefox install starts with fresh settings; a Chrome install loaded from the same folder keeps its id and settings.

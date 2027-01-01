@@ -368,6 +368,67 @@ def _delivery_toggle_html() -> str:
     )
 
 
+def conv_types_data() -> dict[str, dict]:
+    """Each type's seat rules and labels, as the launch scripts need them
+    (js/orchestrate.js and the quick-access page, js/panel.js)."""
+    return {
+        key: {
+            "label": t.label,
+            "leadRole": t.lead_role,
+            "leadLabel": t.lead_label,
+            "leadRequired": t.lead_required,
+            "memberLabel": t.member_label,
+            "membersLabel": t.members_label,
+            "minMembers": t.min_members,
+            "maxMembers": t.max_members,
+            "defaultPreset": t.default_preset,
+            "guideUrl": t.guide_url,
+            "guideLabel": t.guide_label,
+            "leadNeedsOwnSeat": t.lead_needs_own_seat,
+            "minParticipants": t.min_participants,
+            "maxParticipants": t.max_participants,
+            "firstLabel": (
+                f"First speaker ({t.lead_label.lower()})"
+                if t.lead_required and not t.lead_needs_own_seat
+                else "First speaker"
+            ),
+            "firstHint": (
+                f"Whoever goes first is the {t.lead_label.lower()}: they frame "
+                f"the goal, put decisions to the group, and write the "
+                f"{t.deliverable_label.lower()} on their last turn. Leave it "
+                f"on \u201c(first selected)\u201d and the top seat takes it."
+                if t.lead_required and not t.lead_needs_own_seat
+                else ""
+            ),
+            # Extra seats this format offers \u2014 a member seat re-briefed, not an
+            # additional CLI window. Rendered as one dropdown each, populated
+            # from the seats already checked. Empty for every type but
+            # `collaborate` today, and an empty list hides the whole section.
+            "extraRoles": [
+                {"role": e.role, "label": e.label, "plural": e.plural,
+                 "maxCount": e.max_count, "hint": e.hint}
+                for e in t.extra_roles
+            ],
+            # Sub-types offered for this format. Presets are the sub-type axis
+            # \u2014 see src/presets.py.
+            "presets": list(presets_for(key)),
+        }
+        for key, t in CONV_TYPES.items()
+    }
+
+
+def presets_data() -> dict[str, dict]:
+    """``src/presets.py`` as the launch scripts need it."""
+    return {
+        name: {
+            "label": preset_label(name),
+            "max_turns": PRESETS[name]["max_turns"],
+            "mode": PRESETS[name]["mode"],
+        }
+        for name in PRESET_NAMES
+    }
+
+
 def _render_orchestrate(
     initial_preflight: list[orch_preflight.PreflightResult],
     persona_roster: list[dict] | None = None,
@@ -478,50 +539,6 @@ def _render_orchestrate(
         "</label>"
         for key in CONV_TYPE_KEYS
     )
-    conv_types_data = {
-        key: {
-            "label": t.label,
-            "leadRole": t.lead_role,
-            "leadLabel": t.lead_label,
-            "leadRequired": t.lead_required,
-            "memberLabel": t.member_label,
-            "membersLabel": t.members_label,
-            "minMembers": t.min_members,
-            "maxMembers": t.max_members,
-            "defaultPreset": t.default_preset,
-            "guideUrl": t.guide_url,
-            "guideLabel": t.guide_label,
-            "leadNeedsOwnSeat": t.lead_needs_own_seat,
-            "minParticipants": t.min_participants,
-            "maxParticipants": t.max_participants,
-            "firstLabel": (
-                f"First speaker ({t.lead_label.lower()})"
-                if t.lead_required and not t.lead_needs_own_seat
-                else "First speaker"
-            ),
-            "firstHint": (
-                f"Whoever goes first is the {t.lead_label.lower()}: they frame "
-                f"the goal, put decisions to the group, and write the "
-                f"{t.deliverable_label.lower()} on their last turn. Leave it "
-                f"on \u201c(first selected)\u201d and the top seat takes it."
-                if t.lead_required and not t.lead_needs_own_seat
-                else ""
-            ),
-            # Extra seats this format offers \u2014 a member seat re-briefed, not an
-            # additional CLI window. Rendered as one dropdown each, populated
-            # from the seats already checked. Empty for every type but
-            # `collaborate` today, and an empty list hides the whole section.
-            "extraRoles": [
-                {"role": e.role, "label": e.label, "plural": e.plural,
-                 "maxCount": e.max_count, "hint": e.hint}
-                for e in t.extra_roles
-            ],
-            # Sub-types offered for this format. Presets are the sub-type axis
-            # \u2014 see src/presets.py.
-            "presets": list(presets_for(key)),
-        }
-        for key, t in CONV_TYPES.items()
-    }
     # Server-rendered for the initially-checked type; the JS re-points it when
     # the operator switches format.
     guide_url = html.escape(CONV_TYPES[checked_type].guide_url, quote=True)
@@ -545,15 +562,6 @@ def _render_orchestrate(
         + _preset_help("", "None")
         + "</label>"
     ) + "".join(_preset_radio(n) for n in PRESET_NAMES)
-
-    # JS-side preset table: keep in sync with src/presets.py PRESETS.
-    presets_data = {
-        name: {
-            "max_turns": PRESETS[name]["max_turns"],
-            "mode": PRESETS[name]["mode"],
-        }
-        for name in PRESET_NAMES
-    }
 
     # The title cap the form enforces is the SAME number `seed_conversation()`
     # rejects on, imported rather than repeated — a form that let you type past
@@ -594,8 +602,8 @@ def _render_orchestrate(
     # Everything js/orchestrate.js needs from the server, as one escaped JSON
     # block (audit RT-34 — the script is a static file, not an f-string).
     orch_data = json_script("orch-data", {
-        "presets": presets_data,
-        "convTypes": conv_types_data,
+        "presets": presets_data(),
+        "convTypes": conv_types_data(),
         "maxSeatsPerCli": orch_seats.MAX_SEATS_PER_CLI,
         "personaMax": persona_max,
         "topicMax": topic_max,

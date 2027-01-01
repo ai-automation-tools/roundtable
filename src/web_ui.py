@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import os
 import time
+from urllib.parse import quote
 
 import uvicorn
 from starlette.applications import Starlette
@@ -69,6 +70,7 @@ from web.api.personas import (  # noqa: E402
     api_persona_bulk_delete,
     api_persona_create,
     api_persona_delete,
+    api_persona_get,
     api_persona_import,
     api_persona_list,
     api_persona_update,
@@ -117,6 +119,7 @@ from web.render.conversations import (  # noqa: E402
 from web.render.extension import _render_extension_page  # noqa: E402
 from web.render.home import _render_homepage  # noqa: E402
 from web.render.login import render_login  # noqa: E402
+from web.render.panel import render_panel  # noqa: E402
 from web.render.orchestrate import (  # noqa: E402
     _render_orchestrate,
     _render_orchestrate_readonly,
@@ -199,6 +202,31 @@ def conversation_view(request: Request) -> Response:
     )
 
 
+def _persona_roster() -> list[dict]:
+    """Every persona by group, for the two launch forms' pickers."""
+    return [
+        {
+            "group": g,
+            "personas": [
+                {"slug": p.slug, "name": p.name}
+                for p in orch_personas.list_personas(g)
+            ],
+        }
+        for g in orch_personas.discover_groups()
+    ]
+
+
+def panel_page(request: Request) -> Response:
+    """GET /panel — the quick-access sidebar the browser extension shows.
+    ``?topic=`` opens its launch form with the topic filled in.
+
+    Everything on it acts on this machine, so the hosted mirror sends a visitor
+    to the page that explains the extension."""
+    if _is_public_readonly():
+        return RedirectResponse("/extension", status_code=302)
+    return HTMLResponse(render_panel(orch_availability.available_clis(), _persona_roster()))
+
+
 def orchestrate(request: Request) -> Response:
     """GET /orchestrate — local: seed-conversation form with page-load preflight;
     hosted (read-only): a local-only explainer (the mirror can't spawn CLIs).
@@ -216,19 +244,9 @@ def orchestrate(request: Request) -> Response:
     # scripts/setup/add_agent_seat.py still show up on the next page load.
     seat_ids = orch_availability.available_seats()
     initial_preflight = orch_preflight.run_preflight(seat_ids)
-    persona_roster = [
-        {
-            "group": g,
-            "personas": [
-                {"slug": p.slug, "name": p.name}
-                for p in orch_personas.list_personas(g)
-            ],
-        }
-        for g in orch_personas.discover_groups()
-    ]
     return HTMLResponse(_render_orchestrate(
         initial_preflight,
-        persona_roster,
+        _persona_roster(),
         availability={
             "declared": orch_availability.is_declared(),
             "clis": orch_availability.available_clis(),
@@ -371,8 +389,11 @@ def login_submit(request: Request) -> Response:
 
 
 def logout(request: Request) -> Response:
-    """GET /logout — drop the session cookie, back to the form."""
-    response = RedirectResponse("/login", status_code=303)
+    """GET /logout — drop the session cookie, back to the form. ``?next=`` is
+    where signing in again lands (the quick-access panel returns to itself)."""
+    nxt = _security.safe_next(request.query_params.get("next", ""))
+    response = RedirectResponse(
+        "/login" if nxt == "/" else f"/login?next={quote(nxt)}", status_code=303)
     response.delete_cookie(_security.SESSION_COOKIE, path="/")
     return response
 
@@ -435,6 +456,7 @@ routes = [
     Route("/api/settings/delivery", api_delivery_settings, methods=["GET"]),
     Route("/api/settings/delivery", api_delivery_settings_save, methods=["POST"]),
     Route("/extension", extension_page),
+    Route("/panel", panel_page),
     # The arena console. Reads only; its actions POST to the bridge routes
     # below, so there is no new write surface to gate.
     Route("/battleground", battleground_page),
@@ -452,6 +474,7 @@ routes = [
     Route("/api/personas", api_persona_create, methods=["POST"]),
     Route("/api/personas/import", api_persona_import, methods=["POST"]),
     Route("/api/personas/bulk-delete", api_persona_bulk_delete, methods=["POST"]),
+    Route("/api/personas/{slug}", api_persona_get, methods=["GET"]),
     Route("/api/personas/{slug}", api_persona_update, methods=["POST"]),
     Route("/api/personas/{slug}/delete", api_persona_delete, methods=["POST"]),
     # Battleground — the browser extension's bridge. Local-only data;

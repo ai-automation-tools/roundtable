@@ -154,7 +154,7 @@ def test_non_html_keeps_the_bare_frame_policy():
 
 
 def test_the_configured_extension_may_frame_pages_only():
-    """The extension's App view frames the app: well-formed ids in
+    """The extension's Quick access view frames a page of the app: well-formed ids in
     AGENT_CHAT_EXTENSION_IDS, on HTML only, and nothing else reaches the header."""
     web_ui.set_db_path(str(Path(_TMP) / "ext.db"))
     web_ui.db_init()

@@ -842,7 +842,7 @@ def test_every_page_has_one_h1_and_no_skipped_heading_level():
         for path in ("/", "/conversations", f"/conversations/{cid}", "/conversations/99999",
                      "/personas", "/personas/manage", "/orchestrate", "/settings",
                      "/settings?tab=notifications", "/settings?tab=delivery",
-                     "/battleground", "/extension", "/no-such-page"):
+                     "/battleground", "/extension", "/panel", "/no-such-page"):
             hs = _outline(c.get(path).text)
             assert hs.count(1) == 1, (path, hs)
             skips = [(a, b) for a, b in zip(hs, hs[1:]) if b > a + 1]

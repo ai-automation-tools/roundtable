@@ -1,7 +1,7 @@
 /**
  * Roundtable extension — side panel entry point.
  *
- * Two views: **App** frames the whole local web UI (`lib/app.js`), and **This
+ * Two views: **Quick access** shows the app's sidebar page (`lib/app.js`), and **This
  * page** is the part that needs the tab, and the only place the loop is closed:
  *
  *   capture page → preview → open arena → hand off to a CLI →
@@ -11,7 +11,7 @@
  *
  *   state.js        shared state + DOM helpers
  *   settings.js     chrome.storage-backed settings
- *   app.js          the App view: the web UI in a frame
+ *   app.js          the Quick access view: the app's /panel page
  *   bridge.js       every HTTP call to the Roundtable web UI
  *   permissions.js  per-origin access, requested from a gesture
  *   capture.js      injecting src/capture.js and folding frames together

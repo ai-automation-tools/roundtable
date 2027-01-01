@@ -19,9 +19,9 @@
     </header>
 
     <nav class="views" aria-label="Views">
+      <button id="view-app">Quick access</button>
       <button id="view-page" aria-current="page">This page</button>
-      <button id="view-app">App</button>
-      <button id="open-tab" class="icon-btn" title="Open the app in a tab" aria-label="Open the app in a tab">↗</button>
+      <button id="open-tab" class="icon-btn" title="Open the full app in a tab" aria-label="Open the full app in a tab">↗</button>
     </nav>
 
     <main>
@@ -47,11 +47,11 @@
 
     <div id="app-view" class="hidden">
       <section id="app-problem" class="card hidden">
-        <h2>App</h2>
+        <h2>Quick access</h2>
         <p id="app-msg" role="status" class="msg"></p>
         <button id="app-retry" class="primary wide">Try again</button>
       </section>
-      <iframe id="app-frame" title="Roundtable app" allow="clipboard-write"></iframe>
+      <iframe id="app-frame" title="Roundtable quick access" allow="clipboard-write"></iframe>
     </div>
 
     <div id="page-view">

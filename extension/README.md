@@ -1,7 +1,7 @@
 <h1 align="center">Roundtable for your browser</h1>
 
 <p align="center">
-  <em>The Roundtable app in a side panel, and a CLI agent in a debate that's already happening on the web.</em>
+  <em>Roundtable in a side panel, and a CLI agent in a debate that's already happening on the web.</em>
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@ The panel has two views:
 
 | View | What you get |
 |:---|:---|
-| **App** | Your local Roundtable: conversations live, the launch form, personas, the arena console, settings. It is the web UI itself in a frame, so it always has what the app has. Needs this extension's id in `AGENT_CHAT_EXTENSION_IDS`; no token. |
+| **Quick access** | A compact sidebar over your local Roundtable, in five tabs: **Chats** (live transcripts, stop, export, delete), **New** (launch a conversation), **Personas** (create and edit cards), **Arenas** (review drafts) and **Settings**. Long-form pages open in a tab. It is the app's own `/panel` page, so a feature added there needs no extension update. Needs this extension's id in `AGENT_CHAT_EXTENSION_IDS`; no token. |
 | **This page** | What needs the tab: **Start a conversation about this page** (fills the launch form, never launches), and the **Battleground** loop below. |
 
 Until 2027-01-01 the extension was called AgentBattleground.
@@ -227,7 +227,7 @@ extension/
         ├── panel.js       # entry: wiring + init only
         └── lib/           # ES modules, loaded by panel.html as type="module"
             ├── state.js       # shared state object + DOM helpers
-            ├── app.js         # the App view: the web UI in a frame
+            ├── app.js         # the Quick access view: the app's /panel page
             ├── settings.js    # chrome.storage-backed settings
             ├── bridge.js      # every HTTP call to the Roundtable web UI
             ├── permissions.js # per-origin access, requested from a gesture
@@ -248,8 +248,8 @@ The Firefox build is staged by [`scripts/build-extension.ps1`](../scripts/build-
 
 | Symptom | Cause |
 |---|---|
-| **App** says Roundtable doesn't allow this extension | Its id isn't in `AGENT_CHAT_EXTENSION_IDS`. Add the one it shows and try again; if it's there, restart the web UI. |
-| Status says **Bridge refused** | The web UI is up but the token is missing or wrong. **App** still works; **This page** can't open arenas. |
+| **Quick access** says Roundtable doesn't allow this extension | Its id isn't in `AGENT_CHAT_EXTENSION_IDS`. Add the one it shows and try again; if it's there, restart the web UI. |
+| Status says **Bridge refused** | The web UI is up but the token is missing or wrong. **Quick access** still works; **This page** can't open arenas. |
 | Status dot is red | The web UI isn't running, or the bridge URL/port in Settings is wrong. **Test connection** in Settings reports which — it asks `/healthz` separately, so it can tell "not running" apart from "running and refusing your token". |
 | Preview warns it fell back to `generic` | No site adapter matched this page. The arena will hold the headline plus loose text blocks, not the argument. Scroll the comments into view and re-capture, or check whether the comments live in a frame. |
 | "No readable posts found" | The adapter didn't match. Scroll the comments into view (some sites lazy-load) and re-capture. |
@@ -295,7 +295,7 @@ The next improvements should preserve the core invariant: **the extension drafts
 
 ### Engineering cleanup
 
-- **Widen browser E2E coverage.** `tests/test_extension_browser.py` runs the panel and App view in Chromium; still uncovered: permissions, side panel/sidebar behavior, `chrome.scripting`, and composer insertion.
+- **Widen browser E2E coverage.** `tests/test_extension_browser.py` runs the panel and Quick access in Chromium; still uncovered: permissions, side panel/sidebar behavior, `chrome.scripting`, and composer insertion.
 - **Add adapter fixtures.** Keep sanitized HTML fixtures for supported sites and run `capture.js` against them so selector drift is caught before manual testing.
 - **Centralize schema/migrations.** The battleground tables are mirrored across the MCP server, web DB, and seeding code. Tests catch drift, but a shared schema module would remove a repeated footgun.
 

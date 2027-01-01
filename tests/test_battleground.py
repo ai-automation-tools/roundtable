@@ -403,6 +403,22 @@ def test_token_is_required_even_when_none_is_configured():
         assert env.client.get("/api/battleground/roster").status_code == 401
 
 
+def test_own_page_reads_the_bridge_but_nothing_else_does():
+    """/panel lists arenas with a plain GET, which carries no Origin. The
+    browser's Sec-Fetch-Site says it is ours, and the write cookie is needed
+    too; either alone, or the same claim on a write, is refused."""
+    with _Env():
+        page = TestClient(web_ui.app, base_url=LOCAL)
+        url, own = "/api/battleground/arenas", {"Sec-Fetch-Site": "same-origin"}
+        assert page.get(url, headers=own).status_code == 401  # no cookie yet
+        page.get("/login")
+        assert page.get(url, headers=own).status_code == 200
+        for site in ("cross-site", "same-site", "none"):
+            assert page.get(url, headers={"Sec-Fetch-Site": site}).status_code == 401, site
+        assert page.get(url).status_code == 401
+        assert page.post(url, headers=own, json={"url": "x", "thread": []}).status_code == 401
+
+
 def test_configured_extension_reaches_the_bridge_with_its_token():
     with _Env() as env:
         r = env.client.post(
