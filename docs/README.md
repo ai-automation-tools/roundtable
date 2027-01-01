@@ -123,7 +123,6 @@ Documentation also lives next to the thing it documents. Each of these folders h
 | [**🧪 tests/**](../tests/README.md) | The sixteen suites and how to run them without a pinned test dependency. |
 | [**🎯 skills/**](../skills/README.md) | Agent Skills the CLIs read **at runtime** — participate, argue, launch, fight. |
 | [**💬 prompts/**](../prompts/README.md) | Paste-ready operator prompt libraries — start a debate, run one, fight on the web. |
-| [**⚔️ extension/**](../extension/README.md) | The Roundtable browser extension: install, capture/review workflow, adapters. |
 | [**🤖 agents/**](../agents/README.md) | Per-CLI agent workspaces and the persona **seed** cards. |
 | [**🎨 images/**](../images/README.md) | Brand marks, persona avatars, architecture diagrams, design history. |
 

@@ -272,11 +272,11 @@ _HOMEPAGE_TEMPLATE = """<!doctype html>
     <div class="card spot card-col">
       <div class="card-k mono">Get it</div>
       <p class="card-p">
-        Chrome and Firefox, loaded unpacked from the repo. Talks only to your own local instance.
+        Coming to the Chrome Web Store. Talks only to your own local instance.
       </p>
       <div class="card-cta">
         <a href="/extension" class="btn-ghost">
-          Install &amp; how it works <span aria-hidden="true">&rarr;</span>
+          How it works <span aria-hidden="true">&rarr;</span>
         </a>
       </div>
     </div>
@@ -515,9 +515,8 @@ def _render_homepage_res_extra_tiles() -> str:
         _res_link(f"{_REPO}/blob/main/docs/app/personas.md", "Personas doc", "groups · cards · AI-Models"),
     ])
     extension = _res_tile("Browser extension", [
-        _res_link("/extension", "Browser extension", "install + how it works",
+        _res_link("/extension", "Browser extension", "how it works",
                   external=False, glyph="→"),
-        _res_link(f"{_REPO}/tree/main/extension", "extension/", "MV3 source · Chrome + Firefox"),
         _res_link(f"{_REPO}/blob/main/docs/app/battleground.md", "Battleground doc",
                   "arenas · bridge API · draft gate"),
         _res_link(f"{DOCS_URL}/online-forums.html", "Operator guide",

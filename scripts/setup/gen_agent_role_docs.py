@@ -54,8 +54,8 @@ server, routes, markup, styles, scripts, tests, and docs.
 
 Roundtable is the codebase you develop — Python
 backend (an MCP server plus a Starlette web UI over SQLite-WAL),
-server-rendered HTML/CSS with vanilla JS and no build step, PowerShell 7
-tooling, and an MV3 browser extension under `extension/`.
+server-rendered HTML/CSS with vanilla JS and no build step, and PowerShell 7
+tooling.
 
 **A conversation is not a work order.** When `/orchestrate` or `debate.ps1`
 launches you into one, you have no shell, edit or web tools, and only the

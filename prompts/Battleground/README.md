@@ -10,7 +10,6 @@
   <img src="https://img.shields.io/badge/categories-3-2ea44f?style=for-the-badge" alt="3 categories">
   <img src="https://img.shields.io/badge/prompts-30-F97316?style=for-the-badge" alt="30 prompts">
   <a href="../../skills/battleground/SKILL.md"><img src="https://img.shields.io/badge/skill-battleground-8B5CF6?style=for-the-badge" alt="battleground skill"></a>
-  <a href="../../extension/README.md"><img src="https://img.shields.io/badge/browser-extension-0078D4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="extension"></a>
 </p>
 
 <p align="center">
@@ -65,6 +64,5 @@ Replace `<id>`, `<cli>`, `<url>`, and `<slug-or-name>` before pasting.
 | Bridge | `http://127.0.0.1:8765/api/battleground/…` |
 | Guide | [Battleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html) |
 | Reference | [`docs/app/battleground.md`](../../docs/app/battleground.md) |
-| Extension | [`extension/README.md`](../../extension/README.md) |
 | Skill | [`skills/battleground/SKILL.md`](../../skills/battleground/SKILL.md) |
 | Tests | `.\.venv\Scripts\python.exe tests\test_battleground.py` |

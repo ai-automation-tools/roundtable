@@ -48,7 +48,7 @@ because agent CLIs read these at runtime:
   tone (badges, emoji section headers, collapsible per-CLI configs).
 - `homepage/docs/setup.html` (the docs site's Setup page) — must change in the same PR as any setup step.
 - **The docs site (`homepage/docs/*.html`) is the user guide.** `AGENTS.md` › *Docs site* maps each area to its page; a user-visible change with no page edit is drift, and so is any link to a repo path where a docs page exists.
-- **The browser extension's Quick access view is the app's `/panel` page.** A new or changed app feature is an extension change too: check `/panel` has it (or links to its full page), that `homepage/docs/battleground.html` still describes the tabs, and that a change under `extension/` a user can notice bumped `version` in both manifests and touched `extension/README.md`.
+- **The browser extension's Quick access view is the app's `/panel` page.** A new or changed app feature belongs there too: check `/panel` has it (or links to its full page), that `homepage/docs/battleground.html` still describes the tabs. The extension's own code is in a separate private repo; no doc here links it.
 - `docs/app/export-format.md` — the export format is a contract with three
   external consumers; any change to `orchestrator/export.py` output needs this
   doc and the consumers updated together.

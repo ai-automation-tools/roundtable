@@ -6,8 +6,8 @@ whether the extension would be able to reach it.
 
 The arena **console** — list arenas, review drafts away from the page — is a
 different page (`/battleground`, `render/battleground.py`). This one is the
-pitch: it exists because the extension was invisible to anyone not already
-reading the repo.
+pitch, and the place the install link goes once the extension is in the Chrome
+Web Store. The extension's code is in its own private repo: never link it here.
 """
 
 from __future__ import annotations
@@ -94,7 +94,7 @@ def _render_extension_page() -> str:
          guide link the /orchestrate form shows for debates and podcasts. -->
     <p class="xt-guide">
       <a href="{DOCS_URL}/online-forums.html" target="_blank" rel="noopener noreferrer">How to participate in online forums &#8599;</a>
-      <span>&mdash; the operator guide on GitHub: install, capture a thread, cast a persona, review the draft.</span>
+      <span>&mdash; the operator guide: set up, capture a thread, cast a persona, review the draft.</span>
     </p>
   </header>
 
@@ -147,21 +147,15 @@ def _render_extension_page() -> str:
   <div class="xt-sec">
     <h2>Install it</h2>
     <ol class="xt-steps">
-      <li><div><h3>Chrome (and Chromium browsers)</h3>
-        <p>Open <code>chrome://extensions</code>, turn on Developer mode, choose
-           <strong>Load unpacked</strong>, and select the <code>extension/</code>
-           folder in your clone.</p></div></li>
-      <li><div><h3>Firefox</h3>
-        <p>Build the Gecko variant first, then load
-           <code>extension/dist/firefox/</code> as a temporary add-on from
-           <code>about:debugging</code>.</p>
-        <div class="xt-code">.\\scripts\\build-extension.ps1</div></div></li>
+      <li><div><h3>Add it to your browser</h3>
+        <p>The extension is <strong>coming to the Chrome Web Store</strong>. The install link
+           will be here once it is published. It needs Chrome 116 or later, or another
+           Chromium browser.</p></div></li>
       <li><div><h3>Point it at your local server</h3>
         <p>The panel&rsquo;s Settings expect <code>http://127.0.0.1:8765</code> &mdash;
            this app, running locally. The bridge only answers an extension you name
            and a token you set: put the extension&rsquo;s id (from
-           <code>chrome://extensions</code>, or the Internal UUID in Firefox&rsquo;s
-           <code>about:debugging</code>) in <code>AGENT_CHAT_EXTENSION_IDS</code> and a long
+           <code>chrome://extensions</code>) in <code>AGENT_CHAT_EXTENSION_IDS</code> and a long
            random <code>AGENT_CHAT_BATTLEGROUND_TOKEN</code> in the repo&rsquo;s
            <code>.env</code>, then paste the same token into the panel&rsquo;s Settings.</p></div></li>
     </ol>
@@ -180,7 +174,6 @@ def _render_extension_page() -> str:
   <div class="xt-sec">
     <h2>Read more</h2>
     <div class="xt-links">
-      <a href="{_REPO}/tree/main/extension" target="_blank" rel="noopener noreferrer">Extension source &amp; README &#8599;</a>
       <a href="{DOCS_URL}/battleground.html" target="_blank" rel="noopener noreferrer">Operator guide &#8599;</a>
       <a href="{_REPO}/blob/main/docs/app/battleground.md" target="_blank" rel="noopener noreferrer">Arenas, bridge API, draft gate &#8599;</a>
       <a href="{_REPO}/tree/main/skills/battleground" target="_blank" rel="noopener noreferrer">The agent-side skill &#8599;</a>

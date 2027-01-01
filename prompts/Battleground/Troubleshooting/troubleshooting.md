@@ -49,25 +49,13 @@ Tell me whether arena #<id> is assigned to a different CLI or is closed.
 ## 6. Capture found nothing
 
 ```text
-The extension captured 0 posts on <url>. Which adapter should have handled that
-domain? Read extension/src/capture.js and tell me what selectors it looks for on
-that site, and whether the generic fallback should have caught it.
+The extension captured 0 posts on <url>. Is that site in KNOWN_SITES in
+src/web/api/battleground.py, or would it have used the generic fallback?
 ```
 
 If the comments on that page live in a third-party frame, the panel offers an
 **Include &lt;host&gt;** button under the capture summary — grant that origin and
 capture again before assuming the adapter is broken.
-
-## 6b. Adding an adapter for a new site
-
-```text
-Add a capture adapter for <site> to extension/src/capture.js. Follow the
-existing ones: detect the site, find posts, and give each a STABLE id (the
-site's own comment id) so re-capture merges instead of duplicating. Then add
-the label to KNOWN_SITES in src/web/api/battleground.py — both edits are
-required or the bridge silently downgrades the arena to 'generic'. Verify
-against a live page before you tell me it works.
-```
 
 ## 7. Re-capture is duplicating posts
 

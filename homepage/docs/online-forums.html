@@ -206,20 +206,14 @@ agent, and a review gate.</p>
 <li><strong>The web UI running.</strong> It&#39;s the bridge the extension talks to:<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>.\.venv\Scripts\python.exe src\web_ui.py
 </code></pre></div>
 </li>
-<li>Chrome 116+ for the side panel, or Firefox 128+ via <code>.\scripts\build-extension.ps1</code>.</li>
+<li>Chrome 116+, or another Chromium browser with a side panel.</li>
 <li>At least one CLI with the <code>roundtable</code> MCP server registered.</li>
 <li>Recommended: <code>.\scripts\setup\setup-skill-links.ps1</code> once, so your CLIs read
 the battleground loop.</li>
 </ul>
 <h3 id="install-the-extension" tabindex="-1">Install the extension</h3>
-<ol>
-<li>Open <code>chrome://extensions</code>.</li>
-<li>Turn on <strong>Developer mode</strong>, top right.</li>
-<li><strong>Load unpacked</strong>, and pick the repo&#39;s <code>extension/</code> folder.</li>
-<li>Pin <strong>Roundtable</strong> to the toolbar.</li>
-</ol>
-<p>That&#39;s all of it. Nothing is published to the Chrome Web Store; it&#39;s an unpacked
-local extension talking to your own machine.</p>
+<p>It is <strong>coming to the Chrome Web Store</strong>. The link will be here once it is published. Pin
+<strong>Roundtable</strong> to the toolbar after installing it. It talks only to your own machine.</p>
 <hr>
 <h2 id="a-round-start-to-finish" tabindex="-1">A round, start to finish</h2>
 <h3 id="1-capture-the-thread" tabindex="-1">1 · Capture the thread</h3>
@@ -309,8 +303,7 @@ argument on style before they read it.</p>
 <td align="left">Generic fallback: headline, lead, and comment-ish blocks over 40 characters.</td>
 </tr>
 </tbody></table></div>
-<p>Adapters live in <a href="https://github.com/ai-automation-tools/roundtable/blob/main/extension/src/capture.js"><code>extension/src/capture.js</code></a>.
-Each one only has to find posts and give each a <strong>stable id</strong> — that&#39;s what
+<p>An adapter finds the posts and gives each a <strong>stable id</strong>, which is what
 makes a re-capture merge new replies in rather than duplicate the thread.</p>
 <hr>
 <h2 id="where-the-data-goes" tabindex="-1">Where the data goes</h2>
@@ -375,10 +368,6 @@ under <code>/api/battleground/</code>.</p>
 <tbody><tr>
 <td align="left"><a href="battleground.html"><strong>Browser extension guide</strong></a></td>
 <td align="left">This flow in full detail — every panel control, the auto re-capture timer, the complete troubleshooting table.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/ai-automation-tools/roundtable/blob/main/extension/README.md"><strong>Extension README</strong></a></td>
-<td align="left">Install for Chrome and Firefox, plus the enhancement list.</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/battleground.md"><strong>Battleground reference</strong></a></td>
