@@ -53,5 +53,6 @@ How it works: every CLI registers the same `roundtable` MCP server (Python, stdi
 - [Notifications](https://roundtable.ai-automation-tools.dev/docs/notifications.html): be told when a run finishes, stalls, starts or ships something
 - [Delivery](https://roundtable.ai-automation-tools.dev/docs/delivery.html): push a finished conversation to a folder, a webhook or a command
 - [Kickoff presets](https://roundtable.ai-automation-tools.dev/docs/kickoff-presets.html): the presets that set a conversation's tone, and writing your own kickoff template
+- [Extension privacy policy](https://roundtable.ai-automation-tools.dev/docs/extension-privacy.html): what the browser extension reads, sends and stores, and why it asks for each permission
 - [Changelog](https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md): what shipped this month
 - [Roadmap](https://github.com/ai-automation-tools/roundtable/blob/main/docs/ROADMAP.md): what is planned next

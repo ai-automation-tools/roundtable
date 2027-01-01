@@ -72,6 +72,7 @@ change no user can notice needs none.
 | Settings → Notifications, the four events, webhook body modes | `notifications.html` |
 | Delivery sinks, `config/delivery.json`, `scope` / opt-in, stall alerts, `inspect_conversations deliver` / `watch` | `delivery.html` |
 | A preset, `--tone` / `--kickoff-template-file`, the kickoff template, `get_kickoff`'s seat fields | `kickoff-presets.html` |
+| What the browser extension reads, sends, stores or asks permission for (its code is in its own repo) | `extension-privacy.html`, with a new date. The store listing links it: never move it |
 | A new format or launcher | A page of its own, a card on `index.html` |
 
 **How:** the pages change in the same PR as the code. Edit the HTML by hand per the `docs-site` skill; never re-run

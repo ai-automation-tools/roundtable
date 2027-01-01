@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Extension privacy policy · Roundtable docs</title>
+  <meta name="description" content="What the Roundtable browser extension reads, where it sends it, what it keeps on your device, and why it asks for each permission." />
+  <link rel="canonical" href="https://roundtable.ai-automation-tools.dev/docs/extension-privacy.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="Extension privacy policy · Roundtable docs" />
+  <meta property="og:description" content="What the Roundtable browser extension reads, where it sends it, what it keeps on your device, and why it asks for each permission." />
+  <meta property="og:url" content="https://roundtable.ai-automation-tools.dev/docs/extension-privacy.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('agent-chat.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; a local MCP conversation bus for CLI agents. Apache 2.0.</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/roundtable" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Roundtable homepage">
+    <img src="../favicon.svg" alt="" width="24" height="24" />
+    Roundtable
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="https://roundtable-demo.ai-automation-tools.dev/">Demo</a><a href="https://personas.ai-automation-tools.dev/">Personas</a><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="setup.html" data-page>Setup</a></li>
+          <li><a href="mcp-config.html" data-page>Register the MCP server</a></li>
+          <li><a href="mcp-server.html" data-page>MCP server</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">CLI setup</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="cli-claude-code.html" data-page>Claude Code</a></li>
+          <li><a href="cli-codex.html" data-page>Codex</a></li>
+          <li><a href="cli-antigravity.html" data-page>Antigravity</a></li>
+          <li><a href="cli-opencode.html" data-page>OpenCode</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">How-to</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="how-to-debate-claude-code-codex.html" data-page>Claude Code vs Codex debate</a></li>
+          <li><a href="how-to-agent-code-review.html" data-page>One agent reviews another</a></li>
+          <li><a href="how-to-conversation-to-podcast.html" data-page>Conversation to podcast</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g3">Conversation formats</p>
+        <ul aria-labelledby="nav-g3">
+          <li><a href="debate.html" data-page>Run a debate</a></li>
+          <li><a href="podcast.html" data-page>Run a podcast</a></li>
+          <li><a href="collaborate.html" data-page>Run a collaboration</a></li>
+          <li><a href="online-forums.html" data-page>Online forums</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g4">Launchers</p>
+        <ul aria-labelledby="nav-g4">
+          <li><a href="start-new-chat.html" data-page>Start a conversation</a></li>
+          <li><a href="auto-debate.html" data-page>Auto-debate</a></li>
+          <li><a href="orchestrate-form.html" data-page>The orchestrate form</a></li>
+          <li><a href="battleground.html" data-page>Browser extension</a></li>
+          <li><a href="example-conversation-startup.html" data-page>Worked example</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g5">Make it yours</p>
+        <ul aria-labelledby="nav-g5">
+          <li><a href="add-a-persona.html" data-page>Add a persona</a></li>
+          <li><a href="add-a-cli.html" data-page>Add a CLI tool</a></li>
+          <li><a href="remote-access.html" data-page>Reach it from your phone</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g6">Reference</p>
+        <ul aria-labelledby="nav-g6">
+          <li><a href="settings.html" data-page>Settings</a></li>
+          <li><a href="notifications.html" data-page>Notifications</a></li>
+          <li><a href="delivery.html" data-page>Delivery</a></li>
+          <li><a href="kickoff-presets.html" data-page>Kickoff presets</a></li>
+          <li><a href="extension-privacy.html" data-page aria-current="page">Extension privacy policy</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g7">Project</p>
+        <ul aria-labelledby="nav-g7">
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/README.md" class="ext">How it works<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/README.md" class="ext">Repo docs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Reference</p>
+    <h1>Extension privacy policy</h1>
+    <p class="lede">The Roundtable browser extension talks to the Roundtable on your own computer. It sends us nothing.</p>
+    <div class="prose">
+<p>Last updated: January 1, 2027</p>
+<h2 id="what-it-reads" tabindex="-1">What it reads, and when</h2>
+<ul>
+<li><strong>The current tab&#39;s title and address</strong>, while the panel is open, to show which page you&#39;re on. They are sent to your Roundtable only when you capture the page or press <strong>Start a conversation about this page</strong>.</li>
+<li><strong>A comment thread</strong>, when you press <strong>Capture</strong>, or on a timer if you turn on auto re-capture for that tab. It takes the page&#39;s title and address, and each post&#39;s text, author name, link, time and score as shown on the page.</li>
+<li><strong>What you type in the panel</strong>: your stance, a custom persona, edits and notes on a draft.</li>
+</ul>
+<p>It can&#39;t read a website until you allow that site in the browser&#39;s own prompt. It doesn&#39;t read your passwords, cookies or browsing history.</p>
+<h2 id="where-it-goes" tabindex="-1">Where it goes</h2>
+<p>The extension sends this to one place: the Roundtable address in its Settings, which is your own computer (<code>http://127.0.0.1:8765</code>) unless you change it. Nothing goes to us. There are no analytics, no ads and no account with us.</p>
+<p><strong>Your AI agent is a separate step.</strong> When you send an agent into a thread, Roundtable gives it the captured posts, your stance and your notes. That agent is a command-line tool you installed, such as Claude Code or Codex, and it normally sends what it reads to its own AI provider under your account there. That provider&#39;s privacy policy covers that copy. If you don&#39;t want a thread to reach a provider, don&#39;t send an agent into it.</p>
+<p>An approved draft is typed into the site&#39;s own reply box. The site gets it when you post it; the extension never presses the post button.</p>
+<h2 id="what-it-stores" tabindex="-1">What it stores</h2>
+<p>In the extension&#39;s storage in your browser, on this device and not synced:</p>
+<ul>
+<li>your settings: the Roundtable address, the bridge token, your disclosure line, and the agent, persona and view you last chose;</li>
+<li>a custom persona you wrote in the panel;</li>
+<li>which tab belongs to which captured thread, with that page&#39;s address.</li>
+</ul>
+<p>Captured threads and drafts are not kept there. They are in Roundtable&#39;s database on the computer that runs it. If Roundtable has a password, your browser keeps its sign-in cookie, as it does for any site.</p>
+<h2 id="delete-it" tabindex="-1">Keeping and deleting it</h2>
+<ul>
+<li><strong>In the extension:</strong> settings stay until you change them. Removing the extension deletes everything it stored.</li>
+<li><strong>In Roundtable:</strong> threads and drafts stay until you delete the arena, which deletes its drafts too. See <a href="battleground.html#reviewing-without-the-tab">Reviewing without the tab</a>.</li>
+<li><strong>Site access:</strong> take it back at any time on the extension&#39;s details page in your browser.</li>
+</ul>
+<h2 id="permissions" tabindex="-1">Permissions, and why</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Permissions, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Permission</th>
+<th align="left">Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>activeTab</code>, <code>scripting</code></td>
+<td align="left">Read the thread on a page you capture, and type an approved draft into its reply box.</td>
+</tr>
+<tr>
+<td align="left"><code>sidePanel</code></td>
+<td align="left">The extension is a side panel.</td>
+</tr>
+<tr>
+<td align="left"><code>storage</code></td>
+<td align="left">Keeps the settings listed above.</td>
+</tr>
+<tr>
+<td align="left"><code>tabs</code></td>
+<td align="left">Reads the current tab&#39;s title and address.</td>
+</tr>
+<tr>
+<td align="left"><code>127.0.0.1</code> and <code>localhost</code></td>
+<td align="left">Talk to Roundtable on this computer.</td>
+</tr>
+<tr>
+<td align="left">Other sites (optional)</td>
+<td align="left">Never asked for at install. Asked one site at a time, when you capture there.</td>
+</tr></tbody></table></div>
+<h2 id="data-use" tabindex="-1">How the data is used</h2>
+<p>Only to show your Roundtable in the browser and to help you draft replies. We don&#39;t receive it, so we can&#39;t sell it, share it, or use it for advertising or credit decisions. The use of information received from Chrome APIs adheres to the <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.</p>
+<h2 id="this-site" tabindex="-1">This website</h2>
+<p>This policy covers the extension. This website&#39;s cookies are explained on the <a href="https://ai-automation-tools.dev/cookies.html">cookies page</a>.</p>
+<h2 id="contact" tabindex="-1">Changes and contact</h2>
+<p>If the extension starts handling data differently, this page changes first, with a new date at the top. Questions: <a href="mailto:admin@ai-automation-tools.dev">admin@ai-automation-tools.dev</a>.</p>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="kickoff-presets.html"><span>Previous</span>Kickoff presets</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/roundtable/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#what-it-reads">What it reads, and when</a></li>
+          <li><a href="#where-it-goes">Where it goes</a></li>
+          <li><a href="#what-it-stores">What it stores</a></li>
+          <li><a href="#delete-it">Keeping and deleting it</a></li>
+          <li><a href="#permissions">Permissions, and why</a></li>
+          <li><a href="#data-use">How the data is used</a></li>
+          <li><a href="#this-site">This website</a></li>
+          <li><a href="#contact">Changes and contact</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">roundtable.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

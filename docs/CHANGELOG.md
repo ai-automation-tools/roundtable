@@ -6,6 +6,10 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 
 ## Unreleased
 
+### Added — a privacy policy for the browser extension (2027-01-01)
+
+- [Extension privacy policy](https://roundtable.ai-automation-tools.dev/docs/extension-privacy.html) on the docs site: what the extension reads, that it goes only to your own Roundtable, that an agent you send into a thread passes it to its own AI provider, and what is stored. The Chrome Web Store listing needs it.
+
 ### Changed — the browser extension has its own repo (2027-01-01)
 
 - The extension's source, build script and release workflow left this repo for a private one. It will be published in the Chrome Web Store, and the app, the README and the docs will link it then. Until that they say it is coming.
