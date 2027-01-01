@@ -7,7 +7,7 @@
     "output": "docs/diagrams/process-flow.html",
     "repository": {
       "url": "https://github.com/ai-automation-tools/roundtable.git",
-      "revision": "aac18942919b4a8212fab2a17cd757ef69fef6c1"
+      "revision": "4ccc83d161285b823c6c4f6a59dd740ea7a46fce"
     }
   },
   "lanes": [
@@ -380,7 +380,7 @@
         "Debate: 2-5 agents in persona arguing a topic with optional moderator",
         "Podcast: Host interviews 1-4 guests without answering its own questions",
         "Collaboration: Lead facilitates work toward a concrete final artifact",
-        "AgentBattleground: Web extension captures thread; agent drafts, human posts"
+        "Battleground: Web extension captures thread; agent drafts, human posts"
       ]
     }
   ]

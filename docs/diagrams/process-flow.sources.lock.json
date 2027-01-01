@@ -1,7 +1,7 @@
 {
-  "revision": "aac18942919b4a8212fab2a17cd757ef69fef6c1",
+  "revision": "4ccc83d161285b823c6c4f6a59dd740ea7a46fce",
   "files": {
-    "src/agent_chat_mcp.py": "ac9186f71c8b2ff5322bd2815f2912d211e80eed",
+    "src/agent_chat_mcp.py": "20375bffcf693f7670fd39c13debaaf3368da68d",
     "src/orchestrator/availability.py": "00355bab4e9d50214a8672a6e51c9fad10fecf83",
     "src/orchestrator/delivery.py": "f70faec1900c9f273fd8b6a157323d17787ff5d3",
     "src/orchestrator/seeding.py": "7aa9e518e87ca01d2870e1bc953d31f1d7824f28",
