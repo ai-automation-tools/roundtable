@@ -220,29 +220,17 @@ def test_only_http_links_are_stored_or_rendered():
         assert "Open the thread" not in page
 
 
-def test_extension_drops_non_http_permalinks_before_sending():
-    src = (_SRC.parent / "extension" / "src" / "capture.js").read_text(encoding="utf-8")
-    assert "permalink: httpOnly(extra.permalink)" in src
-    assert r"/^https?:\/\//i" in src
-
-
 def test_every_shipped_adapter_label_survives_a_capture():
-    """The extension's adapters and the bridge's KNOWN_SITES have to agree.
-
-    They live in different languages in different directories, so a new adapter
-    whose label the bridge doesn't know is silently downgraded to 'generic' —
-    the arena still works, but the site is wrong everywhere it's shown.
+    """Every label a released extension sends has to be in KNOWN_SITES: an
+    unknown one is silently downgraded to 'generic' — the arena still works,
+    but the site is wrong everywhere it's shown. The extension's repo checks
+    the other half, that each label here has an adapter.
     """
     with _Env() as env:
-        capture_js = (
-            Path(__file__).resolve().parent.parent / "extension" / "src" / "capture.js"
-        ).read_text(encoding="utf-8")
-
         for site in ("reddit", "x", "hackernews", "youtube", "linkedin",
                      "substack", "discourse", "disqus", "generic"):
             arena = _open_arena(env.client, site=site)
             assert arena["site"] == site, f"bridge downgraded {site!r}"
-            assert f"'{site}'" in capture_js, f"no adapter in capture.js emits {site!r}"
 
 
 def test_frame_namespaced_ids_merge_like_any_other():
@@ -1403,69 +1391,22 @@ def test_console_is_an_explainer_on_the_hosted_mirror():
         importlib.reload(web_ui)
 
 
+def test_extension_page_offers_no_source_or_install_before_the_store_release():
+    """The extension's code is private and it isn't published yet: the page says
+    so, and never points at a folder that isn't in this repo."""
+    with _Env() as env:
+        page = env.client.get("/extension").text
+        assert "Chrome Web Store" in page
+        for gone in ("tree/main/extension", "Load unpacked", "build-extension"):
+            assert gone not in page, gone
+
+
 def test_console_is_reachable_from_the_nav_rail():
     # An unlinked page is an unreachable one; the rail is the app's navigation.
     with _Env() as env:
         page = env.client.get("/extension").text
         rail = page[page.index('<nav class="siderail"'):page.index("</nav>")]
         assert 'href="/battleground"' in rail
-
-
-def test_panel_markup_keeps_its_accessibility_fixes():
-    """The side panel has no browser test (audit RT-43 was checked with
-    Lighthouse once), so pin the markup it relies on: status lines are live
-    regions, every input has a name, the bridge state is words, not a colour."""
-    import re as _re
-    panel = Path(__file__).resolve().parent.parent / "extension" / "src" / "panel"
-    html = (panel / "panel.html").read_text(encoding="utf-8")
-    for el in ("settings-msg", "capture-summary", "arena-msg", "handoff-msg", "auto-status"):
-        assert _re.search(rf'id="{el}" role="status"', html), el
-    assert 'for="disclosure-text"' in html
-    assert _re.search(r'id="auto-seconds"[^>]*aria-label=', html)
-    auto = html[html.index('id="auto-recapture"'):]
-    assert auto.index("</label>") < auto.index('id="auto-seconds"'), "number input inside the checkbox label"
-    assert 'aria-controls="settings"' in html and 'aria-expanded="false"' in html
-    assert html.count("<main>") == 1
-    js = (panel / "panel.js").read_text(encoding="utf-8")
-    assert "setAttribute('aria-expanded'" in js
-    bridge = (panel / "lib" / "bridge.js").read_text(encoding="utf-8")
-    assert "aria-label" in bridge and "Offline" in bridge
-    css = (panel / "panel.css").read_text(encoding="utf-8")
-    assert "background: var(--accent-fill)" in css and ".hint { color: var(--muted)" in css
-
-
-def test_panel_reaches_the_extension_apis_through_the_ext_alias():
-    """Firefox exposes ``chrome.*`` only as a callback-based porting aid — the
-    promise-returning namespace on Gecko is ``browser.*``. Every panel call is
-    awaited, so a bare ``chrome.`` yields ``undefined`` there and the panel dies
-    on the first one (``chrome.tabs.query``, during init). The alias in
-    ``lib/state.js`` is what keeps the same source working in both browsers, so
-    a new bare call site is a Firefox regression that no Python test would see.
-
-    ``background.js`` is exempt: it loads as a classic script on Gecko and must
-    stay import-free, so it declares its own copy of the alias.
-    """
-    import re
-
-    panel = Path(__file__).resolve().parent.parent / "extension" / "src" / "panel"
-    api = re.compile(r"\bchrome\.(tabs|storage|permissions|scripting|runtime)\b")
-    # `chrome.foo` inside a comment or a string is prose about the Chrome API.
-    code_only = re.compile(r"^\s*(\*|//)")
-
-    checked = 0
-    for path in sorted(panel.rglob("*.js")):
-        for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            if code_only.match(line):
-                continue
-            assert not api.search(line), (
-                f"{path.name}:{lineno} calls the extension API as `chrome.` — "
-                f"import `ext` from state.js instead, or Firefox breaks: {line.strip()}"
-            )
-        checked += 1
-
-    assert checked >= 9, f"expected the panel package, found {checked} files"
-    state = (panel / "lib" / "state.js").read_text(encoding="utf-8")
-    assert "export const ext = typeof browser !== 'undefined' ? browser : chrome;" in state
 
 
 # ---------------------------------------------------------------------------

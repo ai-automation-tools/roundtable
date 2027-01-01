@@ -28,11 +28,11 @@ any of the three must keep the other two, and `tests/test_availability.py` / `te
 | **Antigravity** (`agy`) | Project `mcpServers` in `.agents/mcp_config.json`; `-i <prompt>`; no permission flag passed (none verified as roundtable-only); `agy mcp` manages the global `~/.gemini/config/mcp_config.json` only | `antigravity.md` | antigravity.google/docs/cli/reference/, antigravity.google/docs/mcp/ and `agy changelog` | 2026-12-22 |
 | **OpenCode** (`opencode run`) | Auto-loads `opencode.json` from the launch dir with servers directly under `mcp` (the v1 shape; OpenCode 2 docs now show `mcp.servers` and still read v1); a top-level `permission` block in the seat's `opencode.json` (`"*": "deny"` + roundtable allowed); `--auto` exists (seen in `opencode run --help` on 2.2.6) but is never passed | `opencode.md` | opencode.ai/docs/mcp-servers/, opencode.ai/docs/cli/ and github.com/anomalyco/opencode/releases (`sst/opencode` redirects there) | 2026-12-22 |
 
-## Web UI, hosting, extension
+## Web UI, hosting
 
 | Upstream | What the code assumes | Where | Check at | Last checked |
 |:---|:---|:---|:---|:---|
 | **Starlette, sse-starlette, uvicorn, Pydantic** | Exact pins in `requirements.txt` (Starlette 1.x) | `src/web_ui.py`, `src/web/` | PyPI release pages. Flag breaking majors and security advisories only | 2026-12-22 |
 | **Python** | 3.11+ locally (floor raised 2026-10-21: 3.10 hit EOL 2026-10-01 and `starlette` 1.8.0 requires 3.11); `python:3.14-slim` in the Docker image; 3.12 in CI | `Dockerfile`, `AGENTS.md`, `.github/workflows/ci.yml` | devguide.python.org/versions (EOL dates) | 2026-12-22 |
 | **Fly.io** | `fly.toml` keys (`[http_service]`, `auto_stop_machines = "stop"`, `[[vm]] size = "shared-cpu-1x"`, `[mounts]`); manual `fly deploy`; `primary_region = "iad"`, one of the regions kept in the 2027 consolidation | `fly.toml` | docs.fly.io/reference/configuration/ and community.fly.io "Fresh Produce" | 2026-12-22 |
-| **Chrome / Firefox extensions** | Manifest V3 in both `manifest.json` and `manifest.firefox.json` | `extension/` | developer.chrome.com/docs/extensions/whatsnew; extensionworkshop.com | 2026-12-22 |
+

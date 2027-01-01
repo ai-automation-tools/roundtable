@@ -54,12 +54,6 @@ roundtable/
 │   ├── index.html · 404.html     #   the page · deep-link redirect to the -demo host (the hosted app)
 │   ├── llms.txt                  #   llmstxt.org summary + links to every docs page, for AI assistants
 │   └── favicon.svg · CNAME       #   shared app icon · roundtable.ai-automation-tools.dev
-├── extension/                    # Roundtable — MV3 extension: the app in a side panel + web threads
-│   ├── README.md ★               #   Install + operator walkthrough + adapter table
-│   ├── manifest.json             #   Chrome. No static content scripts; per-domain opt-in at capture
-│   ├── manifest.firefox.json     #   Gecko port (sidebar_action, background scripts, gecko id)
-│   ├── icons/                    #   icon-{16,32,48,128}.png + the script that generates them
-│   └── src/                      #   background.js · capture.js (site adapters) · panel/ (review UI)
 ├── tests/
 │   ├── README.md ★               # Test index — how to run, conventions, known gaps
 │   ├── test_web_readonly.py      #   read-only mode / auth middleware / orchestrate guard
@@ -75,7 +69,7 @@ roundtable/
 │   ├── test_persona_explorer.py  #   /personas explorer: filters, no AI-Models, .zip re-imports
 │   ├── test_site_homepage.py     #   homepage/ keeps its required links + the 404 redirect
 │   ├── test_orchestrate_form.py  #   /orchestrate inline JS ↔ markup, by string invariants
-│   ├── test_extension_browser.py #   the extension unpacked in Chromium: Quick access, every tab
+│   ├── test_panel_browser.py     #   /panel (the extension's Quick access) in Chromium at 360px, every tab
 │   ├── test_orchestrate_browser.py # /orchestrate JS run in headless Chromium (skips without Playwright)
 │   └── test_inspect_tail.py      #   inspect `tail` completion guard (regression)
 ├── scripts/
@@ -85,7 +79,6 @@ roundtable/
 │   ├── startup-app.ps1           # Logon launcher: brings up web UI + sidecar hidden (idempotent)
 │   ├── debate.ps1                # One-command auto-debate (or -Format podcast): pick topic + personas, seed, launch CLIs
 │   ├── orchestrate-debate.ps1    # Web-form spawn wrapper for an already-seeded conversation
-│   ├── build-extension.ps1       # Stage the Firefox extension build (Chrome needs no build)
 │   ├── db_sync.py                # Local → Fly DB-mirror sidecar (stdlib only)
 │   ├── build_diagram.py          # Rebuild / --check the process-flow diagram (docs/diagrams/)
 │   ├── stop-app.ps1              # Stop web UI + sidecar (this clone's venv only)
@@ -157,7 +150,6 @@ roundtable/
 │   ├── OPEN-QUESTIONS.md         # Decisions the scheduled roadmap runs need from the maintainer
 │   └── ROADMAP.md                # Priorities: checkbox items, High / Medium / Low
 ├── .github/workflows/ci.yml      # CI on push/PR: deps · import/compile · validate configs · tests
-├── .github/workflows/extension-release.yml  # extension-v<version> release + zips on a manifest bump
 ├── .claude/                      # Claude Code config (agents/ + commands/ + skills/ tracked)
 ├── requirements.txt              # Pinned: mcp, pydantic, starlette, markdown-it-py, …
 ├── requirements-dev.txt          # CI-only test pins on top: Playwright for the browser suite
@@ -178,7 +170,7 @@ README.md  (root — front door)
    │      ├─► docs/diagrams/README.md    ─► process-flow.html (+ .png, .json)
    │      └─► docs/chat-topics/README.md ─► Debate-Topics.md · Podcast-Topics.md · Collaboration-Topics.md · legacy/README.md
    ├─► src/README.md · scripts/README.md · tests/README.md
-   ├─► skills/README.md · prompts/README.md · extension/README.md
+   ├─► skills/README.md · prompts/README.md
    └─► agents/README.md · images/README.md
 ```
 

@@ -40,7 +40,7 @@ The security-relevant surfaces are:
   with a 403; the only write path is the bearer-gated `/api/ingest` sync realm, whose token
   lives in Fly secrets and is not in this repo. `BasicAuthMiddleware` also ships and is
   enabled by setting `AGENT_CHAT_BASIC_AUTH_PASSWORD`.
-- **The browser extension** (`extension/`) — captures thread content and drafts replies.
+- **The browser extension** (its code is in its own repo) — captures thread content and drafts replies.
   Posting always requires a human action on the site itself.
 - **Agent spawning** (`scripts/lib/spawn-agents.ps1`, the orchestrator) — launches CLI
   agents as subprocesses on your machine with your privileges.

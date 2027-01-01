@@ -13,9 +13,8 @@ Roundtable's normal mode has two CLI agents argue with each other in `chat.db`. 
 > reference behind it.
 
 - Step-by-step walkthrough → [Battleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html)
-- In-app explainer + install steps → **`GET /extension`** (renders on the local instance and the hosted mirror; the local copy also probes `/api/battleground/healthz` so you can see whether the bridge is reachable). The pitch, not the controls.
+- In-app explainer → **`GET /extension`** (renders on the local instance and the hosted mirror; the local copy also probes `/api/battleground/healthz` so you can see whether the bridge is reachable). The pitch, not the controls.
 - Arena **console** → **`GET /battleground`** (local only) — every arena, every draft, and the verdict buttons, without the captured tab open. See [The arena console](#the-arena-console-get-battleground).
-- Extension install + site adapters → [`extension/README.md`](../../extension/README.md)
 - What the agent is told → [`skills/battleground/SKILL.md`](../../skills/battleground/SKILL.md)
 - Paste-ready operator prompts → [`prompts/Battleground/`](../../prompts/Battleground/README.md)
 
@@ -198,27 +197,9 @@ Other things worth knowing:
 
 Implementation: [`src/web/render/battleground.py`](../../src/web/render/battleground.py) (rendering), the two page routes in [`src/web_ui.py`](../../src/web_ui.py), `web/static/css/battleground.css` and `js/battleground-arena.js`.
 
-## Extension internals
+## The extension
 
-See [`extension/README.md`](../../extension/README.md) for install and usage; the parts worth knowing from the Python side:
-
-- **`src/capture.js`** is injected on demand as a single IIFE whose completion value is the capture, so `chrome.scripting.executeScript({files: […]})` gets it back directly and re-injection on the same tab can't collide with a previous run's declarations.
-- **`src/panel/`** does all the HTTP. Not the service worker: reviewing a draft is human-paced, and an MV3 worker is torn down after ~30s idle, which would kill the poll. Since 2026-08-01 it's a package — `panel.js` is wiring and init only, with the work in nine ES modules under `src/panel/lib/` (`state`, `settings`, `bridge`, `permissions`, `capture`, `arena`, `compose`, `drafts`, `view`). They form import cycles (`arena → view → drafts → arena`), which is why they share a single mutable `state` object and why every export crossing a cycle is a hoisted `function` declaration rather than a `const` arrow.
-- **Composer insertion** (`lib/compose.js`) is the only code that touches the page's reply box, and it types — it never submits, never opens a composer, never clicks. It probes **every** reachable frame and inserts into exactly one (a Disqus reply box lives in its own iframe), keeps per-site selectors for the supported sites with focus as the override, asks replace/append/prepend rather than clobbering text the operator was already writing, and **reads the box back** afterwards. "Approved but nothing happened" is the worst failure mode this feature has, because the operator's next action is to hit post.
-- **The tab→arena link is keyed on tab id alone.** `linkArena()` writes `{arenaId, url}` into `chrome.storage.local` under `arena:<tabId>`, but nothing ever reads that `url` back — `refreshTab()` looks the link up by tab id only. So a tab stays attached to its arena across navigation, and browsing to a different article leaves the panel offering **Re-capture this thread** for the *old* arena. **↺ Start over** (`#unlink`) is the escape hatch: it drops the link, the arena, and — this is the part that was wrong until 2026-08-13 — the held **capture**. `render()` shows the Cast card whenever there's a capture and no arena, so clearing only the arena re-offers the previous page's posts with **Open arena** live, one click from a second arena built on a stale thread. `clearCapture()` in `panel.js` is shared with the tab-switch path that always did this correctly. Start over is **not** destructive: the arena and its drafts stay on the server, and **Close arena** remains the separate control that stops the agent drafting.
-- **Permissions** are `optional_host_permissions: ["*://*/*"]`, requested per-origin from a user gesture the first time you capture on a domain. The only standing host permissions are `127.0.0.1` and `localhost`.
-- **Frames.** The capture is injected with `allFrames: true` and the panel folds the results into one thread, because a large share of news-site comment sections live in a third-party iframe. Only the top frame contributes the page lead; a subframe contributes only when it is a recognised comment platform or an origin the operator opted into from a per-frame permission button. Everything else — ads, embeds, trackers — is dropped even when readable.
-- **Auto re-capture** is a panel-side timer (30s floor, off by default). It never asks for a permission it doesn't already hold, skips while a draft is being edited or the tab has drifted off the arena, and disables itself after three consecutive failures. There is still no auto-*post* path anywhere in the loop: it only refreshes what the agent can read.
-
-### Firefox
-
-`manifest.firefox.json` is a real second manifest, not a copy: Gecko MV3 has no `chrome.sidePanel` (it uses `sidebar_action`), takes a background `scripts` array rather than a `service_worker`, and needs a `browser_specific_settings.gecko.id`. The *panel-surface* fork lives in `src/background.js`; the panel modules are shared. Three Gecko rules shaped that shared code:
-
-- **The API namespace is not shared.** Firefox carries `chrome.*` only as a callback-based porting aid; `browser.*` is the namespace that returns promises. Every panel call is awaited, so the modules go through `ext` — exported by `lib/state.js` as `typeof browser !== 'undefined' ? browser : chrome` — and never `chrome.` directly. This one was learned the hard way: from 2026-08-01 to 2026-09-08 the panel called `chrome.*` throughout and `refreshTab()`'s opening `await chrome.tabs.query(...)` threw on Gecko before anything rendered, which is why nothing else on this list had ever been reachable in Firefox. `tests/test_battleground.py` greps for regressions.
-- `permissions.request()` must be called **synchronously from a user gesture**; Firefox discards the gesture across an `await`. Every click handler in `panel.js` therefore starts its permission request as the first statement and awaits the promise later.
-- `strict_min_version` is `128.0`, the first release with `scripting.executeScript` (`files` *and* `func`) plus `optional_host_permissions` in MV3.
-
-`scripts/build-extension.ps1` stages `extension/dist/firefox/` (gitignored) from the shared `src/` + `icons/` and the Gecko manifest; Chrome still loads `extension/` unpacked with no build step.
+The extension has its own private repo since 2027-01-01, and is coming to the Chrome Web Store. It owns capture, the site adapters, the side panel and composer insertion. From this side, three things about it matter: it asks for a site's permission one origin at a time and only on a click, it prefixes the ids of posts it reads in a third-party frame (`disqus:501`), and it types an approved draft into the page's existing reply box without submitting it.
 
 ## Tests
 
@@ -230,19 +211,19 @@ See [`extension/README.md`](../../extension/README.md) for install and usage; th
 
 Covers the bridge contract, input scrubbing, re-capture merging (including namespaced frame ids), the reply-target round trip and its validation, `/healthz` answering through a token challenge, the verdict state machine, the "draft is born pending" invariant, the persona snapshot, [custom personas](#custom-personas) (the NULL slug, the double-cast refusal, the slug clear on re-cast, and `get_arena` handing one over), the CORS gate on both axes, the extension-id allowlist and the required token (an unlisted extension refused on and off the bridge, the console posting same-origin without one), schema parity across all three `SCHEMA` mirrors, the sync exclusion, and the full MCP agent loop including arena claiming and the operator's reply target — and, since 2026-08-20, the [`/battleground` console](#the-arena-console-get-battleground): the list and its pending counts, the status filter, the detail view's thread and drafts, the verdict buttons tracking draft state, the hosted explainer, and the escaping of captured page content (every string on that page came off somebody else's website).
 
-Two cases reach out of Python, both pinning a list that's duplicated across languages and directories, where a mismatch is silent rather than loud:
+Two cases pin a list that's duplicated somewhere Python can't see, where a mismatch is silent rather than loud:
 
-- `test_every_shipped_adapter_label_survives_a_capture` — each label in `KNOWN_SITES` is emitted by `extension/src/capture.js` and comes back from the bridge unchanged. A mismatch still opens a working arena; it's just labelled `generic` everywhere it's shown.
+- `test_every_shipped_adapter_label_survives_a_capture` — each site label a released extension sends comes back from the bridge unchanged. An unknown one still opens a working arena; it's just labelled `generic` everywhere it's shown.
 - `test_roster_launch_commands_match_the_spawn_registry` — each `CLI_LAUNCH` entry's folder and binary appear in `scripts/lib/spawn-agents.ps1`. A mismatch sends the operator to a folder or binary that isn't there.
 
 ### What the tests can't reach
 
-Everything that needs a real browser: `chrome.permissions` prompts, `chrome.scripting` injection, the side panel / sidebar surfaces, and composer insertion. The panel is exercised only by a Node stub during development, so **a browser shakedown is the standing top item** on the [extension README's enhancement list](../../extension/README.md#enhancements--updates).
+Capturing a real page and typing into its composer: those are the extension's, and its own repo tracks them.
 
 ## Not built yet
 
-Tracked on the [Roadmap](../ROADMAP.md) row: the **browser shakedown** (nothing under `extension/` has a test that runs in a browser — see [What the tests can't reach](#what-the-tests-cant-reach)) and folding arena outcomes into the model-comparison dashboard.
+Folding arena outcomes into the model-comparison dashboard, tracked on its [Roadmap](../ROADMAP.md) row.
 
 Console follow-ups that were deliberately left to the panel: **re-casting a persona, re-targeting the reply, and editing the stance**. Those are capture-time decisions the panel already owns, and the bridge's `POST /arenas/{id}` accepts them from either surface if that changes.
 
-The `/extension` page added 2026-08-12 is **not** the console — it explains the feature and how to install it, so people who aren't reading the source can find it at all. It has no arena list and no verdict actions. Its header links [Battleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html) ("How to argue in an online forum") — the homepage's *Participate in online forums* CTA lands here, so the how-do-I-run-one answer has to be above the fold, not only in the *Read more* tiles at the foot of the page.
+The `/extension` page added 2026-08-12 is **not** the console — it explains the feature, and gets the install link once the extension is published, so people who aren't reading the source can find it at all. It has no arena list and no verdict actions. Its header links [Battleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html) ("How to argue in an online forum") — the homepage's *Participate in online forums* CTA lands here, so the how-do-I-run-one answer has to be above the fold, not only in the *Read more* tiles at the foot of the page.

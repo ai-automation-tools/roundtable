@@ -65,12 +65,6 @@ These are the scripts behind the scheduled jobs. All are safe to run by hand, al
 |:---|:---|
 | [**`build_diagram.py`**](build_diagram.py) | Rebuilds the [process-flow diagram](../docs/diagrams/README.md) from `docs/diagrams/process-flow.json` with Archify (HTML + the README's PNG). `--check` exits 1 when code the diagram cites has changed since its pinned commit; `--pin-head` re-pins after you've re-read it. CI runs `--hook`, which only warns. |
 
-## ⚔️ Extension
-
-| Script | What it does |
-|:---|:---|
-| [**`build-extension.ps1`**](build-extension.ps1) | Stages the Firefox build into `extension/dist/firefox/` (gitignored) — the same `src/` and `icons/` with the Gecko manifest dropped in as `manifest.json`. Chrome needs no build step. |
-
 ## 🔗 Related
 
 | Doc | Why |

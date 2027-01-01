@@ -26,7 +26,7 @@ route table, app assembly, `main()`. Implementation lives in the package.
 **A new feature also goes in the sidebar.** The browser extension's Quick access
 view is `/panel` (`render/panel.py`, `static/js/panel.js`): compact controls in five
 tabs, not the full pages. Add what you built there, or a link to its full page. See
-the `roundtable-extension` skill; `tests/test_extension_browser.py` drives every tab.
+the `roundtable-panel` skill; `tests/test_panel_browser.py` drives every tab.
 
 Four rules that break things quietly:
 

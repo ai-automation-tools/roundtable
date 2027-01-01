@@ -1,20 +1,15 @@
-r"""The browser extension, loaded unpacked into a real Chromium.
+r"""The sidebar page, ``/panel``, in a real Chromium at 360px.
 
-Covers what a Python test can't: the panel boots, and its Quick access view
-(the app's ``/panel`` page) signs in and works: chats, a launch, personas,
-arenas and settings, all against the real server. Writes there rest on how the
-browser treats the app's ``SameSite`` cookies inside an extension page, so it
-has to be a browser that says so. Only the CLI checks and the window spawn are
-stubbed; both config files are temporary.
-
-The panel is opened as a tab rather than as a side panel (Playwright can't open
-one); it is the same document at the same origin. Chromium only: Firefox's
-build is not covered here.
+What the browser extension shows as its Quick access view: it signs in and
+works (chats, a launch, personas, arenas and settings), all against the real
+server. Only the CLI checks and the window spawn are stubbed; both config files
+are temporary. The page inside the extension itself is tested in the
+extension's own repo.
 
 **Playwright is optional**, as in ``test_orchestrate_browser.py``: this suite
 skips cleanly without it, and CI installs it on Windows.
 
-    .\.venv\Scripts\python.exe tests\test_extension_browser.py
+    .\.venv\Scripts\python.exe tests\test_panel_browser.py
 """
 
 from __future__ import annotations
@@ -27,6 +22,7 @@ import time
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterator
+from urllib.parse import urlencode
 
 _ROOT = Path(__file__).resolve().parent.parent
 if str(_ROOT / "src") not in sys.path:
@@ -98,18 +94,6 @@ def _server(tmp: str) -> Iterator[str]:
         importlib.reload(web_ui)
 
 
-def _app_frame(panel: Any, path: str) -> Any:
-    """The Quick access view's frame, once it is on *path*."""
-    deadline = time.time() + 10
-    while time.time() < deadline:
-        for frame in panel.frames:
-            if frame != panel.main_frame and path in frame.url.split("?")[0]:
-                frame.wait_for_load_state()
-                return frame
-        panel.wait_for_timeout(50)
-    raise AssertionError(f"no frame on {path}: {[f.url for f in panel.frames]}")
-
-
 def _seed() -> tuple[int, int]:
     """One finished conversation with a message, one arena with a pending draft."""
     from orchestrator import personas, seeding
@@ -159,49 +143,29 @@ def _no_clis() -> Iterator[list[dict]]:
             setattr(orchestrate, k, v)
 
 
-def test_quick_access_panel() -> None:
+def test_every_tab_works_in_a_sidebar() -> None:
     from playwright.sync_api import expect, sync_playwright
 
-    ext = str(_ROOT / "extension")
-    shots = os.environ.get("EXT_SHOTS")
+    shots = os.environ.get("PANEL_SHOTS")
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp, _server(tmp) as base, \
             _no_clis() as spawned, sync_playwright() as p:
         from web import db
 
         cid, aid = _seed()
-        ctx = p.chromium.launch_persistent_context(
-            str(Path(tmp) / "profile"), channel="chromium", headless=True,
-            viewport={"width": 360, "height": 760},
-            args=[f"--disable-extensions-except={ext}", f"--load-extension={ext}"])
+        browser = p.chromium.launch()
         try:
-            ctx.set_default_timeout(10_000)
             expect.set_options(timeout=10_000)
-            worker = ctx.service_workers[0] if ctx.service_workers else \
-                ctx.wait_for_event("serviceworker")
-            ext_id = worker.url.split("/")[2]
-            assert worker.evaluate("chrome.runtime.getManifest().name") == "Roundtable"
-
-            panel = ctx.new_page()
+            app = browser.new_page(viewport={"width": 360, "height": 760})
+            app.set_default_timeout(10_000)
             errors: list[str] = []
-            panel.on("pageerror", lambda e: errors.append(str(e)))
-            panel.goto(f"chrome-extension://{ext_id}/src/panel/panel.html")
-            panel.evaluate("u => chrome.storage.local.set({settings: {bridgeUrl: u}})", base)
-            panel.reload()
+            app.on("pageerror", lambda e: errors.append(str(e)))
 
-            # It opens on Quick access. An id the server doesn't know gets
-            # words, not a blank frame.
-            panel.wait_for_selector("#app-problem:not(.hidden)")
-            assert ext_id in panel.inner_text("#app-msg")
-
-            # Named in AGENT_CHAT_EXTENSION_IDS, no restart: sign in, and the
-            # sidebar page (not the full app) is what it lands on.
-            os.environ["AGENT_CHAT_EXTENSION_IDS"] = ext_id
-            panel.click("#app-retry")
-            login = _app_frame(panel, "/login")
-            login.fill("input[name=username]", "admin")
-            login.fill("input[name=password]", PASSWORD)
-            login.click("button[type=submit]")
-            app = _app_frame(panel, "/panel")
+            # Sign-in lands on the sidebar page, without the app's chrome.
+            app.goto(f"{base}/panel?embed=1")
+            app.fill("input[name=username]", "admin")
+            app.fill("input[name=password]", PASSWORD)
+            app.click("button[type=submit]")
+            app.wait_for_url("**/panel**")
             assert app.locator(".siderail, .topbar").count() == 0
 
             def tab(name: str) -> None:
@@ -209,16 +173,16 @@ def test_quick_access_panel() -> None:
                 app.wait_for_selector(f".tabs a[data-tab={name}][aria-current]")
 
             def saves(click: Any, path: str) -> None:
-                with panel.expect_response(
+                with app.expect_response(
                         lambda r: r.request.method == "POST" and r.url.endswith(path)) as got:
                     click()
                 assert got.value.ok, got.value.text()
 
             def check(name: str) -> None:
                 over = app.evaluate("document.documentElement.scrollWidth - innerWidth")
-                assert over <= 0, f"{name} overflows the panel by {over}px"
+                assert over <= 0, f"{name} overflows by {over}px"
                 if shots:
-                    panel.screenshot(path=f"{shots}/{name}.png")
+                    app.screenshot(path=f"{shots}/{name}.png")
 
             # Chats: the list, search, then a transcript over the live stream.
             row = app.locator(".list a", has_text="Is the seeded topic real?")
@@ -279,20 +243,12 @@ def test_quick_access_panel() -> None:
             assert sinks["folder"]["path"] == str(Path(tmp) / "out")
             assert not sinks["command"]["configured"], "an untouched command sink was written"
 
-            # "Start a conversation about this page" fills the form, launches nothing.
-            site = ctx.new_page()
-            site.goto(f"{base}/login?q=a%26b")
-            title = site.title()
-            panel.wait_for_function("!document.getElementById('discuss').disabled")
-            panel.evaluate("document.getElementById('discuss').click()")
-            deadline = time.time() + 10
-            while "topic=" not in (app := _app_frame(panel, "/panel")).url and time.time() < deadline:
-                panel.wait_for_timeout(50)
-            topic = app.get_by_label("Topic")
-            expect(topic).to_have_value(f"{title} — {site.url}")
+            # The extension's "Start a conversation about this page" opens this
+            # address: it fills the form and launches nothing.
+            title = "A page & its title — https://example.com/?a=1&b=2"
+            app.goto(f"{base}/panel?{urlencode({'embed': 1, 'topic': title})}")
+            expect(app.get_by_label("Topic")).to_have_value(title)
             assert len(db.list_conversations()) == 1 and not spawned
-
-            panel.bring_to_front()
 
             # A podcast with everyone on one tool: the host takes the first
             # seat, the guest the second. A look at another tab keeps the form.
@@ -308,7 +264,7 @@ def test_quick_access_panel() -> None:
             app.click("button:text('Start conversation')")
             app.wait_for_url("**/panel**#chats/*")
             run = db.list_conversations()[0]
-            assert run["topic"] == f"{title} — {site.url}" and run["conv_type"] == "podcast"
+            assert run["topic"] == title and run["conv_type"] == "podcast"
             assert run["participants"] == ["codex", "codex-2"], run["participants"]
             assert "You are very helpful." in run["participant_personas"]
             assert len(spawned) == 1 and spawned[0]["skip_permissions"] is False
@@ -320,24 +276,17 @@ def test_quick_access_panel() -> None:
             expect(app.locator("[role=alert]")).to_contain_text("codex")  # busy in the podcast
             assert len(spawned) == 1
 
-            # The panel reopens on the view it was left on.
-            panel.click("#view-page")
-            panel.reload()
-            panel.wait_for_selector("#capture")
-            assert not panel.is_visible("#app-frame")
-            if shots:
-                panel.screenshot(path=f"{shots}/page.png")
             assert not errors, errors
         finally:
-            ctx.close()
+            browser.close()
 
 
 def _main() -> int:
     if _SKIP:
         print(f"SKIP {Path(__file__).name}: {_SKIP}")
         return 0
-    test_quick_access_panel()
-    print("OK   test_quick_access_panel")
+    test_every_tab_works_in_a_sidebar()
+    print("OK   test_every_tab_works_in_a_sidebar")
     return 0
 
 

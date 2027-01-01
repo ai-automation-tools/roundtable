@@ -208,7 +208,7 @@ def _render_battleground_index(
             "<p>No arenas captured yet.</p>"
             "<p>Arenas are opened from the browser extension: open its side panel on a "
             'comment thread and hit <strong>Capture</strong>. '
-            '<a href="/extension">Install the extension &rarr;</a></p>'
+            '<a href="/extension">About the extension &rarr;</a></p>'
             "</div>"
         )
 

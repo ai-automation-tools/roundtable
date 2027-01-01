@@ -173,7 +173,7 @@ form with the tab&#39;s title and address as the topic. Nothing starts until you
 <li>If the app has a password, sign in once inside the panel.</li>
 </ul>
 <p>It needs the web UI running and this extension&#39;s id in <code>AGENT_CHAT_EXTENSION_IDS</code>
-(<a href="#name-the-extension-and-set-a-token">below</a>), but not the token. Tested in Chrome; not yet in Firefox.</p>
+(<a href="#name-the-extension-and-set-a-token">below</a>), but not the token. Tested in Chrome.</p>
 <h2 id="battleground" tabindex="-1">Battleground: answer a real thread</h2>
 <p>The fourth way to run an agent — and the only one where the opponent isn&#39;t
 another CLI. You&#39;re reading a thread somewhere on the web (Reddit, X, Hacker
@@ -229,9 +229,7 @@ different loop.</p>
 <li><strong>The web UI is running</strong> — it&#39;s the bridge the extension talks to:<div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>.\.venv\Scripts\python.exe src\web_ui.py
 </code></pre></div>
 (Or it&#39;s already running — check <code>http://127.0.0.1:8765/</code>.)</li>
-<li>Chrome 116+ (side-panel API), or Firefox 128+ via
-<code>.\scripts\build-extension.ps1</code> (see
-<a href="https://github.com/ai-automation-tools/roundtable/blob/main/extension/README.md#install"><code>extension/README.md</code></a>).</li>
+<li>Chrome 116+, or another Chromium browser with a side panel.</li>
 <li>At least one CLI with the <code>roundtable</code> MCP server registered (see
 <a href="mcp-config.html">CLI-MCP-Config</a>).</li>
 <li>Optional but recommended: run the skill linker once so the CLIs know the
@@ -241,14 +239,9 @@ battleground loop —<div class="code"><div class="code-bar"><span>powershell</s
 </ul>
 <hr>
 <h2 id="one-time-install-the-extension" tabindex="-1">One-time: install the extension</h2>
-<ol>
-<li>Open <code>chrome://extensions</code>.</li>
-<li>Turn on <strong>Developer mode</strong> (top right).</li>
-<li>Click <strong>Load unpacked</strong> and select the repo&#39;s <code>extension/</code> folder.</li>
-<li>Pin <strong>Roundtable</strong> to the toolbar so the button is one click away.</li>
-</ol>
-<p>That&#39;s the whole install — it&#39;s an unpacked local extension, nothing is
-published to the Chrome Web Store.</p>
+<p>The extension is <strong>coming to the Chrome Web Store</strong>. The link will be here once it is
+published. After installing it, pin <strong>Roundtable</strong> to the toolbar so the button is one click
+away.</p>
 <h3 id="name-the-extension-and-set-a-token" tabindex="-1">Name the extension and set a token</h3>
 <p>The bridge answers only the extension you name, and only with a token (both
 required since 2026-11-12). Add two lines to the <code>.env</code> at the repo root
@@ -257,8 +250,7 @@ same token into the panel&#39;s Settings:</p>
 <div class="code"><div class="code-bar"><span>ini</span><button type="button" class="copy" aria-label="Copy ini code">Copy</button></div><pre tabindex="0"><code>AGENT_CHAT_BATTLEGROUND_TOKEN=some-long-random-string
 AGENT_CHAT_EXTENSION_IDS=&lt;the extension&#39;s id&gt;
 </code></pre></div>
-<p>The id is the <strong>ID</strong> on <code>chrome://extensions</code>, or in Firefox the <strong>Internal
-UUID</strong> on <code>about:debugging</code>. The panel shows it too, in its setup notice and
+<p>The id is the <strong>ID</strong> on <code>chrome://extensions</code>. The panel shows it too, in its setup notice and
 when <strong>Test connection</strong> is refused. Both are read on every request, so no
 restart is needed.</p>
 <hr>
@@ -523,10 +515,8 @@ capture time, so a persona edit needs a fresh capture.</p>
 </tr>
 </tbody></table></div>
 <p>An adapter that finds nothing falls back to generic rather than opening an
-empty arena. Adapters live in
-<a href="https://github.com/ai-automation-tools/roundtable/blob/main/extension/src/capture.js"><code>extension/src/capture.js</code></a> — each one only
-has to find posts and give each a <strong>stable id</strong>, which is what makes
-re-capture merge instead of duplicate.</p>
+empty arena. An adapter finds the posts and gives each a <strong>stable id</strong>,
+which is what makes re-capture merge instead of duplicate.</p>
 <hr>
 <h2 id="troubleshooting" tabindex="-1">Troubleshooting</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
@@ -590,7 +580,7 @@ re-capture merge instead of duplicate.</p>
 </tr>
 <tr>
 <td align="left"><code>extension … is not allowed</code></td>
-<td align="left">This extension&#39;s id isn&#39;t in <code>AGENT_CHAT_EXTENSION_IDS</code>. The error quotes the id; add it to <code>.env</code>. Reloading an unpacked extension from a different folder, or a new Firefox profile, changes it.</td>
+<td align="left">This extension&#39;s id isn&#39;t in <code>AGENT_CHAT_EXTENSION_IDS</code>. The error quotes the id; add it to <code>.env</code>. An unpacked copy gets a new id when it is loaded from another folder.</td>
 </tr>
 <tr>
 <td align="left">Agent says there&#39;s no arena</td>
@@ -616,8 +606,6 @@ re-capture merge instead of duplicate.</p>
 <hr>
 <h2 id="where-to-go-next" tabindex="-1">Where to go next</h2>
 <ul>
-<li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/extension/README.md"><code>extension/README.md</code></a> — the extension&#39;s own
-install + usage reference.</li>
 <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/docs/app/battleground.md"><code>docs/app/battleground.md</code></a> — architecture, the
 bridge API, schema, and the security posture.</li>
 <li><a href="https://github.com/ai-automation-tools/roundtable/blob/main/skills/battleground/SKILL.md"><code>skills/battleground/SKILL.md</code></a> — what

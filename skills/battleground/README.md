@@ -39,7 +39,7 @@ Manual install follows the same per-CLI paths as the base skill — see [`../age
 ## Verify end-to-end
 
 1. Start the web UI (the extension's bridge): `.\.venv\Scripts\python.exe src\web_ui.py`
-2. Load the extension: Chrome → `chrome://extensions` → Developer mode → **Load unpacked** → `extension/`. Firefox → `.\scripts\build-extension.ps1`, then `about:debugging` → **Load Temporary Add-on** → `extension\dist\firefox\manifest.json`.
+2. Have the Roundtable extension in your browser (coming to the Chrome Web Store).
 3. Open a thread with an actual argument in it, click the Roundtable toolbar button, and **Capture this thread** → pick an agent + persona → **Open arena**.
 4. In that CLI: `join the battleground`. The agent should call `get_arena`, then `submit_draft` — and **stop**, waiting on `wait_for_verdict`.
 5. The draft appears in the panel. Approve it and confirm the text lands in the page's reply box **without being submitted**.

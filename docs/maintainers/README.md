@@ -11,7 +11,7 @@
 |:---|:---|
 | [**The database and the MCP server**](sqlite-and-mcp.md) | the schema contract, transactions, `resolve_db_path`, history deltas, session binding, the per-agent cap |
 | [**The web UI**](web-ui.md) | auth and the write secret, the read-only mirror, settings tabs, the orchestrate form, export, avatars |
-| [**Battleground + the extension**](battleground.md) | the two panel views, drafts-never-post, the panel package and `ext`, custom personas, re-capture, CORS |
+| [**Battleground + `/panel`**](battleground.md) | the sidebar page, drafts-never-post, what the extension relies on, custom personas, re-capture, CORS |
 | [**Delivery, notifications, the watchdog**](delivery.md) | sinks, the four call sites, `deliver_later`, opt-in scope, the read-only watchdog |
 | [**Conversation types, presets, personas**](conv-types-and-personas.md) | types vs presets, roles and extra roles, deliverables, blind-first, reserved groups |
 | [**Testing and validation**](testing.md) | every suite and what it covers |

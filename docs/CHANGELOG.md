@@ -6,6 +6,12 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 
 ## Unreleased
 
+### Changed — the browser extension has its own repo (2027-01-01)
+
+- The extension's source, build script and release workflow left this repo for a private one. It will be published in the Chrome Web Store, and the app, the README and the docs will link it then. Until that they say it is coming.
+- Everything the extension talks to is still here and unchanged: `/panel`, the `/api/battleground/*` bridge, the `/battleground` console and the `.env` names. An extension loaded from this repo's `extension/` folder stops working once you update, because the folder is gone; `extension-v0.4.0` is the last release made here.
+- `tests/test_panel_browser.py` replaces `test_extension_browser.py`: it drives `/panel` as a page. The checks on the extension's source moved with it.
+
 ### Fixed — the extension's bridge works when the web UI has a password (2027-01-01)
 
 - With `AGENT_CHAT_BASIC_AUTH_PASSWORD` set, the sign-in gate answered every `/api/battleground/*` call before the bridge token was checked, so the panel said **Bridge refused** even with the right token. A valid token now passes the gate, on those paths only. Restart the web UI after updating.
