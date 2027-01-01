@@ -1,4 +1,4 @@
-r"""Tests for AgentBattleground — the arena bridge and the agent-side loop.
+r"""Tests for Battleground — the arena bridge and the agent-side loop.
 
 Covers the three things that would break the feature silently:
 

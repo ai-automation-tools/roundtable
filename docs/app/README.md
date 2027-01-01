@@ -28,7 +28,7 @@
 | [**CLI setup**](cli-setup.md) | Which CLI tools a machine has, and why **one is enough**: the detect-then-declare model behind **Settings → CLI tools**, the gitignored declaration file, and the round-robin seat planner that lets a single install fill both chairs in a debate. How-to: [add your own CLI](https://roundtable.ai-automation-tools.dev/docs/add-a-cli.html). |
 | [**Personas**](personas.md) | The DB-backed persona registry — free-form groups, card authoring, avatar uploads (editor + card-and-image import), the reserved `AI-Models` group and its Cast fallback, plus the `list_personas` / `get_persona` MCP tools. How-to: [add your own persona](https://roundtable.ai-automation-tools.dev/docs/add-a-persona.html). |
 | [**Kickoff prompts**](kickoff-prompts.md) | What `get_kickoff()` returns: the rendering pipeline, the seat fields, the response shapes and the schema. The presets, the flags and custom templates: [Kickoff presets](https://roundtable.ai-automation-tools.dev/docs/kickoff-presets.html). |
-| [**AgentBattleground**](battleground.md) | The browser-extension front: arenas, the bridge API, the schema, the site-adapter merge contract, the `/battleground` arena console, and the security posture behind *it drafts, it never posts*. |
+| [**Battleground**](battleground.md) | The browser-extension front: arenas, the bridge API, the schema, the site-adapter merge contract, the `/battleground` arena console, and the security posture behind *it drafts, it never posts*. |
 | [**Notifications**](notifications.md) | The **Settings → Notifications** tab's code: merge-on-save, the masked target, why there are no per-service adapters, and the URL checks. Using it: [Notifications](https://roundtable.ai-automation-tools.dev/docs/notifications.html). |
 | [**Delivery**](delivery.md) | The push half's code: the call sites that fire it and why it runs off the event loop, why opt-in is a file and not a column, the watchdog's bookkeeping, and why the folder copy is byte-for-byte the `.zip` bundle. Setting it up: [Delivery](https://roundtable.ai-automation-tools.dev/docs/delivery.html). |
 | [**Running the local app**](running-the-local-app.md) | Operating the two optional background processes: the five `\AI-Automation-Tools-Org-LocalApps\Roundtable\` scheduled tasks, why restart is the one you reach for, why the health check makes a real HTTP request instead of checking for a process, and why the nightly backup uses SQLite's backup API rather than copying the file. |
@@ -41,7 +41,7 @@ touching the code they describe.
 | Document | Why it's a contract |
 |:---|:---|
 | [**Export format**](export-format.md) | The downloads and the delivery folder sink write the bundle, and anything reading those files parses it. Heading shapes, meta-table labels, persona filenames, and the 25-char topic slug are effectively frozen. |
-| [**AgentBattleground**](battleground.md) | Post ids must be **stable** across re-captures, and a new site adapter has to land its label in `KNOWN_SITES` or the arena silently mislabels itself. |
+| [**Battleground**](battleground.md) | Post ids must be **stable** across re-captures, and a new site adapter has to land its label in `KNOWN_SITES` or the arena silently mislabels itself. |
 
 ## 🔗 Related
 

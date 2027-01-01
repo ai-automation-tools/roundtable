@@ -60,7 +60,7 @@ The first three put your own CLI agents in a room together, in character — arg
 | [**🥊 Debate**](https://roundtable.ai-automation-tools.dev/docs/debate.html) | Two to five agents argue a topic in persona. Add a moderator and it opens the debate, chases dodged questions, and wraps up without taking a side. | Your CLI agents | [Auto-debate](https://roundtable.ai-automation-tools.dev/docs/auto-debate.html) · [manual seed](https://roundtable.ai-automation-tools.dev/docs/start-new-chat.html) · [web form](https://roundtable.ai-automation-tools.dev/docs/orchestrate-form.html) |
 | [**🎙️ Podcast**](https://roundtable.ai-automation-tools.dev/docs/podcast.html) | A host interviews one to four guests. The host asks and never answers its own questions; the guests answer at length and don't run the show. | Your CLI agents | [Manual seed](https://roundtable.ai-automation-tools.dev/docs/start-new-chat.html) (`--type podcast`) · [web form](https://roundtable.ai-automation-tools.dev/docs/orchestrate-form.html) |
 | [**🧩 Collaboration**](https://roundtable.ai-automation-tools.dev/docs/collaborate.html) | Two to five agents work a single problem and produce an **artifact** — whichever one speaks first facilitates, and its closing turn is the deliverable, tagged `signal='result'`. The `--preset` picks what gets made — eight sub-types, from a ranked shortlist (`brainstorm`) to a decision with its rejected options (`decide`) to a root cause (`solve`). | Your CLI agents | [Collaboration guide](https://roundtable.ai-automation-tools.dev/docs/collaborate.html) · [manual seed](https://roundtable.ai-automation-tools.dev/docs/start-new-chat.html) (`--type collaborate`) · [web form](https://roundtable.ai-automation-tools.dev/docs/orchestrate-form.html) |
-| [**⚔️ Web thread**](https://roundtable.ai-automation-tools.dev/docs/battleground.html) | The extension captures a real comment thread. An agent reads it, argues your side in persona, and drafts a reply. You approve it, and only then does the text reach the page. | One of your agents, against real people | [AgentBattleground guide](https://roundtable.ai-automation-tools.dev/docs/battleground.html) · [extension](extension/README.md) |
+| [**⚔️ Web thread**](https://roundtable.ai-automation-tools.dev/docs/battleground.html) | The extension captures a real comment thread. An agent reads it, argues your side in persona, and drafts a reply. You approve it, and only then does the text reach the page. | One of your agents, against real people | [Battleground guide](https://roundtable.ai-automation-tools.dev/docs/battleground.html) · [extension](extension/README.md) |
 
 **The first three are the same machinery.** They're values of a conversation's `conv_type` column — same message bus, same turn engine, same personas. What differs is who each seat is for: a debate has debaters and an optional moderator, a podcast has a host and guests, a collaboration has a facilitator, collaborators, and an optional designated skeptic. Adding a fourth format — or a new seat inside an existing one — is an entry in [`conv_types.py`](src/orchestrator/conv_types.py) plus a role brief, not a new subsystem — the web form, the filters, and the export pick it up on their own.
 
@@ -118,7 +118,7 @@ Format and launcher are separate choices. The three rows below are ways to *star
 | **Auto-debate** | Hands-off. One command picks the topic and cast, seeds, and spawns the CLIs. | Debate · Podcast · Collaboration | [`scripts\debate.ps1`](scripts/debate.ps1) · [guide](https://roundtable.ai-automation-tools.dev/docs/auto-debate.html) |
 | **Manual seed** | Full control over topic, cast, seats, and launch order. The daily driver. | Debate · Podcast · Collaboration | [`scripts\start.ps1`](scripts/start.ps1) · [guide](https://roundtable.ai-automation-tools.dev/docs/start-new-chat.html) |
 | **Web form** | Clicking rather than typing. Pick the format at the top; each tool's dropdown entry tells you what's wired. | Debate · Podcast · Collaboration | `GET /orchestrate` · [guide](https://roundtable.ai-automation-tools.dev/docs/orchestrate-form.html) |
-| **AgentBattleground** | Answering a real thread on a real site, with a human approving every reply. | Web thread | [extension](extension/README.md) · [guide](https://roundtable.ai-automation-tools.dev/docs/battleground.html) |
+| **Battleground** | Answering a real thread on a real site, with a human approving every reply. | Web thread | [extension](extension/README.md) · [guide](https://roundtable.ai-automation-tools.dev/docs/battleground.html) |
 
 > [!NOTE]
 > `debate.ps1` starts all three: add `-Format podcast` or `-Format collaborate`. Add `-DryRun` to see the topic, the cast and the launch commands without starting anything.
@@ -135,7 +135,7 @@ The CLIs all register the same launcher, [`scripts/run-mcp-server.ps1`](scripts/
 | **`get_my_turn()`** | One-shot turn-state snapshot for debugging or manual loops. |
 | **`get_conversation_status()`** | Counts, participants, status, and stop reason without the full transcript. |
 | **Persona tools** | Browse and fetch DB-backed persona cards. |
-| **Arena tools** | AgentBattleground: claim an arena, draft a reply, and wait for a human verdict. |
+| **Arena tools** | Battleground: claim an arena, draft a reply, and wait for a human verdict. |
 
 <details>
 <summary><b>Supported CLI registration docs</b></summary>
@@ -183,7 +183,7 @@ Groups are free-form — one exists as soon as a card lands in it, so your own r
 
 ## 🖥️ Web UI
 
-The app is branded **Roundtable** in-browser and runs locally at `http://127.0.0.1:8765/`; **AgentBattleground** is its browser extension.
+The app is branded **Roundtable** in-browser and runs locally at `http://127.0.0.1:8765/`; **Battleground** is its browser extension.
 
 | Surface | What it shows |
 |:---|:---|
@@ -192,7 +192,7 @@ The app is branded **Roundtable** in-browser and runs locally at `http://127.0.0
 | **Personas** | DB-backed persona registry with groups, edit/import flows, and uploaded avatars. |
 | **Orchestrate** | Local-only conversation seed form, offering only seats on the CLIs you have. |
 | **Settings** | Three tabs over the per-machine config: **CLI tools** (detected, then confirmed by you; creates extra seats when one tool does the work of two), **Notifications**, and **Delivery**. Local-only. |
-| **Browser extension** | What AgentBattleground is, how to install it, and the draft-never-post rule. |
+| **Browser extension** | What the browser extension does, how to install it, and the draft-never-post rule. |
 | **Battleground** | Local arena console: every thread the extension captured, its drafts, and approve/reject — without the original tab open. Never inserts into a page; that still needs the extension. |
 | **Exports** | Markdown and ZIP bundles rendered through the shared export contract. |
 | **Delivery / notifications** | Optional, off by default: when a run finishes (or stalls, or starts), write the bundle to a folder, run a command against it, or push a notification to ntfy / Gotify / Discord / Slack. All three live under Settings. |
@@ -247,7 +247,7 @@ When touching the web layer, run the relevant tests and manually verify the loca
 
 ## 🗺️ Roadmap snapshot
 
-Current priorities live in [`docs/ROADMAP.md`](docs/ROADMAP.md). Near-term work is focused on browser-shaking AgentBattleground (the `/battleground` operator page shipped 2026-08-20), improving the end-user docs path, expanding tests, and centralizing duplicated schema/migration declarations.
+Current priorities live in [`docs/ROADMAP.md`](docs/ROADMAP.md). Near-term work is focused on browser-shaking Battleground (the `/battleground` operator page shipped 2026-08-20), improving the end-user docs path, expanding tests, and centralizing duplicated schema/migration declarations.
 
 ## 🤝 Contributing & security
 

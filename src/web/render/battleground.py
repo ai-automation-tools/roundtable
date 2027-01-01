@@ -472,7 +472,7 @@ def _render_battleground_readonly() -> str:
   <header class="orch-head">
     <h1>Arenas stay on the machine that captured them</h1>
     <p>This hosted site is a <strong>read-only demo</strong>. It has no arenas to show
-       you &mdash; and that isn&rsquo;t an empty database. The two AgentBattleground
+       you &mdash; and that isn&rsquo;t an empty database. The two Battleground
        tables are deliberately excluded from the sync that fills this mirror, so a
        comment thread you captured in your browser never reaches a server you
        don&rsquo;t run.</p>
@@ -481,7 +481,7 @@ def _render_battleground_readonly() -> str:
   <div class="bgc-empty">
     <p>Run the web UI locally and the console lives at
        <code>http://127.0.0.1:8765/battleground</code>.</p>
-    <p><a href="/extension">What AgentBattleground is &rarr;</a> &middot;
+    <p><a href="/extension">About the browser extension &rarr;</a> &middot;
        <a href="{DOCS_URL}/online-forums.html" target="_blank" rel="noopener noreferrer">How to participate in online forums &#8599;</a></p>
   </div>
 </div>

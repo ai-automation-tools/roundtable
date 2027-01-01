@@ -1,5 +1,5 @@
 /**
- * AgentBattleground — the review queue: one card per draft, and the verdict
+ * Roundtable extension — the review queue: one card per draft, and the verdict
  * gate that is the whole point of the feature.
  *
  * Approving does two things and stops: it records the verdict, and it types

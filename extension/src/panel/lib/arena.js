@@ -1,5 +1,5 @@
 /**
- * AgentBattleground — arena lifecycle: open, re-capture, re-target, close.
+ * Roundtable extension — arena lifecycle: open, re-capture, re-target, close.
  *
  * Also owns the two timers: the 3s review poll and the optional auto
  * re-capture. Both are panel-side on purpose (see `bridge.js`), and neither

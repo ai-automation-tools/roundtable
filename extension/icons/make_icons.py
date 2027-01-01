@@ -1,17 +1,12 @@
-"""Draw the AgentBattleground toolbar icons.
+"""Draw the toolbar icons: the app's own mark (``_MARK_ART`` in src/web/assets.py).
 
-The extension shipped without an ``icons`` block, so Chrome rendered the
-default puzzle piece. Rather than commit four opaque binaries, the mark is
-generated here: crossed swords on the panel's own dark surface, in the panel's
-own accent colour, so the toolbar button matches the UI behind it.
-
-No third-party dependency — the repo venv has no Pillow, and adding one for
-four small PNGs isn't worth the lockfile churn. Geometry is rendered at 4x and
+No third-party dependency: the repo venv has no Pillow or SVG renderer, and
+four small PNGs aren't worth one. Geometry is rendered at 4x and
 box-downsampled for antialiasing; PNG bytes are assembled by hand.
 
     .\\.venv\\Scripts\\python.exe extension\\icons\\make_icons.py
 
-Re-run after editing the geometry; the PNGs are checked in so a plain
+Re-run after the app's mark changes; the PNGs are checked in so a plain
 "Load unpacked" needs no build step.
 """
 
@@ -24,22 +19,23 @@ from pathlib import Path
 SIZES = (16, 32, 48, 128)
 SS = 4  # supersampling factor
 
-BG = (0x14, 0x16, 0x1A)      # panel --bg
-BLADE = (0xE8, 0xEA, 0xED)   # panel --ink
-GRIP = (0xD4, 0x55, 0x2F)    # panel --accent
+BG = (0x0B, 0x0B, 0x0E)
+RING = (0x13, 0x74, 0x83)
+LINE = (0x22, 0xD3, 0xEE)
 
-# Unit-square geometry: two swords, hilts at the bottom corners, tips crossing
-# up through the opposite corners.
-CORNER_RADIUS = 0.22
-BLADE_WIDTH = 0.105
-GUARD_WIDTH = 0.065
-GUARD_SPAN = 0.20
-GRIP_FRACTION = 0.30  # portion of the sword, from the hilt, that isn't blade
-
-SWORDS = (
-    ((0.17, 0.85), (0.85, 0.15)),  # hilt bottom-left  → tip top-right
-    ((0.83, 0.85), (0.15, 0.15)),  # hilt bottom-right → tip top-left
+# The mark's 32-unit viewBox: a rounded tile, a 2-unit ring, and two speech
+# bubbles drawn as strokes in a group at translate(6 6) scale(0.8333).
+CORNER_RADIUS = 7 / 32
+RING_WIDTH = 2 / 32
+STROKE_WIDTH = 2.6 * 0.8333 / 32
+BUBBLES = (
+    ((4, 5), (14, 5), (14, 12), (8, 12), (5, 15), (5, 5)),
+    ((20, 11), (20, 18), (17, 18), (17, 21), (14, 18), (10, 18)),
 )
+SEGMENTS = [
+    tuple((6 + 0.8333 * v) / 32 for v in (*a, *b))
+    for line in BUBBLES for a, b in zip(line, line[1:])
+]
 
 
 def _dist_to_segment(px: float, py: float, ax: float, ay: float, bx: float, by: float) -> float:
@@ -62,30 +58,12 @@ def _sample(x: float, y: float) -> tuple[int, int, int, int]:
     if not _inside_rounded_square(x, y, CORNER_RADIUS):
         return (0, 0, 0, 0)
 
-    for (hx, hy), (tx, ty) in SWORDS:
-        # Grip: the stretch nearest the hilt. Guard: a short perpendicular bar
-        # where grip meets blade.
-        gx = hx + (tx - hx) * GRIP_FRACTION
-        gy = hy + (ty - hy) * GRIP_FRACTION
-        if _dist_to_segment(x, y, hx, hy, gx, gy) <= BLADE_WIDTH / 2:
-            return (*GRIP, 255)
-
-        nx, ny = -(ty - hy), (tx - hx)
-        norm = (nx * nx + ny * ny) ** 0.5 or 1.0
-        nx, ny = nx / norm, ny / norm
-        half = GUARD_SPAN / 2
-        if (
-            _dist_to_segment(
-                x, y, gx - nx * half, gy - ny * half, gx + nx * half, gy + ny * half
-            )
-            <= GUARD_WIDTH / 2
-        ):
-            return (*GRIP, 255)
-
-        if _dist_to_segment(x, y, gx, gy, tx, ty) <= BLADE_WIDTH / 2:
-            return (*BLADE, 255)
-
-    return (*BG, 255)
+    if any(_dist_to_segment(x, y, *seg) <= STROKE_WIDTH / 2 for seg in SEGMENTS):
+        return (*LINE, 255)
+    inner = 1 - 2 * RING_WIDTH
+    u, v = (x - RING_WIDTH) / inner, (y - RING_WIDTH) / inner
+    in_ring = 0 <= u <= 1 and 0 <= v <= 1 and _inside_rounded_square(u, v, (5 / 32) / inner)
+    return (*(BG if in_ring else RING), 255)
 
 
 def _render(size: int) -> bytes:

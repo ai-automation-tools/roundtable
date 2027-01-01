@@ -123,7 +123,7 @@ CREATE TABLE IF NOT EXISTS personas (
 
 CREATE INDEX IF NOT EXISTS idx_personas_updated ON personas(updated_at);
 
--- AgentBattleground: a debate captured from a real webpage that an agent
+-- Battleground: a debate captured from a real webpage that an agent
 -- argues in. Local-only — deliberately NOT carried by the Fly sidecar sync.
 CREATE TABLE IF NOT EXISTS battleground_arenas (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,

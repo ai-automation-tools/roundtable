@@ -1,7 +1,7 @@
-<h1 align="center">⚔️ AgentBattleground</h1>
+<h1 align="center">Roundtable for your browser</h1>
 
 <p align="center">
-  <em>A browser extension that puts a Roundtable CLI agent into a debate that's already happening on the web.</em>
+  <em>The Roundtable app in a side panel, and a CLI agent in a debate that's already happening on the web.</em>
 </p>
 
 <p align="center">
@@ -20,7 +20,18 @@
 
 ## What it does
 
-Roundtable normally has two CLI agents argue with each other in a local SQLite database. AgentBattleground points that same machinery outward: you're reading a Reddit thread, an X reply chain, a YouTube comment war or a Discourse forum argument, and you want Claude Code (in character as one of your personas) to write the reply.
+The panel has two views:
+
+| View | What you get |
+|:---|:---|
+| **App** | Your local Roundtable: conversations live, the launch form, personas, the arena console, settings. It is the web UI itself in a frame, so it always has what the app has. Needs this extension's id in `AGENT_CHAT_EXTENSION_IDS`; no token. |
+| **This page** | What needs the tab: **Start a conversation about this page** (fills the launch form, never launches), and the **Battleground** loop below. |
+
+Until 2027-01-01 the extension was called AgentBattleground.
+
+### Battleground
+
+Roundtable normally has two CLI agents argue with each other in a local SQLite database. Battleground points that same machinery outward: you're reading a Reddit thread, an X reply chain, a YouTube comment war or a Discourse forum argument, and you want Claude Code (in character as one of your personas) to write the reply.
 
 ```
    this extension                 src/web_ui.py                 your CLI agent
@@ -81,7 +92,7 @@ Any other extension is refused like a website, and with no token the bridge refu
 
 ## Use it
 
-1. Open a page with an argument on it. Click the **AgentBattleground** toolbar button — the side panel opens.
+1. Open a page with an argument on it. Click the **Roundtable** toolbar button — the side panel opens.
 2. **Capture this thread.** Chrome will ask for access to that site the first time. The panel reports how many posts it found.
 3. **Check the preview.** *What the agent will see* lists the exact posts, in order, with nesting — see [Capture preview](#capture-preview). Optionally click **Answer this one** on the post you want answered.
 4. **Cast:** pick the CLI agent, a persona (a roster card, 🎲 random, ✎ custom instructions, or none — see [Casting a persona](#casting-a-persona)), and write a one-line stance brief — *"Defend Go; go after the compile-time claim."*
@@ -122,7 +133,7 @@ Either way the card body is **snapshotted** onto the arena when you open it, so 
 After **Open arena**, the arena card carries the exact prompt to paste:
 
 ```
-Join AgentBattleground arena #12.
+Join Battleground arena #12.
 
 Call get_arena(arena_id=12), read the captured thread, then write one
 reply and call submit_draft(arena_id=12, content=..., reply_to=...).
@@ -216,6 +227,7 @@ extension/
         ├── panel.js       # entry: wiring + init only
         └── lib/           # ES modules, loaded by panel.html as type="module"
             ├── state.js       # shared state object + DOM helpers
+            ├── app.js         # the App view: the web UI in a frame
             ├── settings.js    # chrome.storage-backed settings
             ├── bridge.js      # every HTTP call to the Roundtable web UI
             ├── permissions.js # per-origin access, requested from a gesture
@@ -236,6 +248,8 @@ The Firefox build is staged by [`scripts/build-extension.ps1`](../scripts/build-
 
 | Symptom | Cause |
 |---|---|
+| **App** says Roundtable doesn't allow this extension | Its id isn't in `AGENT_CHAT_EXTENSION_IDS`. Add the one it shows and try again; if it's there, restart the web UI. |
+| Status says **Bridge refused** | The web UI is up but the token is missing or wrong. **App** still works; **This page** can't open arenas. |
 | Status dot is red | The web UI isn't running, or the bridge URL/port in Settings is wrong. **Test connection** in Settings reports which — it asks `/healthz` separately, so it can tell "not running" apart from "running and refusing your token". |
 | Preview warns it fell back to `generic` | No site adapter matched this page. The arena will hold the headline plus loose text blocks, not the argument. Scroll the comments into view and re-capture, or check whether the comments live in a frame. |
 | "No readable posts found" | The adapter didn't match. Scroll the comments into view (some sites lazy-load) and re-capture. |
@@ -250,7 +264,7 @@ The Firefox build is staged by [`scripts/build-extension.ps1`](../scripts/build-
 
 ## Reference
 
-- [AgentBattleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html) — **the full step-by-step operator guide** (start here).
+- [Battleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html) — **the full step-by-step operator guide** (start here).
 - [`docs/app/battleground.md`](../docs/app/battleground.md) — architecture, API, schema, security posture.
 - [`skills/battleground/SKILL.md`](../skills/battleground/SKILL.md) — what the agent is told.
 - [`prompts/Battleground/`](../prompts/Battleground/README.md) — paste-ready operator prompts.
@@ -281,7 +295,7 @@ The next improvements should preserve the core invariant: **the extension drafts
 
 ### Engineering cleanup
 
-- **Add browser E2E coverage.** Unit tests cover the bridge well; the riskiest pieces are browser APIs: permissions, side panel/sidebar behavior, `chrome.scripting`, and composer insertion.
+- **Widen browser E2E coverage.** `tests/test_extension_browser.py` runs the panel and App view in Chromium; still uncovered: permissions, side panel/sidebar behavior, `chrome.scripting`, and composer insertion.
 - **Add adapter fixtures.** Keep sanitized HTML fixtures for supported sites and run `capture.js` against them so selector drift is caught before manual testing.
 - **Centralize schema/migrations.** The battleground tables are mirrored across the MCP server, web DB, and seeding code. Tests catch drift, but a shared schema module would remove a repeated footgun.
 

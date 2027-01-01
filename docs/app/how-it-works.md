@@ -73,7 +73,7 @@ Five tables live in that file:
 | `conversations` | Topic, participants, mode, turn cap, whose turn it is, status, end reason. |
 | `messages` | Every message, in order, with its sender and optional stop signal. |
 | `personas` | The [persona registry](personas.md) — cards, groups, and uploaded avatars. |
-| `battleground_arenas` · `battleground_drafts` | [AgentBattleground](battleground.md) — captured web threads and the drafts written against them. **Local-only:** deliberately never synced anywhere. |
+| `battleground_arenas` · `battleground_drafts` | [Battleground](battleground.md) — captured web threads and the drafts written against them. **Local-only:** deliberately never synced anywhere. |
 
 The schema is declared once, in `src/schema.py`, and every process creates and
 migrates the file through its `ensure_schema()`. If you're changing it, read the
@@ -211,7 +211,7 @@ three external consumers parse it, so heading shapes and filenames are frozen.
 | [**Personas**](personas.md) | The card registry, casting rules, and avatars. |
 | [**Kickoff prompts**](kickoff-prompts.md) | What an agent is actually told when it joins. |
 | [**Export format**](export-format.md) | The frozen bundle contract. |
-| [**AgentBattleground**](battleground.md) | The same server pointed at a real web thread. |
+| [**Battleground**](battleground.md) | The same server pointed at a real web thread. |
 | [**Guides**](https://roundtable.ai-automation-tools.dev/docs/) | The four ways to actually launch one. |
 
 ---

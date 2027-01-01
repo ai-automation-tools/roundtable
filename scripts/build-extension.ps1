@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Stage the AgentBattleground browser extension for a target browser.
+  Stage the Roundtable browser extension for a target browser.
 
 .DESCRIPTION
   Chrome loads extension/ directly -- manifest.json is already its manifest, so
@@ -21,7 +21,7 @@
   chrome or firefox. Default: firefox (the one that actually needs staging).
 
 .PARAMETER Zip
-  Also produce extension/dist/agentbattleground-<browser>-<version>.zip.
+  Also produce extension/dist/roundtable-extension-<browser>-<version>.zip.
 
 .EXAMPLE
   .\scripts\build-extension.ps1
@@ -77,7 +77,7 @@ Remove-Item -Force (Join-Path $OutDir 'icons\make_icons.py') -ErrorAction Silent
 Write-Host "Staged $Browser build v$version -> $OutDir"
 
 if ($Zip) {
-    $zipPath = Join-Path $OutRoot "agentbattleground-$Browser-$version.zip"
+    $zipPath = Join-Path $OutRoot "roundtable-extension-$Browser-$version.zip"
     if (Test-Path $zipPath) { Remove-Item -Force $zipPath }
     Compress-Archive -Path (Join-Path $OutDir '*') -DestinationPath $zipPath
     Write-Host "Zipped -> $zipPath"

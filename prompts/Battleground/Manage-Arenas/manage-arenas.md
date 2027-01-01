@@ -11,14 +11,14 @@ hit the local bridge on `127.0.0.1:8765` with `curl`, or read the DB directly.
 ## 1. List every arena
 
 ```text
-List all AgentBattleground arenas: curl -s http://127.0.0.1:8765/api/battleground/arenas
+List all Battleground arenas: curl -s http://127.0.0.1:8765/api/battleground/arenas
 Show me id, status, site, title, assigned agent, persona, and post count as a table.
 ```
 
 ## 2. Just the open ones
 
 ```text
-Show me the open AgentBattleground arenas:
+Show me the open Battleground arenas:
 curl -s "http://127.0.0.1:8765/api/battleground/arenas?status=open"
 For each, tell me whether it has a draft waiting for my review.
 ```
@@ -34,7 +34,7 @@ Render the thread readably (author, depth, text) rather than dumping raw JSON.
 ## 4. What's waiting on me?
 
 ```text
-Across every open AgentBattleground arena, find the drafts with status 'pending'
+Across every open Battleground arena, find the drafts with status 'pending'
 and show me each one's arena title, the agent that wrote it, and the draft text.
 Those are the ones waiting on my review.
 ```
@@ -82,7 +82,7 @@ Show me the cascaded_drafts count so I know what went with it.
 ## 10. Clean up everything that's finished
 
 ```text
-List all AgentBattleground arenas with status 'closed', show me their titles and
+List all Battleground arenas with status 'closed', show me their titles and
 ages, and ask me which to delete before deleting anything.
 ```
 

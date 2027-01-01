@@ -32,7 +32,7 @@ assignees: ''
 - [ ] MCP server (an agent's tool call)
 - [ ] Local web UI (`127.0.0.1`)
 - [ ] Hosted mirror (`roundtable-demo.ai-automation-tools.dev`)
-- [ ] Browser extension (AgentBattleground)
+- [ ] Browser extension (Roundtable)
 - [ ] Orchestrator / agent spawning
 - [ ] Setup or docs
 

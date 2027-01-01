@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "1f89f612-9b5c-4acd-88d9-a93a40a37a46",
+  "receiptId": "1adeaeee-76b3-4b35-9dac-8be92711ae46",
   "status": "current",
   "command": "deliver",
   "type": "workflow",
   "input": "docs/diagrams/process-flow.json",
   "output": "docs/diagrams/process-flow.html",
   "specification": {
-    "sha256": "0d4dedff7a35a6a4009475f4f53ee9eacd5939132cc925693bcb33e854270a4d",
-    "bytes": 9237
+    "sha256": "71174d809909e5cc5105857312318f3c9ee87f1b4e44b2346c86c2754b306e00",
+    "bytes": 8845
   },
   "artifact": {
-    "sha256": "51e040173701d6e397cf98ea118c6d5ae2e04425b2cf5ab15dda76e80d35de4a",
-    "bytes": 841230
+    "sha256": "03511b4708a63036ce821d5f74a4569f33ea4b72471c656c0e6c87a07f4312c7",
+    "bytes": 841225
   }
 }

@@ -1,7 +1,7 @@
 <h1 align="center">⚔️ Battleground Prompts</h1>
 
 <p align="center">
-  <em>Ready-to-paste operator prompts for <b>AgentBattleground</b> — sending a CLI
+  <em>Ready-to-paste operator prompts for <b>Battleground</b> — sending a CLI
   agent into a debate captured from a real web page, managing the arenas, and
   diagnosing it when something's off.</em>
 </p>
@@ -24,7 +24,7 @@
 
 These prompts assume the browser side is already done — the extension captured a
 thread and opened an **arena**. For that half, follow
-[AgentBattleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html).
+[Battleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html).
 
 > [!IMPORTANT]
 > **The agent drafts; you post.** No prompt here can make it publish to a
@@ -63,7 +63,7 @@ Replace `<id>`, `<cli>`, `<url>`, and `<slug-or-name>` before pasting.
 | | |
 |:---|:---|
 | Bridge | `http://127.0.0.1:8765/api/battleground/…` |
-| Guide | [AgentBattleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html) |
+| Guide | [Battleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html) |
 | Reference | [`docs/app/battleground.md`](../../docs/app/battleground.md) |
 | Extension | [`extension/README.md`](../../extension/README.md) |
 | Skill | [`skills/battleground/SKILL.md`](../../skills/battleground/SKILL.md) |

@@ -1,5 +1,5 @@
 /**
- * AgentBattleground — background (service worker on Chrome, event page on
+ * Roundtable extension — background (service worker on Chrome, event page on
  * Firefox).
  *
  * Deliberately thin. All the work (bridge HTTP, capture, insertion) happens in
@@ -27,7 +27,7 @@ ext.runtime.onInstalled.addListener(() => {
   if (!hasSidePanel) return;
   ext.sidePanel
     .setPanelBehavior({ openPanelOnActionClick: true })
-    .catch((err) => console.error('[AgentBattleground] side panel setup', err));
+    .catch((err) => console.error('[Roundtable] side panel setup', err));
 });
 
 // Firefox has no `openPanelOnActionClick`, so the toolbar click has to open
@@ -38,7 +38,7 @@ if (!hasSidePanel && hasSidebarAction) {
     try {
       ext.sidebarAction.open();
     } catch (err) {
-      console.error('[AgentBattleground] sidebar open', err);
+      console.error('[Roundtable] sidebar open', err);
     }
   });
 }
@@ -48,12 +48,12 @@ if (!hasSidePanel && hasSidebarAction) {
  * toolbar badge. `{ type: 'badge', tabId, text, color? }` with an empty text
  * clears it.
  *
- * Two states worth telling apart at a glance: the arena number in the house
- * red, and an amber `!` when a draft is sitting in the review queue — the
+ * Two states worth telling apart at a glance: the arena number in the app's
+ * green, and an amber `!` when a draft is sitting in the review queue — the
  * panel is usually closed while the agent is writing, and an unread queue is
  * the slowest part of the loop.
  */
-const BADGE_DEFAULT = '#b4341c';
+const BADGE_DEFAULT = '#047857';
 
 ext.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg?.type !== 'badge') return false;

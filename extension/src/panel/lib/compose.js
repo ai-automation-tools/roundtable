@@ -1,5 +1,5 @@
 /**
- * AgentBattleground — the only code that ever touches the page's reply box.
+ * Roundtable extension — the only code that ever touches the page's reply box.
  *
  * **It types. It never submits.** Nothing in this file clicks a button, opens
  * a composer, or dispatches a form submit; the operator presses the site's own

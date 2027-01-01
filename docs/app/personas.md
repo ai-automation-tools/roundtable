@@ -421,7 +421,7 @@ token, never reaches a local agent. The watermark mechanics live in
 
 ### Two places a persona doesn't come from the registry
 
-**An [AgentBattleground](battleground.md#custom-personas) arena** can be cast
+**A [Battleground](battleground.md#custom-personas) arena** can be cast
 with a card the operator types into the extension panel
 (`✎ custom instructions…`) rather than picked from this roster. It writes
 **nothing** to the `personas` table: arenas already snapshot `persona_slug` /

@@ -440,7 +440,7 @@ def delete_conversation(cid: int) -> dict[str, Any] | None:
 
 
 # ---------------------------------------------------------------------------
-# AgentBattleground — arenas captured from real web pages
+# Battleground — arenas captured from real web pages
 #
 # Local-only by design: these two tables are absent from CONV_COLUMNS /
 # MSG_COLUMNS / PERSONA_COLUMNS above, so the sidecar never ships them to the
