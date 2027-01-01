@@ -6,6 +6,10 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 
 ## Unreleased
 
+### Fixed — the extension's bridge works when the web UI has a password (2027-01-01)
+
+- With `AGENT_CHAT_BASIC_AUTH_PASSWORD` set, the sign-in gate answered every `/api/battleground/*` call before the bridge token was checked, so the panel said **Bridge refused** even with the right token. A valid token now passes the gate, on those paths only. Restart the web UI after updating.
+
 ### Changed — the extension is a quick-access sidebar, not the app in a frame (2027-01-01)
 
 - **Quick access** replaces the App view. It has the app's features in five compact tabs made for a narrow panel: **Chats** (search, live transcript, stop, export, delete), **New** (launch), **Personas** (create, edit, delete), **Arenas** (review drafts) and **Settings** (CLI tools, notifications, delivery folder). Long-form pages open in a browser tab. The panel opens on it by default.
