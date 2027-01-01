@@ -177,6 +177,25 @@ def test_readme_first_screen_answers_what_who_and_how():
         assert re.search(rf"\]\s+\${flag}\b", params), flag
 
 
+def test_debate_ps1_flags_on_docs_pages_exist():
+    """A docs page that shows a flag ``debate.ps1`` no longer takes hands the
+    reader a command that fails. Covers every code block and inline snippet."""
+    import html
+    import re
+    params = (SITE.parent / "scripts" / "debate.ps1").read_text(encoding="utf-8").split("param(", 1)[1]
+    known = {m.lower() for m in re.findall(r"\]\s+\$(\w+)", params.split("\n)", 1)[0])}
+    seen = set()
+    for p in sorted((SITE / "docs").glob("*.html")):
+        for block in re.findall(r"<code>(.*?)</code>", p.read_text(encoding="utf-8"), re.S):
+            text = re.sub(r"`\n\s*", " ", html.unescape(block))
+            for command in re.findall(r"^\.\\scripts\\debate\.ps1(.*)$", text, re.M):
+                for flag in re.findall(r"\s-([A-Za-z]\w*)", re.sub(r'"[^"]*"', "", command)):
+                    assert flag.lower() in known, (p.name, flag)
+                seen.add(p.name)
+    assert {"how-to-debate-claude-code-codex.html", "how-to-agent-code-review.html",
+            "how-to-conversation-to-podcast.html"} <= seen, seen
+
+
 def test_every_suite_is_in_the_tests_readme():
     readme = (SITE.parent / "tests" / "README.md").read_text(encoding="utf-8")
     missing = [f.name for f in (SITE.parent / "tests").glob("test_*.py")

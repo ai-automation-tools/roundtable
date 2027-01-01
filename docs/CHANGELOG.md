@@ -6,6 +6,13 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 
 ## Unreleased
 
+### Added — three how-to pages on the docs site (2026-12-31)
+
+- A new *How-to* group answers three questions with commands you can copy: [make Claude Code and Codex debate over MCP](https://roundtable.ai-automation-tools.dev/docs/how-to-debate-claude-code-codex.html), [have one AI agent review another's code](https://roundtable.ai-automation-tools.dev/docs/how-to-agent-code-review.html) and [turn an AI conversation into a podcast](https://roundtable.ai-automation-tools.dev/docs/how-to-conversation-to-podcast.html). Each has a card on the docs intro and a line in `llms.txt`. *Findability.*
+- The review page saves the diff to `db\launch\review.diff` first, because a launched seat has no shell to fetch it with, and seats the reviewer first, because the first seat writes the verdict.
+- [Run a collaboration](https://roundtable.ai-automation-tools.dev/docs/collaborate.html#two-ways-to-start-one) no longer says there is no one-command launcher: `debate.ps1 -Format collaborate` is in its table.
+- A new case in `tests/test_site_homepage.py` fails if a docs page shows a `debate.ps1` flag the script doesn't have.
+
 ### Fixed — no account name in the web UI's example response (2026-12-29)
 
 - The preflight-failure example in [web-ui.md](app/web-ui.md) showed a path under the owner's Windows account; it reads `C:\\Users\\you\\...` now.

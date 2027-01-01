@@ -62,6 +62,7 @@ change no user can notice needs none.
 | Registering the `roundtable` server with a CLI, scopes, seat folders | `mcp-config.html`; the CLI's own `cli-claude-code.html`, `cli-codex.html`, `cli-antigravity.html`, `cli-opencode.html` |
 | An MCP tool, its arguments, the server's env vars or launcher | `mcp-server.html` |
 | A conversation format: debate, podcast, collaboration, the web thread | `debate.html`, `podcast.html`, `collaborate.html`, `online-forums.html` |
+| `debate.ps1`'s `-Cli`, `-Format`, `-Preset` or `-SkipPermissions`, what a launched seat may read, the audio and image prompts | The task pages: `how-to-debate-claude-code-codex.html`, `how-to-agent-code-review.html`, `how-to-conversation-to-podcast.html` |
 | `start.ps1` / `start_conversation.py`, `debate.ps1`, the `/orchestrate` form | `start-new-chat.html`, `auto-debate.html`, `orchestrate-form.html` |
 | The AgentBattleground extension panel and the `/battleground` console | `battleground.html` |
 | Personas, `/personas/manage`, card import | `add-a-persona.html` |
