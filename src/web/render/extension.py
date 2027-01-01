@@ -81,8 +81,8 @@ def _render_extension_page() -> str:
 <div class="orch-shell xt-shell">
   <header class="orch-head">
     <h1>Roundtable &mdash; the browser extension</h1>
-    <p><strong>This app in your browser&rsquo;s side panel</strong>: conversations, the launch
-       form, personas, arenas and settings, beside whatever page you are on. One click
+    <p><strong>Roundtable in your browser&rsquo;s side panel</strong>: a compact sidebar to watch and
+       start conversations, edit personas and review drafts, beside whatever page you are on. One click
        starts a conversation about that page.</p>
     <p>It is also a second front for the same MCP server, called <strong>Battleground</strong>. Instead of two CLIs arguing inside a local
        SQLite file, <strong>one CLI adopts a persona and argues in a debate that already

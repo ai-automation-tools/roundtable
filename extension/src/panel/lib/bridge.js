@@ -126,7 +126,7 @@ export async function loadRoster() {
     return true;
   } catch (err) {
     // fetch rejects with a TypeError only when nothing answered. Anything else
-    // is a bridge that is up and said no; the App view still works then.
+    // is a bridge that is up and said no; Quick access still works then.
     setBridgeStatus(false, String(err), err instanceof TypeError ? 'Offline' : 'Bridge refused');
     return false;
   }

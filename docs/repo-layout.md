@@ -75,7 +75,7 @@ roundtable/
 │   ├── test_persona_explorer.py  #   /personas explorer: filters, no AI-Models, .zip re-imports
 │   ├── test_site_homepage.py     #   homepage/ keeps its required links + the 404 redirect
 │   ├── test_orchestrate_form.py  #   /orchestrate inline JS ↔ markup, by string invariants
-│   ├── test_extension_browser.py #   the extension unpacked in Chromium: App view, sign-in, every nav page
+│   ├── test_extension_browser.py #   the extension unpacked in Chromium: Quick access, every tab
 │   ├── test_orchestrate_browser.py # /orchestrate JS run in headless Chromium (skips without Playwright)
 │   └── test_inspect_tail.py      #   inspect `tail` completion guard (regression)
 ├── scripts/

@@ -1407,7 +1407,7 @@ demo serves all of it.
   the persona has raster art of its own — `avatars.raster_avatar()`), and the
   `.zip`, laid out so the Import modal re-imports it with its picture
   (`tests/test_persona_explorer.py` round-trips it).
-- `/orchestrate?topic=<text>` fills the topic box, cut to the limit, and never
+- `/orchestrate?topic=<text>` (and `/panel?topic=`) fills the topic box, cut to the limit, and never
   launches (the extension's **Start a conversation about this page**).
 - **Use in a debate** links `/orchestrate?persona=<slug>`, which seats that
   persona in the first chair. Hosted, `/orchestrate` is the "debates run on your
