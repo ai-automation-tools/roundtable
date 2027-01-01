@@ -30,8 +30,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
-import secrets
 import sqlite3
 from typing import Any
 from urllib.parse import urlsplit
@@ -54,7 +52,13 @@ from web.db import (
     bg_set_verdict,
     bg_update_arena,
 )
-from web.security import _env_file_value, _is_public_readonly, has_write_secret, is_same_origin
+from web.security import (
+    _is_public_readonly,
+    bridge_token,
+    has_bridge_token,
+    has_write_secret,
+    is_same_origin,
+)
 from web.api import db_error, log, request_json
 
 # Guardrails on what a page capture may push into the DB. A thread is a
@@ -108,16 +112,9 @@ CLI_LAUNCH = {
 # Auth
 # ---------------------------------------------------------------------------
 
-def _bridge_token() -> str:
-    """``AGENT_CHAT_BATTLEGROUND_TOKEN``: the environment, then ``.env``."""
-    return os.environ.get("AGENT_CHAT_BATTLEGROUND_TOKEN") or _env_file_value(
-        "AGENT_CHAT_BATTLEGROUND_TOKEN"
-    )
-
-
 def _unauthorized() -> Response:
     error = "invalid or missing bearer token"
-    if not _bridge_token():
+    if not bridge_token():
         error = (
             "no bridge token is configured: set AGENT_CHAT_BATTLEGROUND_TOKEN in "
             "the repo's .env and paste the same value into the panel's Settings"
@@ -145,15 +142,7 @@ def _authorized(request: Request) -> bool:
         request.method == "GET" and request.headers.get("sec-fetch-site") == "same-origin")
     if own_page and (_is_public_readonly() or has_write_secret(request)):
         return True
-    expected = _bridge_token()
-    if not expected:
-        return False
-    header = request.headers.get("authorization", "")
-    if not header.startswith("Bearer "):
-        return False
-    return secrets.compare_digest(
-        header[7:].encode("utf-8"), expected.encode("utf-8")
-    )
+    return has_bridge_token(request)
 
 
 # ---------------------------------------------------------------------------
@@ -656,7 +645,7 @@ def api_bg_healthz(request: Request) -> Response:
         "schema": schema_ok,
         "readonly": _is_public_readonly(),
         "token_required": True,
-        "token_configured": bool(_bridge_token()),
+        "token_configured": bool(bridge_token()),
     }
     if error:
         payload["error"] = error

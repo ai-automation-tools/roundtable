@@ -342,10 +342,12 @@ class BasicAuthMiddleware(BaseHTTPMiddleware):
         # /api/ingest and /api/since are a separate auth realm (bearer token,
         # validated in the route handler). The login form, its stylesheets and
         # scripts, the favicon and avatars must load before anyone signs in;
-        # /static is the public repo's own files.
+        # /static is the public repo's own files. The extension's bridge calls
+        # carry their own token and can't sign in, so a valid one passes here.
         path = request.url.path
         if (path in _BEARER_REALM_PATHS or path in AUTH_PATHS or path == "/favicon.svg"
                 or path.startswith(("/avatars/", "/static/"))
+                or (path.startswith(_BATTLEGROUND_PREFIX) and has_bridge_token(request))
                 or self._authorized(request)):
             return await call_next(request)
         if request.method in ("GET", "HEAD") and not path.startswith("/api/"):
@@ -437,6 +439,23 @@ class ReadOnlyMiddleware(BaseHTTPMiddleware):
 
 _BATTLEGROUND_PREFIX = "/api/battleground/"
 _EXTENSION_SCHEMES = ("chrome-extension://", "moz-extension://")
+
+
+def bridge_token() -> str:
+    """``AGENT_CHAT_BATTLEGROUND_TOKEN``: the environment, then ``.env``."""
+    return os.environ.get("AGENT_CHAT_BATTLEGROUND_TOKEN") or _env_file_value(
+        "AGENT_CHAT_BATTLEGROUND_TOKEN"
+    )
+
+
+def has_bridge_token(request: Request) -> bool:
+    """True when the request carries the configured bridge token. With none
+    configured, nothing passes."""
+    expected = bridge_token()
+    header = request.headers.get("authorization", "")
+    if not expected or not header.startswith("Bearer "):
+        return False
+    return secrets.compare_digest(header[7:].encode("utf-8"), expected.encode("utf-8"))
 
 
 def extension_ids() -> frozenset[str]:

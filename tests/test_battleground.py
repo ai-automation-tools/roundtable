@@ -27,6 +27,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from starlette.applications import Starlette
+from starlette.middleware import Middleware
 from starlette.testclient import TestClient
 # The Host allowlist (web.security) refuses TestClient's default "testserver".
 LOCAL = "http://127.0.0.1:8765"
@@ -431,6 +433,25 @@ def test_configured_extension_reaches_the_bridge_with_its_token():
         # The right extension without the token is still refused.
         bare = TestClient(web_ui.app, base_url=LOCAL)
         assert bare.get("/api/battleground/roster", headers={"Origin": EXT}).status_code == 401
+
+
+def test_bridge_token_passes_the_sign_in_gate():
+    """With a web UI password set, the extension has no session and sends its
+    own token, so a valid one must get past the gate, on the bridge only."""
+    with _Env() as env:
+        gated = TestClient(Starlette(routes=web_ui.app.routes, middleware=[
+            Middleware(web_ui.BasicAuthMiddleware, username="admin", password="secret"),
+        ]), base_url=LOCAL)
+        good = {"Authorization": env.client.headers["Authorization"]}
+        for path in ("healthz", "roster", "arenas"):
+            assert gated.get(f"/api/battleground/{path}", headers=good).status_code == 200, path
+            for bad in ({}, {"Authorization": "Bearer wrong"}, {"Authorization": "Bearer "}):
+                assert gated.get(f"/api/battleground/{path}", headers=bad).status_code == 401, (path, bad)
+        # The token opens nothing else, and an unset one opens nothing at all.
+        assert gated.get("/api/conversations", headers=good).status_code == 401
+        assert gated.get("/", headers=good, follow_redirects=False).status_code == 303
+        os.environ["AGENT_CHAT_BATTLEGROUND_TOKEN"] = ""
+        assert gated.get("/api/battleground/healthz", headers={"Authorization": "Bearer "}).status_code == 401
 
 
 def test_other_extensions_are_just_another_site():
