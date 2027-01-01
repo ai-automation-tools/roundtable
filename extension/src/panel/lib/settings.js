@@ -1,5 +1,5 @@
 /**
- * AgentBattleground — panel settings, persisted in `chrome.storage.local`.
+ * Roundtable extension — panel settings, persisted in `chrome.storage.local`.
  *
  * Nothing here is a secret except `bridgeToken`, which is the operator's own
  * loopback token; it never leaves the machine.

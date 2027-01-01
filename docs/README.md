@@ -56,7 +56,7 @@ Each folder below has its own index listing the documents inside it.
 | Section | What's inside |
 |:---|:---|
 | [**📖 User docs ↗**](https://roundtable.ai-automation-tools.dev/docs/) | On the docs site, not in this folder (moved 2026-12-08): setup, registering the MCP server with each CLI, the MCP server reference, one guide per format, the launchers (auto-debate, manual seed, the web form, the browser extension), a three-agent worked example, adding a persona or a CLI, and reaching the web UI from your phone. |
-| [**💻 app/**](app/README.md) | How it works: web UI, personas, kickoff prompts, delivery, AgentBattleground internals, and the export-format contract. |
+| [**💻 app/**](app/README.md) | How it works: web UI, personas, kickoff prompts, delivery, Battleground internals, and the export-format contract. |
 | [**🛠️ maintainers/**](maintainers/README.md) | The detailed rules for changing the repo, one file per area — what `AGENTS.md` links to. |
 | [**🧭 diagrams/**](diagrams/README.md) | The multi-agent process flow the [homepage](https://roundtable.ai-automation-tools.dev/#how) shows: seed → kickoff → turn loop → commit → SSE, watchdog and delivery. Interactive, every node linked to its code, and drift-checked in CI. |
 | [**💬 chat-topics/**](chat-topics/README.md) | Curated topic libraries, one per conversation type: 120 debate propositions, 50 podcast interview subjects (open questions, with a guest count each), 40 collaboration tasks (each with a seat count and preset), and the archived originals. |
@@ -123,7 +123,7 @@ Documentation also lives next to the thing it documents. Each of these folders h
 | [**🧪 tests/**](../tests/README.md) | The sixteen suites and how to run them without a pinned test dependency. |
 | [**🎯 skills/**](../skills/README.md) | Agent Skills the CLIs read **at runtime** — participate, argue, launch, fight. |
 | [**💬 prompts/**](../prompts/README.md) | Paste-ready operator prompt libraries — start a debate, run one, fight on the web. |
-| [**⚔️ extension/**](../extension/README.md) | The AgentBattleground browser extension: install, capture/review workflow, adapters. |
+| [**⚔️ extension/**](../extension/README.md) | The Roundtable browser extension: install, capture/review workflow, adapters. |
 | [**🤖 agents/**](../agents/README.md) | Per-CLI agent workspaces and the persona **seed** cards. |
 | [**🎨 images/**](../images/README.md) | Brand marks, persona avatars, architecture diagrams, design history. |
 

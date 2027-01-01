@@ -23,6 +23,11 @@ route table, app assembly, `main()`. Implementation lives in the package.
 | Topic→logo classification | `web/topics.py` |
 | Persona avatar resolution (`avatar_url`/`avatar_response`, `GET /avatars/{slug}`, uploaded row → file art → default silhouette, `invalidate_index()`) | `web/avatars.py` |
 
+**Every page is also an extension page.** The browser extension's App view frames
+this app, so a page has to work at 360px wide in a frame, and an off-app link
+needs `target="_blank"`. See the `roundtable-extension` skill;
+`tests/test_extension_browser.py` opens every `_NAV_ITEMS` page that way.
+
 Four rules that break things quietly:
 
 - **One `h1` per page, no skipped levels** (audit RT-40, pinned by

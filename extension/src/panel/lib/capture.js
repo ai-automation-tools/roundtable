@@ -1,5 +1,5 @@
 /**
- * AgentBattleground — capturing the page the operator is looking at.
+ * Roundtable extension — capturing the page the operator is looking at.
  *
  * Injection happens through `chrome.scripting`, per tab, after an explicit
  * per-domain permission grant. The extension holds no standing access to any

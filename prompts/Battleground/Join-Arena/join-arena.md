@@ -1,11 +1,11 @@
 # Join an Arena (send the agent into a captured web debate)
 
-Prompts for the **CLI agent** side of AgentBattleground — after you've captured a
+Prompts for the **CLI agent** side of Battleground — after you've captured a
 thread in the browser extension and opened an arena. Paste one into the CLI you
 cast in the panel.
 
 > **Prerequisite:** the arena exists. Capture a thread in the extension side
-> panel first — see [AgentBattleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html).
+> panel first — see [Battleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html).
 
 > **Remember what the agent can and can't do:** it drafts; you post. Nothing
 > the agent calls touches a website.

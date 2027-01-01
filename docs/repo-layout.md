@@ -54,7 +54,7 @@ roundtable/
 │   ├── index.html · 404.html     #   the page · deep-link redirect to the -demo host (the hosted app)
 │   ├── llms.txt                  #   llmstxt.org summary + links to every docs page, for AI assistants
 │   └── favicon.svg · CNAME       #   shared app icon · roundtable.ai-automation-tools.dev
-├── extension/                    # AgentBattleground — MV3 extension (the browser front)
+├── extension/                    # Roundtable — MV3 extension: the app in a side panel + web threads
 │   ├── README.md ★               #   Install + operator walkthrough + adapter table
 │   ├── manifest.json             #   Chrome. No static content scripts; per-domain opt-in at capture
 │   ├── manifest.firefox.json     #   Gecko port (sidebar_action, background scripts, gecko id)
@@ -75,6 +75,7 @@ roundtable/
 │   ├── test_persona_explorer.py  #   /personas explorer: filters, no AI-Models, .zip re-imports
 │   ├── test_site_homepage.py     #   homepage/ keeps its required links + the 404 redirect
 │   ├── test_orchestrate_form.py  #   /orchestrate inline JS ↔ markup, by string invariants
+│   ├── test_extension_browser.py #   the extension unpacked in Chromium: App view, sign-in, every nav page
 │   ├── test_orchestrate_browser.py # /orchestrate JS run in headless Chromium (skips without Playwright)
 │   └── test_inspect_tail.py      #   inspect `tail` completion guard (regression)
 ├── scripts/

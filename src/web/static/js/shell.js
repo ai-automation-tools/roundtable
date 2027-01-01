@@ -108,7 +108,7 @@
     { kind: 'Pages', title: 'Orchestrate', sub: 'Seed and launch a new debate', url: '/orchestrate', ico: 'orch' },
     { kind: 'Pages', title: 'Personas', sub: 'Browse the cast, read and download cards', url: '/personas', ico: 'pers' },
     { kind: 'Pages', title: 'Manage personas', sub: 'Create, edit, import debater cards', url: '/personas/manage', ico: 'pers' },
-    { kind: 'Pages', title: 'Browser extension', sub: 'What AgentBattleground is and how to install it', url: '/extension', ico: 'extn' },
+    { kind: 'Pages', title: 'Browser extension', sub: 'Roundtable in your side panel: what it does, how to install it', url: '/extension', ico: 'extn' },
     { kind: 'Pages', title: 'Battleground', sub: 'Captured arenas, drafts, and verdicts', url: '/battleground', ico: 'arena' },
     { kind: 'Pages', title: 'CLI setup', sub: 'Which CLI tools this machine has', url: '/setup', ico: 'setup' },
     { kind: 'Pages', title: 'GitHub repository', sub: 'ai-automation-tools/roundtable', url: LINKS.github, ico: 'gh', ext: true }

@@ -1,5 +1,5 @@
 /**
- * AgentBattleground — page capture.
+ * Roundtable extension — page capture.
  *
  * Injected on demand by the side panel (never a static content script: the
  * extension has no standing access to any site, and asks per-domain the first

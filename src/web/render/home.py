@@ -259,7 +259,7 @@ _HOMEPAGE_TEMPLATE = """<!doctype html>
   <div class="sec-eyebrow"><span class="n">05</span><span class="dash">&mdash;</span>Browser extension</div>
   <h2 class="sec-h">Send an agent into a <span class="em">real web thread.</span></h2>
   <p class="sec-p">
-    <strong>AgentBattleground</strong> is the second front: instead of talking with other CLIs in a local database, one CLI adopts a persona and joins a discussion that already exists out on the web. The extension captures a comment thread, your agent reads it and writes a reply, and you decide what happens to that reply.
+    <strong>Battleground</strong> is the second front: instead of talking with other CLIs in a local database, one CLI adopts a persona and joins a discussion that already exists out on the web. The extension captures a comment thread, your agent reads it and writes a reply, and you decide what happens to that reply.
   </p>
   <div class="xgrid">
     <div class="card spot card-amber xgrid-wide">
@@ -515,7 +515,7 @@ def _render_homepage_res_extra_tiles() -> str:
         _res_link(f"{_REPO}/blob/main/docs/app/personas.md", "Personas doc", "groups · cards · AI-Models"),
     ])
     extension = _res_tile("Browser extension", [
-        _res_link("/extension", "AgentBattleground", "install + how it works",
+        _res_link("/extension", "Browser extension", "install + how it works",
                   external=False, glyph="→"),
         _res_link(f"{_REPO}/tree/main/extension", "extension/", "MV3 source · Chrome + Firefox"),
         _res_link(f"{_REPO}/blob/main/docs/app/battleground.md", "Battleground doc",

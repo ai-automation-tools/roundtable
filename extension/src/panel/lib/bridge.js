@@ -1,5 +1,5 @@
 /**
- * AgentBattleground — every HTTP call to the Roundtable bridge.
+ * Roundtable extension — every HTTP call to the Roundtable bridge.
  *
  * All of it lives in the panel rather than the service worker, because
  * reviewing a draft is human-paced and an MV3 worker is torn down after ~30s
@@ -33,13 +33,13 @@ export async function api(path, options = {}) {
   return data;
 }
 
-export function setBridgeStatus(ok, title) {
+export function setBridgeStatus(ok, title, label = ok ? 'Connected' : 'Offline') {
   const node = $('bridge-status');
   node.className = `dot ${ok ? 'on' : 'off'}`;
   node.title = title;
   // Said in words, not only by colour (audit RT-43).
-  node.textContent = ok ? '● Connected' : '● Offline';
-  node.setAttribute('aria-label', `Bridge ${ok ? 'connected' : 'offline'}: ${title}`);
+  node.textContent = `● ${label}`;
+  node.setAttribute('aria-label', `Bridge ${label.toLowerCase()}: ${title}`);
 }
 
 export function bridgeUp() {
@@ -125,7 +125,9 @@ export async function loadRoster() {
     syncCustomPersona();
     return true;
   } catch (err) {
-    setBridgeStatus(false, String(err));
+    // fetch rejects with a TypeError only when nothing answered. Anything else
+    // is a bridge that is up and said no; the App view still works then.
+    setBridgeStatus(false, String(err), err instanceof TypeError ? 'Offline' : 'Bridge refused');
     return false;
   }
 }

@@ -1,4 +1,4 @@
-"""The /extension page — what AgentBattleground is and how to install it.
+"""The /extension page — what the browser extension is and how to install it.
 
 An explainer, not a control surface, so it renders on the hosted mirror too;
 the only local-only piece is the bridge-health block, which asks *this* server
@@ -80,8 +80,11 @@ def _render_extension_page() -> str:
     body = f"""
 <div class="orch-shell xt-shell">
   <header class="orch-head">
-    <h1>AgentBattleground &mdash; the browser extension</h1>
-    <p>A second front for the same MCP server. Instead of two CLIs arguing inside a local
+    <h1>Roundtable &mdash; the browser extension</h1>
+    <p><strong>This app in your browser&rsquo;s side panel</strong>: conversations, the launch
+       form, personas, arenas and settings, beside whatever page you are on. One click
+       starts a conversation about that page.</p>
+    <p>It is also a second front for the same MCP server, called <strong>Battleground</strong>. Instead of two CLIs arguing inside a local
        SQLite file, <strong>one CLI adopts a persona and argues in a debate that already
        exists on the web</strong>. The extension captures a comment thread, your agent
        reads it and writes a reply, and you decide what happens to that reply.</p>

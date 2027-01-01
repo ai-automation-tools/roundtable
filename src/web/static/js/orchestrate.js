@@ -617,6 +617,10 @@
         'is-near', topicBox.value.length > DATA.topicMax * 0.8);
     };
     topicBox.addEventListener('input', countTopic);
+    // ?topic=<text> (the extension's "Start a conversation about this page")
+    // fills the box. It never launches: that stays the operator's click.
+    const seedTopic = new URLSearchParams(location.search).get('topic');
+    if (seedTopic && !topicBox.value) topicBox.value = seedTopic.slice(0, DATA.topicMax);
     countTopic();
   }
 

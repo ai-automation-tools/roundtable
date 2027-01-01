@@ -25,7 +25,7 @@ places, mirroring how `_ARENA_RULES` works:
 | Site | Reaches |
 |:---|:---|
 | [`prompts/Kickoff/kickoff.md`](../../prompts/Kickoff/kickoff.md) — inside the `` ```text `` template block | Every seeded conversation (auto-debate, manual seed, `/orchestrate`), via the rendered `kickoff_template` returned by `get_kickoff()` |
-| `_ARENA_RULES` in [`src/agent_chat_mcp.py`](../../src/agent_chat_mcp.py) — rule 7 | Every AgentBattleground arena reply |
+| `_ARENA_RULES` in [`src/agent_chat_mcp.py`](../../src/agent_chat_mcp.py) — rule 7 | Every Battleground arena reply |
 | [`skills/debate-mode/SKILL.md`](../debate-mode/SKILL.md) — *Write like a person* | Debates, on CLIs that load skills |
 
 The in-band route also covers **OpenCode**, which the skill linker doesn't

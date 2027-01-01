@@ -153,6 +153,26 @@ def test_non_html_keeps_the_bare_frame_policy():
     assert c.get("/api/conversations").headers["content-security-policy"] == "frame-ancestors 'none'"
 
 
+def test_the_configured_extension_may_frame_pages_only():
+    """The extension's App view frames the app: well-formed ids in
+    AGENT_CHAT_EXTENSION_IDS, on HTML only, and nothing else reaches the header."""
+    web_ui.set_db_path(str(Path(_TMP) / "ext.db"))
+    web_ui.db_init()
+    c = TestClient(web_ui.app, base_url=LOCAL)
+    chrome, firefox = "a" * 32, "0f8fad5b-d9cb-469f-a165-70867728950e"
+    os.environ["AGENT_CHAT_EXTENSION_IDS"] = f"{chrome}, {firefox}, *, x; script-src *"
+    try:
+        page = c.get("/conversations").headers
+        want = f"; frame-ancestors moz-extension://{firefox} chrome-extension://{chrome}"
+        assert page["content-security-policy"].endswith(want), page["content-security-policy"]
+        assert "x-frame-options" not in page
+        api = c.get("/api/conversations").headers
+        assert api["content-security-policy"] == "frame-ancestors 'none'"
+        assert api["x-frame-options"] == "DENY"
+    finally:
+        os.environ.pop("AGENT_CHAT_EXTENSION_IDS", None)
+
+
 def test_frame_ancestors_allow_list():
     """AGENT_CHAT_FRAME_ANCESTORS lets a listed shell frame the app; entries that
     aren't bare http(s) origins never reach the header."""

@@ -214,7 +214,7 @@ _NAV_ICONS = {
         '<path d="M13.73 21a2 2 0 0 1-3.46 0"/>'
     ),
     # Crosshair — the arena console. Deliberately next to the puzzle piece:
-    # /extension explains AgentBattleground, /battleground operates it.
+    # /extension explains the browser extension, /battleground is its arena console.
     "arena": (
         '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/>'
         '<line x1="12" y1="1.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22.5"/>'
