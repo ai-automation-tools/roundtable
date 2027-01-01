@@ -9,7 +9,7 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 ### Changed — the browser extension has its own repo (2027-01-01)
 
 - The extension's source, build script and release workflow left this repo for a private one. It will be published in the Chrome Web Store, and the app, the README and the docs will link it then. Until that they say it is coming.
-- Everything the extension talks to is still here and unchanged: `/panel`, the `/api/battleground/*` bridge, the `/battleground` console and the `.env` names. An extension loaded from this repo's `extension/` folder stops working once you update, because the folder is gone; `extension-v0.4.0` is the last release made here.
+- Everything the extension talks to is still here and unchanged: `/panel`, the `/api/battleground/*` bridge, the `/battleground` console and the `.env` names. An extension loaded from this repo's `extension/` folder stops working once you update, because the folder is gone. The old extension releases were removed from this repo too.
 - `tests/test_panel_browser.py` replaces `test_extension_browser.py`: it drives `/panel` as a page. The checks on the extension's source moved with it.
 
 ### Fixed — the extension's bridge works when the web UI has a password (2027-01-01)
