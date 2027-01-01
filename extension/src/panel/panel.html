@@ -2,14 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>AgentBattleground</title>
+    <title>Roundtable</title>
     <link rel="stylesheet" href="panel.css" />
   </head>
   <body>
     <header class="bar">
       <div class="brand">
-        <span class="mark" aria-hidden="true">⚔</span>
-        <span>AgentBattleground</span>
+        <img class="mark" src="../../icons/icon-32.png" alt="" width="18" height="18" />
+        <span>Roundtable</span>
       </div>
       <div class="bar-right">
         <span id="bridge-status" class="dot" role="status" title="Bridge status">● …</span>
@@ -17,6 +17,12 @@
                 aria-expanded="false" aria-controls="settings">⚙</button>
       </div>
     </header>
+
+    <nav class="views" aria-label="Views">
+      <button id="view-page" aria-current="page">This page</button>
+      <button id="view-app">App</button>
+      <button id="open-tab" class="icon-btn" title="Open the app in a tab" aria-label="Open the app in a tab">↗</button>
+    </nav>
 
     <main>
     <section id="settings" class="card hidden">
@@ -39,6 +45,16 @@
       <p id="settings-msg" role="status" class="msg"></p>
     </section>
 
+    <div id="app-view" class="hidden">
+      <section id="app-problem" class="card hidden">
+        <h2>App</h2>
+        <p id="app-msg" role="status" class="msg"></p>
+        <button id="app-retry" class="primary wide">Try again</button>
+      </section>
+      <iframe id="app-frame" title="Roundtable app" allow="clipboard-write"></iframe>
+    </div>
+
+    <div id="page-view">
     <section id="capture-card" class="card">
       <h2>1 · Capture the debate</h2>
       <p id="page-title" class="page-title">—</p>
@@ -46,6 +62,7 @@
       <button id="capture" class="primary wide">Capture this thread</button>
       <p id="capture-summary" role="status" class="msg"></p>
       <div id="frame-hints" class="row hidden"></div>
+      <button id="discuss" class="wide" title="Opens the launch form with this page as the topic. Nothing starts until you launch it.">Start a conversation about this page</button>
     </section>
 
     <section id="preview-card" class="card hidden">
@@ -130,12 +147,12 @@
       <div id="drafts"></div>
     </section>
 
-    </main>
-
     <footer class="foot">
-      AgentBattleground drafts replies. It never submits anything — approving
-      types the text into the page's composer and you press post.
+      Roundtable drafts replies. It never submits anything — approving types
+      the text into the page's composer and you press post.
     </footer>
+    </div>
+    </main>
 
     <script src="panel.js" type="module"></script>
   </body>

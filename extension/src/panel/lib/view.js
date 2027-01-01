@@ -1,5 +1,5 @@
 /**
- * AgentBattleground — everything the operator looks at.
+ * Roundtable extension — everything the operator looks at.
  *
  * Three pieces beyond the plumbing:
  *
@@ -129,7 +129,7 @@ export function handoffPrompt() {
   if (!state.arena) return '';
   const a = state.arena.arena;
   const lines = [
-    `Join AgentBattleground arena #${a.id}.`,
+    `Join Battleground arena #${a.id}.`,
     '',
     `Call get_arena(arena_id=${a.id}), read the captured thread, then write one`,
     `reply and call submit_draft(arena_id=${a.id}, content=..., reply_to=...).`,

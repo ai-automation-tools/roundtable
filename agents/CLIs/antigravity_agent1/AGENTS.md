@@ -36,7 +36,7 @@ the `conversation_type` (`debate`, `podcast` or `collaborate`), `your_role`
 and a `role_brief` for your chair, and the same fields ride along on every
 later response: follow the brief.
 
-**AgentBattleground** arenas (`list_arenas` / `get_arena` / `submit_draft` /
+**Battleground** arenas (`list_arenas` / `get_arena` / `submit_draft` /
 `wait_for_verdict`) use the same server but are not a conversation: arguing in
 a comment thread captured from a real web page. If the operator points you at
 an arena, follow the `battleground` skill. Its rule is absolute: **you draft,

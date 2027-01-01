@@ -295,7 +295,7 @@ def legacy_settings_redirect(request: Request) -> Response:
 
 
 def extension_page(request: Request) -> Response:
-    """GET /extension — what AgentBattleground is and how to install it.
+    """GET /extension — what the browser extension is and how to install it.
 
     Renders on both deploys: it's an explainer, not a control surface. The only
     part that differs is the bridge-health block, which is a question only a
@@ -454,7 +454,7 @@ routes = [
     Route("/api/personas/bulk-delete", api_persona_bulk_delete, methods=["POST"]),
     Route("/api/personas/{slug}", api_persona_update, methods=["POST"]),
     Route("/api/personas/{slug}/delete", api_persona_delete, methods=["POST"]),
-    # AgentBattleground — the browser extension's bridge. Local-only data;
+    # Battleground — the browser extension's bridge. Local-only data;
     # the hosted mirror 403s these POSTs like any other mutation.
     Route("/api/battleground/healthz", api_bg_healthz),
     Route("/api/battleground/roster", api_bg_roster),

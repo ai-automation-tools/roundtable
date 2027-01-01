@@ -1,5 +1,5 @@
 /**
- * AgentBattleground — per-origin page access.
+ * Roundtable extension — per-origin page access.
  *
  * Standing access: none. The extension asks per-origin, from a click, the
  * first time you capture on a domain — and asks again, separately, for a

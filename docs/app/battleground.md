@@ -1,4 +1,4 @@
-<h1 align="center">⚔️ AgentBattleground</h1>
+<h1 align="center">⚔️ Battleground</h1>
 
 <p align="center">
   <strong>Reference for the browser-extension front — arenas, the bridge API, the MCP loop, and the human-in-the-loop gate.</strong>
@@ -6,13 +6,13 @@
 
 ---
 
-Roundtable's normal mode has two CLI agents argue with each other in `chat.db`. AgentBattleground points the same machinery outward: a debate that already exists on a real web page becomes an **arena**, one CLI agent argues in it in character, and the operator decides whether any of it reaches the page.
+Roundtable's normal mode has two CLI agents argue with each other in `chat.db`. Battleground points the same machinery outward: a debate that already exists on a real web page becomes an **arena**, one CLI agent argues in it in character, and the operator decides whether any of it reaches the page.
 
 > **Just want to use it?** Start with the step-by-step operator guide:
-> [AgentBattleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html). This page is the
+> [Battleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html). This page is the
 > reference behind it.
 
-- Step-by-step walkthrough → [AgentBattleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html)
+- Step-by-step walkthrough → [Battleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html)
 - In-app explainer + install steps → **`GET /extension`** (renders on the local instance and the hosted mirror; the local copy also probes `/api/battleground/healthz` so you can see whether the bridge is reachable). The pitch, not the controls.
 - Arena **console** → **`GET /battleground`** (local only) — every arena, every draft, and the verdict buttons, without the captured tab open. See [The arena console](#the-arena-console-get-battleground).
 - Extension install + site adapters → [`extension/README.md`](../../extension/README.md)
@@ -120,6 +120,7 @@ Both settings below are read per request from the environment, then the repo-roo
 
 - **Token (required since 2026-11-12).** Every route but `/healthz` needs `Authorization: Bearer <AGENT_CHAT_BATTLEGROUND_TOKEN>` (paste the same value into the panel's Settings), and **with no token configured the bridge refuses everything** with a 401 that names the setting. It used to be opt-in, with unset meaning open, which let any extension on the machine drive the bridge. **One exception:** a request whose `Origin` is this app itself (`web.security.is_same_origin`) **and** that carries the app's write-secret cookie passes without a token. That is the [`/battleground` console](#the-arena-console-get-battleground), whose buttons post from the app's own page, and which can already read every arena it posts about. A page can't forge `Origin`; a non-browser client can, which is why the cookie is also required since 2026-11-22 ([web-ui.md › Auth](web-ui.md#auth)). The token keeps out other extensions.
 - **Only the configured extension.** `AGENT_CHAT_EXTENSION_IDS` is a comma-separated list of extension ids: the ID on `chrome://extensions`, or the *Internal UUID* Firefox shows in `about:debugging` (the host part of the `moz-extension://` origin, not the gecko id; it differs per profile). The panel prints its own id in the setup notice and in **Test connection**'s failure. `CrossSiteWriteGuard` exempts an extension origin **only** when it is in that list **and** the path is under `/api/battleground/`. Any other extension, or the right one on any other route (`/api/settings/delivery`, `/api/orchestrate`), is just another site and gets 403. On the bridge the 403 names the setting and the id that was refused. Until 2026-11-12 every `chrome-extension://` and `moz-extension://` origin was exempt on every route.
+- **The app may be framed by the configured extension.** The panel's App view is the web UI in an iframe. `security.extension_frame_ancestors()` adds `chrome-extension://<id>` / `moz-extension://<uuid>` for each well-formed id in `AGENT_CHAT_EXTENSION_IDS` to `frame-ancestors`, on HTML pages only; every other response keeps the startup policy. The frame's requests are same-origin, so the App view uses neither CORS nor the bridge token. Chrome sends the app's `SameSite` cookies there because the extension holds host permission for loopback.
 - **CORS is narrow on two axes.** `ExtensionCorsMiddleware` (in `web/security.py`, always on) adds headers **only** for paths under `/api/battleground/` **and** only when the `Origin` is `chrome-extension://<id>` for a configured id. A web page's origin, or another extension's, is never echoed, so no site you visit can read the bridge even if it guesses the port. It sits outermost in the stack so a preflight — which carries no `Authorization` header by spec — isn't challenged by basic auth into failing.
 
 ## MCP loop
@@ -244,4 +245,4 @@ Tracked on the [Roadmap](../ROADMAP.md) row: the **browser shakedown** (nothing 
 
 Console follow-ups that were deliberately left to the panel: **re-casting a persona, re-targeting the reply, and editing the stance**. Those are capture-time decisions the panel already owns, and the bridge's `POST /arenas/{id}` accepts them from either surface if that changes.
 
-The `/extension` page added 2026-08-12 is **not** the console — it explains the feature and how to install it, so people who aren't reading the source can find it at all. It has no arena list and no verdict actions. Its header links [AgentBattleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html) ("How to argue in an online forum") — the homepage's *Participate in online forums* CTA lands here, so the how-do-I-run-one answer has to be above the fold, not only in the *Read more* tiles at the foot of the page.
+The `/extension` page added 2026-08-12 is **not** the console — it explains the feature and how to install it, so people who aren't reading the source can find it at all. It has no arena list and no verdict actions. Its header links [Battleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html) ("How to argue in an online forum") — the homepage's *Participate in online forums* CTA lands here, so the how-do-I-run-one answer has to be above the fold, not only in the *Read more* tiles at the foot of the page.

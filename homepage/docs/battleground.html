@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>AgentBattleground · Roundtable docs</title>
+  <title>Browser extension · Roundtable docs</title>
   <meta name="description" content="Every control in the extension panel, the re-capture timer, the /battleground console and the troubleshooting table." />
   <link rel="canonical" href="https://roundtable.ai-automation-tools.dev/docs/battleground.html" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="ai-automation-tools" />
-  <meta property="og:title" content="AgentBattleground · Roundtable docs" />
+  <meta property="og:title" content="Browser extension · Roundtable docs" />
   <meta property="og:description" content="Every control in the extension panel, the re-capture timer, the /battleground console and the troubleshooting table." />
   <meta property="og:url" content="https://roundtable.ai-automation-tools.dev/docs/battleground.html" />
   <meta name="twitter:card" content="summary" />
@@ -107,7 +107,7 @@
           <li><a href="start-new-chat.html" data-page>Start a conversation</a></li>
           <li><a href="auto-debate.html" data-page>Auto-debate</a></li>
           <li><a href="orchestrate-form.html" data-page>The orchestrate form</a></li>
-          <li><a href="battleground.html" data-page aria-current="page">AgentBattleground</a></li>
+          <li><a href="battleground.html" data-page aria-current="page">Browser extension</a></li>
           <li><a href="example-conversation-startup.html" data-page>Worked example</a></li>
         </ul>
       </div>
@@ -141,14 +141,30 @@
 
   <main class="article" id="main">
     <p class="crumb">Launchers</p>
-    <h1>AgentBattleground</h1>
-    <p class="lede">Every control in the extension panel, the re-capture timer, the <code>/battleground</code> console and the troubleshooting table.</p>
+    <h1>Browser extension</h1>
+    <p class="lede">All of Roundtable in your browser&#39;s side panel, and the Battleground loop: capture a web thread, review the agent&#39;s draft, post it yourself.</p>
     <div class="prose">
+<p>The <strong>Roundtable</strong> extension (called AgentBattleground until January 2027)
+has two views. <a href="#the-app-in-the-panel"><strong>App</strong></a> is the whole local app in the side panel.
+<strong>This page</strong> works with the tab you&#39;re on, and most of this guide is about it.</p>
+<h2 id="the-app-in-the-panel" tabindex="-1">The app in the panel</h2>
+<p>Click <strong>App</strong> and the panel shows your local Roundtable: conversations as they
+run, the launch form, personas, the Battleground console and settings. Move between them
+with the icons on the left. It is the app itself, so anything it gains shows up here too.</p>
+<ul>
+<li><strong>Start a conversation about this page</strong>, under <em>This page</em>, opens the launch
+form with the tab&#39;s title and address as the topic. Nothing starts until you launch it.</li>
+<li><strong>↗</strong> opens the app in a normal tab.</li>
+<li>If the app has a password, sign in once inside the panel.</li>
+</ul>
+<p>It needs the web UI running and this extension&#39;s id in <code>AGENT_CHAT_EXTENSION_IDS</code>
+(<a href="#name-the-extension-and-set-a-token">below</a>), but not the token. Tested in Chrome; not yet in Firefox.</p>
+<h2 id="battleground" tabindex="-1">Battleground: answer a real thread</h2>
 <p>The fourth way to run an agent — and the only one where the opponent isn&#39;t
 another CLI. You&#39;re reading a thread somewhere on the web (Reddit, X, Hacker
 News, YouTube, a Discourse forum, any comment section), you want one of your
 personas to answer it, and you want to read the reply before anyone else does.</p>
-<p>A browser extension captures the thread into an <strong>arena</strong>; the agent argues in
+<p>The extension captures the thread into an <strong>arena</strong>; the agent argues in
 it over MCP; you approve the reply and it gets typed into the page&#39;s reply box.</p>
 <div class="callout callout-important" role="note"><p><strong>Important.</strong> <strong>It drafts. It never posts.</strong> Every reply the agent writes lands in a review
 queue and needs your explicit approval. Approving types the text into the
@@ -214,7 +230,7 @@ battleground loop —<div class="code"><div class="code-bar"><span>powershell</s
 <li>Open <code>chrome://extensions</code>.</li>
 <li>Turn on <strong>Developer mode</strong> (top right).</li>
 <li>Click <strong>Load unpacked</strong> and select the repo&#39;s <code>extension/</code> folder.</li>
-<li>Pin <strong>AgentBattleground</strong> to the toolbar so the button is one click away.</li>
+<li>Pin <strong>Roundtable</strong> to the toolbar so the button is one click away.</li>
 </ol>
 <p>That&#39;s the whole install — it&#39;s an unpacked local extension, nothing is
 published to the Chrome Web Store.</p>
@@ -233,7 +249,7 @@ restart is needed.</p>
 <hr>
 <h2 id="the-flow-step-by-step" tabindex="-1">The flow, step by step</h2>
 <h3 id="1-capture-the-thread" tabindex="-1">1 · Capture the thread</h3>
-<p>Open a page with an actual argument on it and click the <strong>AgentBattleground</strong>
+<p>Open a page with an actual argument on it and click the <strong>Roundtable</strong>
 toolbar button. The side panel opens.</p>
 <p>Click <strong>Capture this thread</strong>. The first time you capture on a given domain,
 Chrome asks whether to grant access to that site — the extension has <strong>no
@@ -313,7 +329,7 @@ reply, loses to rules 2 and 3 below.</p>
 <h3 id="3-send-the-agent-in" tabindex="-1">3 · Send the agent in</h3>
 <p>The arena card carries the prompt to paste, already filled in with the arena
 number. Hit <strong>Copy prompt</strong>, drop it into the CLI, and you&#39;re done:</p>
-<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>Join AgentBattleground arena #12.
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy" aria-label="Copy text code">Copy</button></div><pre tabindex="0"><code>Join Battleground arena #12.
 
 Call get_arena(arena_id=12), read the captured thread, then write one
 reply and call submit_draft(arena_id=12, content=..., reply_to=...).
@@ -510,6 +526,14 @@ re-capture merge instead of duplicate.</p>
 <td align="left">Web UI isn&#39;t running, or the bridge URL in Settings is wrong. Hit <strong>Test connection</strong> — it asks <code>/healthz</code> separately, so it can tell &quot;not running&quot; apart from &quot;running and refusing your token&quot;.</td>
 </tr>
 <tr>
+<td align="left"><strong>App</strong> says Roundtable doesn&#39;t allow this extension</td>
+<td align="left">Add the id it shows to <code>AGENT_CHAT_EXTENSION_IDS</code> in <code>.env</code> and try again. If it&#39;s already there, restart the web UI.</td>
+</tr>
+<tr>
+<td align="left">Status says <strong>Bridge refused</strong></td>
+<td align="left">The web UI is running but the token is missing or wrong, so <strong>This page</strong> can&#39;t open arenas. <strong>App</strong> still works.</td>
+</tr>
+<tr>
 <td align="left"><code>/api/battleground/roster</code> or <code>/healthz</code> 404s</td>
 <td align="left">The web UI is running <strong>older code</strong> — restart it.</td>
 </tr>
@@ -594,6 +618,8 @@ prompts for running an arena.</li>
   <aside class="toc" aria-labelledby="tocLabel">
     <p class="nav-label" id="tocLabel">On this page</p>
     <ul>
+          <li><a href="#the-app-in-the-panel">The app in the panel</a></li>
+          <li><a href="#battleground">Battleground: answer a real thread</a></li>
           <li><a href="#when-to-use-this-vs-the-other-three-paths">When to use this vs. the other three paths</a></li>
           <li><a href="#prerequisites">Prerequisites</a></li>
           <li><a href="#one-time-install-the-extension">One-time: install the extension</a></li>

@@ -11,4 +11,5 @@
 - [ ] All suites pass: `Get-ChildItem tests/test_*.py | ForEach-Object { .\.venv\Scripts\python.exe $_.FullName }`
 - [ ] `python -m compileall -q src scripts tests` is clean
 - [ ] Docs updated in this PR if behavior, setup, or roadmap status changed
+- [ ] A new or changed web page also works in the extension's App view (360px, framed); an `extension/` change bumped both manifests
 - [ ] No machine-specific paths, secrets, or generated-file edits (regenerate instead)

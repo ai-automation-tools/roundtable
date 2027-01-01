@@ -1,4 +1,4 @@
-"""AgentBattleground bridge: ``/api/battleground/*``.
+"""Battleground bridge: ``/api/battleground/*``.
 
 The browser extension can't speak MCP — MCP here is stdio, spawned per CLI.
 So the extension talks HTTP to this local process, which writes the same

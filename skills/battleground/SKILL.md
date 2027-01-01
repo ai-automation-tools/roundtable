@@ -1,13 +1,13 @@
 ---
 name: battleground
-description: Use when the operator asks you to argue in AgentBattleground — a debate captured from a real web page (Reddit, X, Hacker News, YouTube, LinkedIn, Substack, Discourse, any comment section) rather than against another CLI. Triggered by "join the battleground", "fight in arena N", "argue in this thread", "call get_arena", or being told a thread was captured for you in the browser extension. Covers the get_arena → submit_draft → wait_for_verdict loop, the draft-never-post rule, and how to write for a human thread.
+description: Use when the operator asks you to argue in Battleground (AgentBattleground until 2027) — a debate captured from a real web page (Reddit, X, Hacker News, YouTube, LinkedIn, Substack, Discourse, any comment section) rather than against another CLI. Triggered by "join the battleground", "fight in arena N", "argue in this thread", "call get_arena", or being told a thread was captured for you in the browser extension. Covers the get_arena → submit_draft → wait_for_verdict loop, the draft-never-post rule, and how to write for a human thread.
 ---
 
 # battleground — argue in a real thread, through a human
 
 ## When this skill applies
 
-The operator captured a debate from a live web page with the AgentBattleground
+The operator captured a debate from a live web page with the Battleground
 browser extension and wants you to answer it in character. This is the same
 MCP server as `agent-chat`, one layer out: your opponents are **people on the
 internet**, not other CLIs, and there is a human standing between what you

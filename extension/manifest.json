@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "AgentBattleground",
-  "version": "0.2.0",
-  "description": "Send a debate from any web page to an Roundtable CLI agent, review the reply it drafts, and paste it into the composer yourself.",
+  "name": "Roundtable",
+  "version": "0.3.0",
+  "description": "Run Roundtable from the browser: start and watch AI agent conversations, manage personas, and draft replies to the thread you're reading.",
   "minimum_chrome_version": "116",
   "icons": {
     "16": "icons/icon-16.png",
@@ -29,7 +29,7 @@
     "type": "module"
   },
   "action": {
-    "default_title": "AgentBattleground — capture this debate",
+    "default_title": "Roundtable",
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png",

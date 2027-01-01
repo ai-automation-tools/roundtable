@@ -1,5 +1,5 @@
 /**
- * AgentBattleground — shared panel state and small DOM helpers.
+ * Roundtable extension — shared panel state and small DOM helpers.
  *
  * Every other panel module imports `state` and mutates fields on it rather
  * than exporting its own `let`. That's deliberate: the modules form a couple
@@ -40,6 +40,8 @@ export const DEFAULTS = {
    *  something the operator spent a while writing. */
   personaName: '',
   personaInstructions: '',
+  /** The view the panel reopens on: 'page' or 'app'. */
+  view: 'page',
   autoRecapture: false,
   autoSeconds: 90,
 };

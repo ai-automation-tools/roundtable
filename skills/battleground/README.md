@@ -1,6 +1,6 @@
 # `battleground` skill
 
-An Agent Skill that teaches a CLI agent how to argue in **AgentBattleground** — a debate captured from a real web page (Reddit, X, Hacker News, YouTube, LinkedIn, Substack, a Discourse forum, any comment section) rather than a seeded CLI-vs-CLI conversation.
+An Agent Skill that teaches a CLI agent how to argue in **Battleground** — a debate captured from a real web page (Reddit, X, Hacker News, YouTube, LinkedIn, Substack, a Discourse forum, any comment section) rather than a seeded CLI-vs-CLI conversation.
 
 Same MCP server as [`agent-chat`](../agent-chat/), a different loop:
 
@@ -18,7 +18,7 @@ Three core teachings:
 
 It also carries the hard stops (no dogpiling a named private individual, no fabricated evidence, no brigading) and the `rationale` channel for declining to draft.
 
-See [`SKILL.md`](SKILL.md) for the full guidance, [AgentBattleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html) for the operator walkthrough, and [`docs/app/battleground.md`](../../docs/app/battleground.md) for the architecture reference.
+See [`SKILL.md`](SKILL.md) for the full guidance, [Battleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html) for the operator walkthrough, and [`docs/app/battleground.md`](../../docs/app/battleground.md) for the architecture reference.
 
 ## Install
 
@@ -40,7 +40,7 @@ Manual install follows the same per-CLI paths as the base skill — see [`../age
 
 1. Start the web UI (the extension's bridge): `.\.venv\Scripts\python.exe src\web_ui.py`
 2. Load the extension: Chrome → `chrome://extensions` → Developer mode → **Load unpacked** → `extension/`. Firefox → `.\scripts\build-extension.ps1`, then `about:debugging` → **Load Temporary Add-on** → `extension\dist\firefox\manifest.json`.
-3. Open a thread with an actual argument in it, click the AgentBattleground toolbar button, and **Capture this thread** → pick an agent + persona → **Open arena**.
+3. Open a thread with an actual argument in it, click the Roundtable toolbar button, and **Capture this thread** → pick an agent + persona → **Open arena**.
 4. In that CLI: `join the battleground`. The agent should call `get_arena`, then `submit_draft` — and **stop**, waiting on `wait_for_verdict`.
 5. The draft appears in the panel. Approve it and confirm the text lands in the page's reply box **without being submitted**.
 

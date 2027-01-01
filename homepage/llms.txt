@@ -32,7 +32,7 @@ How it works: every CLI registers the same `roundtable` MCP server (Python, stdi
 - [Start a conversation](https://roundtable.ai-automation-tools.dev/docs/start-new-chat.html): seed with `scripts\start.ps1`, launch each CLI, paste the kickoff prompt
 - [Auto-debate](https://roundtable.ai-automation-tools.dev/docs/auto-debate.html): one command, `scripts\debate.ps1`, picks a topic and a cast and launches each CLI in character
 - [The orchestrate form](https://roundtable.ai-automation-tools.dev/docs/orchestrate-form.html): seed from the local web UI at `/orchestrate`
-- [AgentBattleground](https://roundtable.ai-automation-tools.dev/docs/battleground.html): the browser extension panel and the `/battleground` console
+- [Browser extension](https://roundtable.ai-automation-tools.dev/docs/battleground.html): the app in a side panel, the web-thread (Battleground) loop and the `/battleground` console
 - [Worked example](https://roundtable.ai-automation-tools.dev/docs/example-conversation-startup.html): a three-agent debate from seed to finish, with real console output
 
 ## Make it yours

@@ -92,6 +92,24 @@ def frame_ancestors() -> list[str]:
     return [e for e in entries if _ORIGIN_RE.fullmatch(e)]
 
 
+_CHROME_ID_RE = re.compile(r"[a-p]{32}")
+_UUID_RE = re.compile(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")
+
+
+def extension_frame_ancestors() -> list[str]:
+    """The configured extension(s) as origins that may frame the app's pages:
+    the panel's App view is the web UI in a frame. Read per page, like the
+    bridge's own check, so an ``.env`` edit needs no restart. An id that isn't
+    Chrome's or Firefox's shape is dropped, so nothing else reaches the header."""
+    out = []
+    for i in sorted(extension_ids()):
+        if _CHROME_ID_RE.fullmatch(i):
+            out.append(f"chrome-extension://{i}")
+        elif _UUID_RE.fullmatch(i):
+            out.append(f"moz-extension://{i}")
+    return out
+
+
 def basic_auth_password() -> str:
     """``AGENT_CHAT_BASIC_AUTH_PASSWORD``: the environment, then ``.env``.
 
@@ -189,7 +207,7 @@ class WriteSecretMiddleware(BaseHTTPMiddleware):
     write; containing local agents is the seat sandbox's job, not this one.
 
     Exempt: ``/api/ingest`` (its own bearer realm), ``/login`` (it checks the
-    password itself; a first visit may not hold the cookie yet) and the AgentBattleground
+    password itself; a first visit may not hold the cookie yet) and the Battleground
     bridge, whose handler requires the bridge token or a same-origin request
     carrying this secret (``battleground._authorized``). Not installed on the
     read-only mirror, which refuses every browser write anyway.
@@ -414,7 +432,7 @@ class ReadOnlyMiddleware(BaseHTTPMiddleware):
 
 
 # ---------------------------------------------------------------------------
-# Browser-extension CORS — narrowly scoped to the AgentBattleground bridge
+# Browser-extension CORS — narrowly scoped to the Battleground bridge
 # ---------------------------------------------------------------------------
 
 _BATTLEGROUND_PREFIX = "/api/battleground/"
@@ -422,7 +440,7 @@ _EXTENSION_SCHEMES = ("chrome-extension://", "moz-extension://")
 
 
 def extension_ids() -> frozenset[str]:
-    """The AgentBattleground install(s) allowed to call the bridge.
+    """The Roundtable extension install(s) allowed to call the bridge.
 
     ``AGENT_CHAT_EXTENSION_IDS``, comma-separated (environment first, then
     ``.env``): the Chrome id from ``chrome://extensions``, or the Firefox
@@ -457,7 +475,7 @@ def is_same_origin(request: Request) -> bool:
 
 
 class ExtensionCorsMiddleware(BaseHTTPMiddleware):
-    """Let the AgentBattleground extension call ``/api/battleground/*``.
+    """Let the Roundtable extension call ``/api/battleground/*``.
 
     The extension's service worker fetches this server cross-origin, so it
     needs CORS headers. Deliberately narrow on both axes rather than a
@@ -513,7 +531,7 @@ class CrossSiteWriteGuard(BaseHTTPMiddleware):
     /api/settings/delivery or /api/orchestrate, end up running commands.
     Browsers always send ``Origin`` on a cross-origin POST, so a non-safe
     request whose Origin isn't this host is answered 403. The one exemption
-    is the configured AgentBattleground extension (``AGENT_CHAT_EXTENSION_IDS``)
+    is the configured Roundtable extension (``AGENT_CHAT_EXTENSION_IDS``)
     and only under ``/api/battleground/`` — any other extension, or the right
     one on any other route, is just another site. No Origin at all (curl, the MCP server, the sidecar)
     passes: that is not a browser being tricked. ``X-Forwarded-Host`` counts
@@ -608,7 +626,8 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
 
     Framing: ``'none'`` plus ``X-Frame-Options: DENY`` unless
     ``AGENT_CHAT_FRAME_ANCESTORS`` lists origins, read once at startup; then
-    ``'self'`` and those origins, and no ``X-Frame-Options`` (it can't name them)."""
+    ``'self'`` and those origins, and no ``X-Frame-Options`` (it can't name them).
+    HTML pages also allow the extension(s) in ``AGENT_CHAT_EXTENSION_IDS``."""
 
     def __init__(self, app):
         super().__init__(app)
@@ -624,12 +643,15 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         finally:
             _CSP_NONCE.reset(token)
         h = response.headers
+        html = h.get("content-type", "").startswith("text/html")
+        panels = extension_frame_ancestors() if html else []
         h.setdefault("X-Content-Type-Options", "nosniff")
-        if self.deny:
+        if self.deny and not panels:
             h.setdefault("X-Frame-Options", "DENY")
         h.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
-        if h.get("content-type", "").startswith("text/html"):
-            h.setdefault("Content-Security-Policy", content_security_policy(nonce, self.ancestors))
+        if html:
+            ancestors = " ".join([*([] if self.deny and panels else [self.ancestors]), *panels])
+            h.setdefault("Content-Security-Policy", content_security_policy(nonce, ancestors))
         else:
             h.setdefault("Content-Security-Policy", f"frame-ancestors {self.ancestors}")
         if request.headers.get("x-forwarded-proto", request.url.scheme) == "https":

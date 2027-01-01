@@ -1,7 +1,8 @@
 /**
- * AgentBattleground — side panel entry point.
+ * Roundtable extension — side panel entry point.
  *
- * The operator surface, and the only place the loop is closed:
+ * Two views: **App** frames the whole local web UI (`lib/app.js`), and **This
+ * page** is the part that needs the tab, and the only place the loop is closed:
  *
  *   capture page → preview → open arena → hand off to a CLI →
  *   (agent drafts over MCP) → review → type into the page
@@ -10,6 +11,7 @@
  *
  *   state.js        shared state + DOM helpers
  *   settings.js     chrome.storage-backed settings
+ *   app.js          the App view: the web UI in a frame
  *   bridge.js       every HTTP call to the Roundtable web UI
  *   permissions.js  per-origin access, requested from a gesture
  *   capture.js      injecting src/capture.js and folding frames together
@@ -56,6 +58,7 @@ import {
   unlinkArena,
 } from './lib/arena.js';
 import { render, wireHandoff } from './lib/view.js';
+import { discussPage, openApp, openAppInTab, showView } from './lib/app.js';
 
 // ---------------------------------------------------------------------------
 // Tab tracking
@@ -89,6 +92,7 @@ async function refreshTab() {
   state.tab = { id: active.id, url: active.url || '', title: active.title || '' };
   $('page-title').textContent = state.tab.title || '—';
   $('page-url').textContent = state.tab.url || '—';
+  $('discuss').disabled = !/^https?:/.test(state.tab.url);
   if (!changed) return;
 
   clearCapture();
@@ -107,6 +111,12 @@ async function refreshTab() {
 // ---------------------------------------------------------------------------
 // Wiring
 // ---------------------------------------------------------------------------
+
+$('view-page').onclick = () => showView('page');
+$('view-app').onclick = () => openApp();
+$('app-retry').onclick = () => openApp();
+$('open-tab').onclick = openAppInTab;
+$('discuss').onclick = discussPage;
 
 $('toggle-settings').onclick = () => {
   const open = !$('settings').classList.toggle('hidden');
@@ -215,4 +225,5 @@ ext.tabs.onUpdated.addListener((tabId, info) => {
   await loadHealth();
   await loadRoster();
   await refreshTab();
+  if (state.settings.view === 'app') await openApp();
 })();

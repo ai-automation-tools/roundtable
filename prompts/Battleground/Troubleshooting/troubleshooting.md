@@ -1,4 +1,4 @@
-# Troubleshooting (AgentBattleground)
+# Troubleshooting (Battleground)
 
 Paste-ready diagnostic prompts for when the extension, the bridge, or the agent
 isn't behaving.
@@ -6,7 +6,7 @@ isn't behaving.
 ## 1. Is the bridge even up?
 
 ```text
-Check whether the AgentBattleground bridge is reachable:
+Check whether the Battleground bridge is reachable:
 curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8765/api/battleground/roster
 200 = good. 404 = the web UI is running OLD code and needs a restart.
 Anything else = the web UI isn't running; tell me how to start it.
@@ -88,14 +88,14 @@ curl -s http://127.0.0.1:8765/api/battleground/arenas/<arena-id>
 ## 9. Verify the whole loop still works
 
 ```text
-Run the AgentBattleground test suite and report the result:
+Run the Battleground test suite and report the result:
 .\.venv\Scripts\python.exe tests\test_battleground.py
 ```
 
 ## 10. Did any of this leak to the hosted mirror?
 
 ```text
-Confirm that AgentBattleground data is NOT syncing to Fly. Check that
+Confirm that Battleground data is NOT syncing to Fly. Check that
 battleground_arenas / battleground_drafts don't appear in the sidecar's column
 lists in src/web/db.py and scripts/db_sync.py, and that /api/since returns no
 arena keys. Report either way.

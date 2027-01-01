@@ -1,32 +1,22 @@
-/* AgentBattleground side panel — narrow-first (Chrome side panels start
-   around 340px), dark by default with a light-scheme override. */
+/* Roundtable side panel — narrow-first (Chrome side panels start around
+   340px), dark like the web UI it frames, in that UI's colours
+   (src/web/static/css/tokens.css). */
 
 :root {
-  color-scheme: dark light;
-  --bg: #14161a;
-  --card: #1b1e24;
-  --line: #2b3038;
-  --ink: #e8eaed;
-  --muted: #9aa2ad;
-  /* Accent as text/border (4.8:1 on the dark card) and as a fill under white
-     text (5.4:1); one #d4552f managed ~4.1 for both (audit RT-43). */
-  --accent: #e2633b;
-  --accent-fill: #b8441f;
+  color-scheme: dark;
+  --bg: #060606;
+  --card: #111113;
+  --line: #27272a;
+  --ink: #f4f4f5;
+  --muted: #a1a1aa;
+  /* Accent as text/border (7.4:1 on the dark card) and, darker, as a fill
+     under white text (5.5:1): no one green passes as both (audit RT-43). */
+  --accent: #10b981;
+  --accent-fill: #047857;
   --accent-ink: #fff;
-  --ok: #4caf7d;
-  --warn: #d9a13b;
-  --bad: #d2544a;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f6f7f9;
-    --card: #fff;
-    --line: #e2e5ea;
-    --ink: #1a1d21;
-    --muted: #5f6771;
-    --accent: #b8441f;
-  }
+  --ok: #10b981;
+  --warn: #f59e0b;
+  --bad: #f87171;
 }
 
 * { box-sizing: border-box; }
@@ -52,12 +42,25 @@ body {
 }
 
 .brand { display: flex; align-items: center; gap: 7px; font-weight: 650; letter-spacing: 0.2px; }
-.mark { color: var(--accent); font-size: 15px; }
+.mark { display: block; }
 .bar-right { display: flex; align-items: center; gap: 8px; }
 
 .dot { font-size: 11px; color: var(--muted); }
 .dot.on { color: var(--ok); }
 .dot.off { color: var(--bad); }
+
+.views { display: flex; gap: 6px; padding-top: 8px; }
+.views button { flex: 1; }
+.views .icon-btn { flex: none; }
+.views [aria-current] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+/* The App view: the web UI edge to edge under the two bars. */
+body:has(#app-view:not(.hidden)) { display: flex; flex-direction: column; height: 100dvh; padding-bottom: 0; }
+body:has(#app-view:not(.hidden)) main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+#app-view { flex: 1; display: flex; flex-direction: column; min-height: 0; margin: 8px -10px 0; }
+#app-view.hidden { display: none; }
+#app-problem { margin: 0 10px; }
+#app-frame { flex: 1; width: 100%; border: 0; border-top: 1px solid var(--line); background: var(--bg); }
 
 .card {
   margin-top: 10px;

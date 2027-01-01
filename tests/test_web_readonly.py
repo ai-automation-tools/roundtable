@@ -143,7 +143,7 @@ def _build_with_env(**env) -> list:
 
 
 def test_build_middleware_default_is_cors_only():
-    # Both gates off, but the AgentBattleground CORS layer is unconditional —
+    # Both gates off, but the Battleground CORS layer is unconditional —
     # it only ever acts on /api/battleground/* with a chrome-extension origin.
     assert [m.cls for m in _build_with_env()] == [
         TrustedHostMiddleware,
@@ -241,7 +241,7 @@ def test_extension_origin_is_refused_off_the_bridge():
     """Until 2026-11-12 every chrome-extension:// / moz-extension:// origin was
     exempt on every route, so any installed extension could rewrite delivery
     settings (and through them run commands). Now only the configured
-    AgentBattleground id is exempt, and only under /api/battleground/."""
+    Roundtable extension id is exempt, and only under /api/battleground/."""
     saved = os.environ.get("AGENT_CHAT_EXTENSION_IDS")
     os.environ["AGENT_CHAT_EXTENSION_IDS"] = "abcdef"
     try:
@@ -530,7 +530,7 @@ def test_real_routes_readonly_end_to_end():
                 # Delivery writes a path on this machine's disk and can run a
                 # command against it. Neither is anything the mirror should do.
                 ("POST", "/api/settings/delivery"),
-                # AgentBattleground is local-only: its arenas hold captured
+                # Battleground is local-only: its arenas hold captured
                 # third-party page content and never sync to the mirror, so
                 # every write must 403 here too.
                 ("POST", "/api/battleground/arenas"),

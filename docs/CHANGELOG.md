@@ -6,6 +6,15 @@ Earlier months: [October 2026](changelog/2026-10.md) · [September 2026](changel
 
 ## Unreleased
 
+### Changed — the browser extension is now Roundtable, with the whole app in it (2027-01-01)
+
+- **Renamed** from AgentBattleground to **Roundtable**, with the app's icon and colours (dark only, like the app it shows). "Battleground" is still the web-thread feature: its bridge API, `.env` names, tables, `/battleground` page and skill are unchanged. The Firefox add-on id is now `roundtable@ai-automation-tools.dev`, so a Firefox install starts with fresh settings; a Chrome install loaded from the same folder keeps its id and settings.
+- **App view.** The side panel shows the local web UI: conversations, the launch form, personas, arenas and settings. It is the app itself in a frame, so new app pages appear without an extension update. Needs the extension's id in `AGENT_CHAT_EXTENSION_IDS`, and a web UI restart after this update.
+- **Start a conversation about this page** opens the launch form with the tab's title and address as the topic (`/orchestrate?topic=`). It never launches by itself.
+- **Security:** HTML pages may now be framed by the extension ids in `AGENT_CHAT_EXTENSION_IDS`, and by nothing new besides.
+- The panel says **Bridge refused** when the web UI is up but the token is wrong, instead of Offline.
+- New `tests/test_extension_browser.py` loads the extension into a real Chromium. Extension version 0.3.0.
+
 ### Fixed — no account name in the web UI's example response (2026-12-29)
 
 - The preflight-failure example in [web-ui.md](app/web-ui.md) showed a path under the owner's Windows account; it reads `C:\\Users\\you\\...` now.
