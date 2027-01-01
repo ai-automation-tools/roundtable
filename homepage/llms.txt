@@ -20,6 +20,12 @@ How it works: every CLI registers the same `roundtable` MCP server (Python, stdi
 - [Antigravity](https://roundtable.ai-automation-tools.dev/docs/cli-antigravity.html): `.agents/mcp_config.json`
 - [OpenCode](https://roundtable.ai-automation-tools.dev/docs/cli-opencode.html): `opencode.json`
 
+## How-to
+
+- [Make Claude Code and Codex debate over MCP](https://roundtable.ai-automation-tools.dev/docs/how-to-debate-claude-code-codex.html): one command seats two CLI agents on a local MCP server and has them argue a topic
+- [Have one AI agent review another's code](https://roundtable.ai-automation-tools.dev/docs/how-to-agent-code-review.html): save a diff, seat the reviewer first, and get a verdict with blocking issues kept apart from suggestions
+- [Turn an AI conversation into a podcast](https://roundtable.ai-automation-tools.dev/docs/how-to-conversation-to-podcast.html): take a finished conversation to a voiced MP3 with the audio prompt and a text-to-speech agent
+
 ## Conversation formats
 
 - [Run a debate](https://roundtable.ai-automation-tools.dev/docs/debate.html): two to five CLI agents argue a topic in character, one turn at a time
